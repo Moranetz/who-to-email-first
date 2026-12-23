@@ -1,0 +1,1202 @@
+/** The fund's own words behind each label in funds.js: { fund: { label: [quote, page] } }. `node recheck.js` tests them. */
+const EVIDENCE = {
+ "Mango Capital": {
+  "stages": [
+   "Stage: pre-seed and seed",
+   "https://www.mangocap.com/llms.txt"
+  ],
+  "fits": [
+   "compute, storage, networking, database, messaging,\ndevops, monitoring, security and the common components that make up most applications",
+   "https://www.mangocap.com/llms.txt"
+  ],
+  "wont": [
+   "Consumer-only, med/biotech, crypto, hardware-heavy deep tech, part-time founders,\nand software targeting small medium businesses",
+   "https://www.mangocap.com/llms.txt"
+  ],
+  "geo": [
+   "global but typically US (68%), Europe (23%) and Israel (6%)",
+   "https://www.mangocap.com/llms.txt"
+  ]
+ },
+ "Baukunst": {
+  "stages": [
+   "We lead pre-seed rounds",
+   "https://baukunst.co/investments"
+  ],
+  "lead": [
+   "We lead pre-seed rounds out of our inaugural $100M fund",
+   "https://baukunst.co/investments"
+  ],
+  "fits": [
+   "Consumer hardware, manufacturing, AI/ML, B2B, B2C, marketplaces, AI + manufacturing, CAD, creator economy, electronics, CPG, deep tech",
+   "https://www.baukunst.co/llms.txt"
+  ],
+  "wont": [
+   "Clinical biotech, medical technology, blockchain, fintech, cannabis",
+   "https://www.baukunst.co/llms.txt"
+  ],
+  "any": [
+   "The fund is generalist, with a focus on design-minded technologists",
+   "https://www.baukunst.co/llms.txt"
+  ],
+  "geo": [
+   "We typically invest in US-based companies, occasionally in Europe",
+   "https://www.baukunst.co/llms.txt"
+  ]
+ },
+ "AIX Ventures": {
+  "stages": [
+   "Stage: PreSeed to Series A (early stage)",
+   "https://www.aixventures.com/llms.txt"
+  ],
+  "lead": [
+   "Leads rounds, and also partners with top seed-stage investors",
+   "https://www.aixventures.com/llms.txt"
+  ],
+  "fits": [
+   "Sectors: Consumer, Developer Tools & Data, Healthcare / Life Sciences, Manufacturing & Warehousing, and SaaS",
+   "https://www.aixventures.com/llms.txt"
+  ],
+  "any": [
+   "sector-agnostic with a focus on AI-first companies",
+   "https://www.aixventures.com/llms.txt"
+  ],
+  "ai": [
+   "The firm invests where AI is a core component of the product today",
+   "https://www.aixventures.com/llms.txt"
+  ]
+ },
+ "Root Ventures": {
+  "stages": [
+   "Root Ventures is a seed-stage venture capital firm",
+   "https://www.root.vc/llms.txt"
+  ],
+  "lead": [
+   "we specialize in leading initial funding",
+   "https://root.vc/"
+  ],
+  "fits": [
+   "Focus areas: deep tech, robotics, hardware, manufacturing, developer tools, machine learning, semiconductors, automation",
+   "https://www.root.vc/llms.txt"
+  ],
+  "only": [
+   "San Francisco-based deep tech seed fund",
+   "https://root.vc/"
+  ]
+ },
+ "Precursor Ventures": {
+  "stages": [
+   "We only invest at pre-seed and seed",
+   "https://www.precursorvc.com/llms.txt"
+  ],
+  "lead": [
+   "We are happy to lead rounds of $1M or less",
+   "https://www.precursorvc.com/llms.txt"
+  ],
+  "fits": [
+   "AgeTech, AgTech, AI Agents, AI Infrastructure",
+   "https://www.precursorvc.com/llms.txt"
+  ],
+  "wont": [
+   "We do not typically invest in biotech or life science companies",
+   "https://www.precursorvc.com/llms.txt"
+  ],
+  "any": [
+   "We are a generalist, sector-agnostic fund",
+   "https://www.precursorvc.com/llms.txt"
+  ],
+  "geo": [
+   "North America is our primary focus",
+   "https://www.precursorvc.com/llms.txt"
+  ],
+  "fast": [
+   "**Decision Process**: Fast",
+   "https://www.precursorvc.com/llms.txt"
+  ]
+ },
+ "Alchemist": {
+  "stages": [
+   "We invest at pre-seed and seed",
+   "https://www.alchemist.vc/faq"
+  ],
+  "fits": [
+   "Our portfolio spans AI, deep tech, data and analytics, developer tools, IoT, health, sales and marketing, manufacturing, financial services and more. AI is our largest field, and we have a strong focus in deep tech, back",
+   "https://www.alchemist.vc/faq"
+  ],
+  "any": [
+   "We are sector agnostic",
+   "https://www.alchemist.vc/faq"
+  ],
+  "geo": [
+   "Our founders come from 60+ countries across the Americas, Europe, the Middle East, Africa and Asia",
+   "https://www.alchemist.vc/faq"
+  ]
+ },
+ "Homebrew": {
+  "stages": [
+   "90% of what we do is pre-seed/seed investments",
+   "https://www.homebrew.co"
+  ],
+  "geo": [
+   "Your startup is located in North or South America",
+   "https://www.homebrew.co"
+  ]
+ },
+ "Haystack": {
+  "lead": [
+   "can lead or participate",
+   "https://haystack.vc/"
+  ]
+ },
+ "Afore Capital": {
+  "stages": [
+   "We don’t just say we invest Pre-Seed",
+   "https://www.afore.vc"
+  ]
+ },
+ "Bee Partners": {
+  "stages": [
+   "We invest at pre-seed",
+   "https://beepartners.vc/"
+  ],
+  "fits": [
+   "A future where enterprises can hire and manage AI agents with full visibility and control A future where best-in-class AI models are securely tuned to proprietary data in seamless, unified experiences A future where hard",
+   "https://beepartners.vc/what-we-believe"
+  ]
+ },
+ "Framework Ventures": {
+  "lead": [
+   "high-conviction investors who lead early-stage rounds",
+   "https://www.framework.ventures"
+  ],
+  "fits": [
+   "one of the first venture capital firms in the digital asset space. Framework has since raised three additional funds for $100M ( WSJ ), $400M ( Bloomberg ), and $400M ( Fortune ), expanding the team’s focus toward other ",
+   "https://www.framework.ventures/about-us"
+  ]
+ },
+ "Javelin Venture Partners": {
+  "stages": [
+   "late Seed and early Series A rounds",
+   "https://www.javelinvp.com"
+  ]
+ },
+ "NextGen Venture Partners": {
+  "stages": [
+   "Pre-Seed & Seed Stage Investments",
+   "https://nextgenvp.com/"
+  ],
+  "lead": [
+   "We hustle to lead early-stage investments",
+   "https://nextgenvp.com/"
+  ],
+  "fits": [
+   "B2B startups targeting SaaS, Healthtech, Fintech, Data, Robotics",
+   "https://nextgenvp.com/"
+  ],
+  "geo": [
+   "For US-based seed stage companies",
+   "https://nextgenvp.com/"
+  ]
+ },
+ "Core Innovation Capital": {
+  "stages": [
+   "$500K to $5M across pre-seed, seed, and series A",
+   "https://www.corevc.com"
+  ],
+  "lead": [
+   "We write $500K to $5M lead checks",
+   "https://www.corevc.com"
+  ],
+  "fits": [
+   "We invest across six core wealth drivers Our investments range from $500K to $5M across pre-seed, seed, and series A. Wealth Expanding financial access, ownership, and upward mobility for Americans. Health Extending heal",
+   "https://www.corevc.com"
+  ],
+  "fast": [
+   "Pitch us in 5 minutes, hear back in 24 hours",
+   "https://www.corevc.com"
+  ]
+ },
+ "Better Tomorrow Ventures": {
+  "stages": [
+   "Our sweet spot is at the pre-seed/seed",
+   "https://btv.vc/"
+  ],
+  "lead": [
+   "when we can lead a round",
+   "https://btv.vc/"
+  ]
+ },
+ "Weekend Fund": {
+  "fits": [
+   "from weird consumer to boring B2B",
+   "https://weekend.fund/"
+  ],
+  "any": [
+   "from weird consumer to boring B2B",
+   "https://weekend.fund/"
+  ],
+  "geo": [
+   "early-stage startups around the world",
+   "https://weekend.fund/"
+  ]
+ },
+ "Schematic Ventures": {
+  "stages": [
+   "Schematic leads pre-seed and seed rounds",
+   "https://www.schematicventures.com"
+  ],
+  "lead": [
+   "Schematic leads pre-seed and seed rounds",
+   "https://www.schematicventures.com"
+  ],
+  "fits": [
+   "Supply chain & manufacturing technology and software infrastructure",
+   "https://www.schematicventures.com"
+  ],
+  "geo": [
+   "Teams that are based in the US or Canada",
+   "https://www.schematicventures.com"
+  ]
+ },
+ "Mischief": {
+  "lead": [
+   "We lead rounds and have a meaningful stake",
+   "https://mischief.vc/"
+  ],
+  "any": [
+   "We are generalists",
+   "https://mischief.vc/"
+  ]
+ },
+ "Wayfinder Ventures": {
+  "stages": [
+   "We invest early – pre-seed and seed rounds",
+   "https://www.wayfinder.com/about"
+  ],
+  "fits": [
+   "industries we invest in Finance Enterprise Software B2B AI Manufacturing Technology Robotics",
+   "https://www.wayfinder.com/about"
+  ]
+ },
+ "Coelius Capital": {
+  "fits": [
+   "We generally invest in B2B or B2B2C companies",
+   "https://coelius.vc/"
+  ]
+ },
+ "Heavybit": {
+  "stages": [
+   "Pre-seed to Series A",
+   "https://www.heavybit.com/about"
+  ],
+  "lead": [
+   "We prefer to lead or co-lead the Pre-Seed and Seed rounds we invest in",
+   "https://www.heavybit.com/faq"
+  ],
+  "fits": [
+   "We invest in traditional software tools for engineering teams, AI, cloud-native infrastructure, open source, DevOps, and DevSecOps",
+   "https://www.heavybit.com/faq"
+  ],
+  "only": [
+   "Heavybit is the leading fund for developer and enterprise startups",
+   "https://www.heavybit.com"
+  ]
+ },
+ "Sugar Capital": {
+  "stages": [
+   "SEED-STAGE CAPITAL FOR CONSUMER AND COMMERCE",
+   "https://www.sugarcap.com"
+  ],
+  "fits": [
+   "SEED-STAGE CAPITAL FOR CONSUMER AND COMMERCE",
+   "https://www.sugarcap.com"
+  ],
+  "only": [
+   "SEED-STAGE CAPITAL FOR CONSUMER AND COMMERCE",
+   "https://www.sugarcap.com"
+  ]
+ },
+ "Propel": {
+  "fits": [
+   "from financial services to the frontier of AI, energy, compute, and emerging markets",
+   "https://propel.vc/"
+  ]
+ },
+ "Volt Capital": {
+  "stages": [
+   "Volt Capital invests at the pre-seed and seed stages",
+   "https://www.volt.capital/faqs-and-info"
+  ],
+  "fits": [
+   "The machine economy includes marketplaces and the financial rails powering agents and physical AI. What sectors does Volt invest in? Volt Capital invests in the machine economy, the financial layer of compute, AI, and ph",
+   "https://www.volt.capital/faqs-and-info"
+  ]
+ },
+ "Octave": {
+  "lead": [
+   "we can lead if your round needs one",
+   "https://www.octave.fund"
+  ],
+  "fits": [
+   "Enterprise data dev tools, infra, and AI",
+   "https://www.octave.fund"
+  ],
+  "only": [
+   "An early stage fund focused on AI, data infrastructure and privacy",
+   "https://www.octave.fund"
+  ]
+ },
+ "Vela Partners": {
+  "stages": [
+   "from inception through Series A",
+   "https://vela.partners/"
+  ],
+  "fits": [
+   "AI-native infrastructure and data Picks and shovels for the people digging",
+   "https://vela.partners/"
+  ],
+  "ai": [
+   "Vela has invested only in AI since it was founded in 2017",
+   "https://vela.partners/"
+  ],
+  "fast": [
+   "soft commits in 2 to 7 days",
+   "https://vela.partners/"
+  ]
+ },
+ "Canonical": {
+  "stages": [
+   "typically writes $1M first checks at pre-seed",
+   "https://www.canonical.cc/faqs"
+  ],
+  "lead": [
+   "Canonical prefers to lead",
+   "https://www.canonical.cc/faqs"
+  ],
+  "fits": [
+   "Compute and data infrastructure AI agents and agent infrastructure Blockchain / crypto infrastructure and cryptographic coordination Robotics and physical AI Semiconductors / the silicon stack Quantum computing — error c",
+   "https://www.canonical.cc/faqs"
+  ],
+  "only": [
+   "invests in frontier infrastructure powering a post-AGI world",
+   "https://www.canonical.cc/faqs"
+  ],
+  "geo": [
+   "Canonical invests globally and is geography-agnostic",
+   "https://www.canonical.cc/faqs"
+  ]
+ },
+ "Preston-Werner Ventures": {
+  "stages": [
+   "Pre-Seed through Series A",
+   "https://pwv.com/about/"
+  ],
+  "fits": [
+   "Platforms, tools, and infrastructure that use code, models, and data to turn frontier science and engineering into near‑term products",
+   "https://pwv.com/about/"
+  ]
+ },
+ "Founders, Inc.": {
+  "fits": [
+   "Robotics, Aerospace, AI Models & Infra, Hardware, Energy, Advanced Manufacturing, Biosciences, and other Frontier tech",
+   "https://f.inc/about"
+  ],
+  "geo": [
+   "International founders can absolutely apply",
+   "https://f.inc/about"
+  ]
+ },
+ "Ubiquity Ventures": {
+  "stages": [
+   "Pre-seed and seed stage",
+   "https://www.ubiquity.vc"
+  ],
+  "lead": [
+   "$1M–$3M lead or co-lead checks",
+   "https://www.ubiquity.vc"
+  ],
+  "fits": [
+   "from agri-tech and robotics to space, healthcare, and climate tech",
+   "https://www.ubiquity.vc"
+  ],
+  "fast": [
+   "We usually answer within 24 hours.",
+   "https://www.ubiquity.vc/contact"
+  ]
+ },
+ "Vertex Ventures US": {
+  "stages": [
+   "anywhere from the inception stage to Series A",
+   "https://www.vvus.com/faq/"
+  ],
+  "lead": [
+   "Lead or Co-lead Seed & Series A",
+   "https://www.vvus.com"
+  ],
+  "fits": [
+   "We invest broadly in enterprise software",
+   "https://www.vvus.com/faq/"
+  ],
+  "wont": [
+   "We do not invest in companies building consumer products/services, nor do we invest in anything related to cryptocurrency",
+   "https://www.vvus.com/faq/"
+  ]
+ },
+ "S28 Capital": {
+  "stages": [
+   "We typically end up leading or co-leading a Seed round.",
+   "https://www.S28capital.com/about"
+  ],
+  "lead": [
+   "We typically end up leading or co-leading a Seed round.",
+   "https://www.S28capital.com/about"
+  ],
+  "fits": [
+   "Our main focus as a firm is investing in software and technology B2B businesses.",
+   "https://www.S28capital.com/about"
+  ],
+  "geo": [
+   "we’ve also invested in Waterloo, Toronto, Los Angeles, New York, Israel, Asia, UK, France, and Turkey",
+   "https://www.S28capital.com/about"
+  ]
+ },
+ "Amity Ventures": {
+  "stages": [
+   "pre-seed · seed",
+   "https://www.amity.vc"
+  ],
+  "lead": [
+   "We lead rounds at the earliest stages",
+   "https://www.amity.vc"
+  ]
+ },
+ "Pebblebed": {
+  "stages": [
+   "pre-seed and seed-stage venture capital firm",
+   "https://www.pebblebed.com"
+  ],
+  "lead": [
+   "We lead rounds for technical founders",
+   "https://www.pebblebed.com"
+  ]
+ },
+ "Valley Capital Partners": {
+  "stages": [
+   "Stage Pre-seed to Series A",
+   "https://www.valleycapital.vc"
+  ],
+  "lead": [
+   "we lead or co-lead the pre-seed or seed",
+   "https://www.valleycapital.vc"
+  ],
+  "fits": [
+   "Focus Enterprise, security and AI infrastructure",
+   "https://www.valleycapital.vc"
+  ],
+  "only": [
+   "Focus Enterprise, security and AI infrastructure",
+   "https://www.valleycapital.vc"
+  ],
+  "geo": [
+   "Where United States and Israel",
+   "https://www.valleycapital.vc"
+  ]
+ },
+ "Conviction": {
+  "stages": [
+   "AI Seed and Series A Venture Fund",
+   "https://www.conviction.com"
+  ],
+  "fits": [
+   "AI Seed and Series A Venture Fund",
+   "https://www.conviction.com"
+  ],
+  "ai": [
+   "AI Seed and Series A Venture Fund",
+   "https://www.conviction.com"
+  ]
+ },
+ "Crosslink Capital": {
+  "stages": [
+   "Seed + Series A",
+   "https://www.crosslinkcapital.com"
+  ],
+  "fits": [
+   "across highly dynamic enterprise and consumer sectors",
+   "https://www.crosslinkcapital.com"
+  ],
+  "geo": [
+   "Investments Across North America",
+   "https://www.crosslinkcapital.com"
+  ]
+ },
+ "Vertical Venture Partners": {
+  "stages": [
+   "Pre-seed through Series A.",
+   "https://www.vvp.vc/how-we-invest"
+  ],
+  "lead": [
+   "we lead or co-lead",
+   "https://www.vvp.vc/how-we-invest"
+  ],
+  "fits": [
+   "We invest in companies built for a specific vertical industry from day one",
+   "https://www.vvp.vc/how-we-invest"
+  ],
+  "wont": [
+   "We don't invest in consumer businesses.",
+   "https://www.vvp.vc/how-we-invest"
+  ],
+  "niche": [
+   "investing exclusively in vertical industries since 2014",
+   "https://www.vvp.vc"
+  ]
+ },
+ "Infinity Ventures": {
+  "stages": [
+   "Stage: Pre-Seed through Series A",
+   "https://www.infinityvc.capital"
+  ],
+  "fits": [
+   "Sector focus: B2B Fintech & Commerce Enablement",
+   "https://www.infinityvc.capital"
+  ],
+  "only": [
+   "Our approach is grounded in our deep sector focus",
+   "https://www.infinityvc.capital"
+  ],
+  "geo": [
+   "Reach: Global",
+   "https://www.infinityvc.capital"
+  ]
+ },
+ "Acrew Capital": {
+  "stages": [
+   "Early Seed - Series A",
+   "https://www.acrewcapital.com"
+  ],
+  "lead": [
+   "Check size $1-15 MM Lead / Co-Lead",
+   "https://www.acrewcapital.com"
+  ]
+ },
+ "Uncork Capital": {
+  "stages": [
+   "Uncork has focused on one stage: seed",
+   "https://www.uncorkcapital.com/approach"
+  ],
+  "lead": [
+   "often leading seed rounds",
+   "https://www.uncorkcapital.com/approach"
+  ],
+  "fits": [
+   "Frontier Tech/Hardware Breakthroughs in space, robotics, silicon, and hardware",
+   "https://www.uncorkcapital.com/approach"
+  ],
+  "ai": [
+   "We invest early in the AI-native companies",
+   "https://www.uncorkcapital.com"
+  ]
+ },
+ "Counterpart Ventures": {
+  "lead": [
+   "We are not afraid to price and lead deals",
+   "https://www.counterpart.vc/about-us"
+  ],
+  "fits": [
+   "investing in early-stage enterprise AI and industrial tech",
+   "https://www.counterpart.vc/about-us"
+  ]
+ },
+ "Aligned Partners": {
+  "stages": [
+   "We invest primarily in Series A opportunities",
+   "https://www.alignedvc.com/investment-criteria"
+  ],
+  "lead": [
+   "we usually serve as the lead investor",
+   "https://www.alignedvc.com/investment-criteria"
+  ],
+  "fits": [
+   "mobile- and cloud-delivered software and services that are oriented toward the enterprise",
+   "https://www.alignedvc.com/investment-criteria"
+  ],
+  "wont": [
+   "We do not invest in consumer-oriented products or services",
+   "https://www.alignedvc.com/investment-criteria"
+  ],
+  "only": [
+   "Our investment practice focuses on mobile- and cloud-delivered software and services that are oriented toward the enterprise",
+   "https://www.alignedvc.com/investment-criteria"
+  ],
+  "geo": [
+   "must be domiciled in the United States",
+   "https://www.alignedvc.com/investment-criteria"
+  ]
+ },
+ "Scribble Ventures": {
+  "stages": [
+   "We invest in Pre-seed and Seed companies.",
+   "https://www.scribble.vc"
+  ],
+  "fits": [
+   "We’re focused on AI native companies.",
+   "https://www.scribble.vc"
+  ],
+  "ai": [
+   "We’re focused on AI native companies.",
+   "https://www.scribble.vc"
+  ],
+  "fast": [
+   "We typically make investment decisions within 1-2 weeks, following the first meeting.",
+   "https://www.scribble.vc"
+  ]
+ },
+ "Necessary Ventures": {
+  "stages": [
+   "We lead $1-2M pre-seeds and also invest non-lead from pre-seed to pre-IPO",
+   "https://www.necessary.vc"
+  ],
+  "lead": [
+   "We lead $1-2M pre-seed rounds",
+   "https://www.necessary.vc"
+  ],
+  "fits": [
+   "deep tech, hard tech, and AI companies tackling fundamental challenges across healthcare, reindustrialization, climate, financial services",
+   "https://www.necessary.vc"
+  ]
+ },
+ "Kearny Jackson": {
+  "stages": [
+   "We invest in seed-stage technology companies",
+   "https://www.kearnyjackson.com/about"
+  ],
+  "fits": [
+   "B2B companies with a focus on SaaS, infrastructure, fintech infrastructure, and enterprise tooling",
+   "https://www.kearnyjackson.com/about"
+  ]
+ },
+ "Flex Capital": {
+  "stages": [
+   "Stage Seed",
+   "https://www.flexcapital.com/about"
+  ]
+ },
+ "GoAhead Ventures": {
+  "stages": [
+   "Our investment focus is pre-seed and seed stage companies.",
+   "https://www.goaheadvc.com"
+  ],
+  "lead": [
+   "able to lead, co-lead, or follow",
+   "https://www.goaheadvc.com"
+  ],
+  "any": [
+   "ALL technology sectors and ALL geographies.",
+   "https://www.goaheadvc.com"
+  ],
+  "geo": [
+   "ALL technology sectors and ALL geographies.",
+   "https://www.goaheadvc.com"
+  ],
+  "fast": [
+   "From this pitch to an ultimate decision we keep our process to ~6 days.",
+   "https://www.goaheadvc.com"
+  ]
+ },
+ "Boost VC": {
+  "stages": [
+   "We Lead Pre-Seed Rounds",
+   "https://www.boost.vc"
+  ],
+  "lead": [
+   "We invest $500k to lead or co-lead pre-seed rounds",
+   "https://www.boost.vc/faq"
+  ],
+  "fits": [
+   "such as robotics, AI, bio, health, materials, space tech, computing, crypto, ocean tech, AR/VR",
+   "https://www.boost.vc/faq"
+  ],
+  "geo": [
+   "yes, we invest globally",
+   "https://www.boost.vc/faq"
+  ]
+ },
+ "Euclid Ventures": {
+  "stages": [
+   "We lead and co-lead inception-stage and pre-seed rounds.",
+   "https://www.euclid.vc/faq"
+  ],
+  "lead": [
+   "We lead and co-lead inception-stage and pre-seed rounds.",
+   "https://www.euclid.vc/faq"
+  ],
+  "fits": [
+   "Euclid is conviction capital for Vertical AI founders.",
+   "https://www.euclid.vc/faq"
+  ],
+  "ai": [
+   "Euclid is conviction capital for Vertical AI founders.",
+   "https://www.euclid.vc/faq"
+  ],
+  "geo": [
+   "Geography North America",
+   "https://www.euclid.vc/faq"
+  ]
+ },
+ "Restive": {
+  "stages": [
+   "We invest primarily in Pre-Seed and Seed rounds",
+   "https://www.restive.com/faqs"
+  ],
+  "lead": [
+   "we are comfortable leading or co-leading rounds",
+   "https://www.restive.com/faqs"
+  ],
+  "fits": [
+   "Restive invests in the best early-stage fintech companies",
+   "https://www.restive.com/approach"
+  ],
+  "only": [
+   "Because we are sector-specialists",
+   "https://www.restive.com/faqs"
+  ]
+ },
+ "TSVC": {
+  "stages": [
+   "We invest $1–3M at pre-seed and seed",
+   "https://www.tsvcap.com/apply/"
+  ]
+ },
+ "R-Squared Ventures": {
+  "stages": [
+   "Stage Pre-Seed and Seed",
+   "https://www.r2vc.com"
+  ],
+  "fits": [
+   "Vertical AI Data infrastructure Fintech Digital health Proptech Insurance Legal Tax Privacy and compliance Frontier technology Deep tech Physical AI Defense",
+   "https://www.r2vc.com"
+  ],
+  "geo": [
+   "Geo US and Israel",
+   "https://www.r2vc.com"
+  ]
+ },
+ "Sierra Ventures": {
+  "stages": [
+   "Sierra Ventures invests from inception to Series A",
+   "https://www.sierraventures.com/about?hsLang=en"
+  ],
+  "fits": [
+   "AI Infrastructure, Vertical AI, Physical AI, and Frontier & Deep Tech",
+   "https://www.sierraventures.com/about?hsLang=en"
+  ]
+ },
+ "South Park Commons": {
+  "stages": [
+   "partner further with us as pre-seed or seed investors",
+   "https://www.southparkcommons.com/faq"
+  ]
+ },
+ "Hustle Fund": {
+  "stages": [
+   "our initial investments are at the pre-seed stage",
+   "https://www.hustlefund.vc/faq"
+  ],
+  "fits": [
+   "We invest 28% in fintech, 10% in healthtech, 5% in hardware, 37% in business software",
+   "https://www.hustlefund.vc/faq"
+  ],
+  "wont": [
+   "We do not invest in pharmaceutical or medical device companies",
+   "https://www.hustlefund.vc/faq"
+  ],
+  "any": [
+   "we are category and sector agnostic",
+   "https://www.hustlefund.vc/faq"
+  ],
+  "geo": [
+   "We have invested in all 6 continents",
+   "https://www.hustlefund.vc/faq"
+  ],
+  "fast": [
+   "receive a response from us between 24 and 48 hours after having a call with us",
+   "https://www.hustlefund.vc/faq"
+  ]
+ },
+ "Lattice": {
+  "stages": [
+   "from pre-seed to Series A",
+   "https://www.lattice.fund"
+  ],
+  "fits": [
+   "infrastructure, networks, and applications that expand access to money, markets, and other resources",
+   "https://www.lattice.fund"
+  ],
+  "geo": [
+   "We invest in non-consensus companies globally",
+   "https://www.lattice.fund"
+  ]
+ },
+ "Footwork": {
+  "stages": [
+   "We lead and co-lead Series A and Seed rounds",
+   "https://www.footwork.vc"
+  ],
+  "lead": [
+   "We lead and co-lead Series A and Seed rounds",
+   "https://www.footwork.vc"
+  ],
+  "fits": [
+   "We focus on consumer technology and the consumerization of enterprise technology",
+   "https://www.footwork.vc"
+  ]
+ },
+ "InvestInData": {
+  "stages": [
+   "Pre-Seed–Series B rounds of data and AI companies",
+   "https://www.investindata.ai"
+  ],
+  "fits": [
+   "backing the next generation of enterprise AI companies",
+   "https://www.investindata.ai"
+  ],
+  "only": [
+   "rounds of data and AI companies",
+   "https://www.investindata.ai"
+  ]
+ },
+ "The Todd & Rahul Angel Fund": {
+  "stages": [
+   "Pre-seed through Series A",
+   "https://www.toddandrahulangelfund.com"
+  ]
+ },
+ "The General Partnership": {
+  "stages": [
+   "We typically lead pre-seed and seed rounds",
+   "https://www.thegp.com/about"
+  ],
+  "lead": [
+   "We typically lead pre-seed and seed rounds",
+   "https://www.thegp.com/about"
+  ]
+ },
+ "Autotech Ventures": {
+  "stages": [
+   "We invest globally in pre-seed through Series B startups",
+   "https://www.autotechvc.com/philosophy"
+  ],
+  "lead": [
+   "as a lead or follow-on investor",
+   "https://www.autotechvc.com"
+  ],
+  "fits": [
+   "deep-tech, autonomous, AI, and semiconductors, and business model innovations in marketplaces, fintech and SaaS",
+   "https://www.autotechvc.com"
+  ],
+  "only": [
+   "with a sector-specific focus on ground transportation and industrials",
+   "https://www.autotechvc.com/philosophy"
+  ],
+  "geo": [
+   "we invest globally",
+   "https://www.autotechvc.com"
+  ],
+  "niche": [
+   "solving ground transport challenges",
+   "https://www.autotechvc.com"
+  ]
+ },
+ "Magnetic Ventures": {
+  "stages": [
+   "Our ideal entry point is Seed financing or Series A.",
+   "https://www.magneticvc.com/about/"
+  ],
+  "fits": [
+   "accelerating healthcare innovation through deep-tech biotech investments",
+   "https://www.magneticvc.com"
+  ],
+  "only": [
+   "Companies at the interface of deep tech and life sciences",
+   "https://www.magneticvc.com/about/"
+  ],
+  "geo": [
+   "We invest primarily in North America and Europe, and are open to other regions.",
+   "https://www.magneticvc.com/about/"
+  ]
+ },
+ "Julian Capital": {
+  "stages": [
+   "Pre-seed and seed startups throughout the US and Canada are welcome",
+   "https://www.julian.capital"
+  ],
+  "fits": [
+   "Robotics Chips Energy Medtech Climate Chemicals Materials Transportation Manufacturing Bio Space Agriculture",
+   "https://www.julian.capital"
+  ],
+  "wont": [
+   "We only invest in companies making something physical (AI software doesn't count)",
+   "https://www.julian.capital"
+  ],
+  "only": [
+   "We only invest in companies making something physical",
+   "https://www.julian.capital"
+  ],
+  "geo": [
+   "throughout the US and Canada",
+   "https://www.julian.capital"
+  ],
+  "fast": [
+   "We decide in 7–14 days",
+   "https://www.julian.capital"
+  ]
+ },
+ "Electric Capital": {
+  "stages": [
+   "Stage Preseed–Series A",
+   "https://www.electriccapital.com"
+  ],
+  "fits": [
+   "We partner with founders who focus on artificial intelligence, cryptography, fintech, healthcare",
+   "https://www.electriccapital.com"
+  ]
+ },
+ "Grit Ventures": {
+  "stages": [
+   "We lead Lab, Pre-Seed and Seed Rounds and Series-A on an exception basis",
+   "https://www.gritventures.com/about"
+  ],
+  "lead": [
+   "We lead Lab, Pre-Seed and Seed Rounds",
+   "https://www.gritventures.com/about"
+  ],
+  "fits": [
+   "early-stage deep technology infrastructure fund focused on AI, Robotics and Advanced Energy",
+   "https://www.gritventures.com/about"
+  ],
+  "only": [
+   "early-stage deep technology infrastructure fund focused on AI, Robotics and Advanced Energy",
+   "https://www.gritventures.com/about"
+  ]
+ },
+ "RH Capital": {
+  "stages": [
+   "Our sweet spot is Seed to Series A rounds",
+   "https://rhcapital.vc/faqs/"
+  ],
+  "lead": [
+   "We can lead",
+   "https://rhcapital.vc/faqs/"
+  ],
+  "fits": [
+   "life sciences (devices, diagnostics, therapeutics), digital health, health services, and consumer health",
+   "https://rhcapital.vc/faqs/"
+  ],
+  "only": [
+   "investing in early-stage women’s health start-ups",
+   "https://rhcapital.vc/faqs/"
+  ],
+  "geo": [
+   "we do require a near-term focus on the US market",
+   "https://rhcapital.vc/faqs/"
+  ],
+  "niche": [
+   "investing in early-stage women’s health start-ups",
+   "https://rhcapital.vc/faqs/"
+  ]
+ },
+ "Refactor": {
+  "stages": [
+   "seed stage hard tech startups",
+   "https://www.refactor.com"
+  ],
+  "fits": [
+   "aerospace, energy, bio, health, nuclear, defense, advanced manufacturing, and critical materials",
+   "https://www.refactor.com"
+  ],
+  "only": [
+   "Refactor is a seed-stage hard tech venture firm",
+   "https://www.refactor.com"
+  ],
+  "geo": [
+   "hard tech startups across the US",
+   "https://www.refactor.com"
+  ]
+ },
+ "Wireframe Ventures": {
+  "stages": [
+   "We invest early, at Seed or Pre-seed.",
+   "https://wireframevc.com/about"
+  ],
+  "lead": [
+   "we can either lead or join a high-quality syndicate",
+   "https://wireframevc.com/about"
+  ],
+  "fits": [
+   "working in climate, bio, or health",
+   "https://www.wireframevc.com/general/contact-us"
+  ]
+ },
+ "Dream Machine": {
+  "stages": [
+   "Typical entry: pre-seed and seed",
+   "https://www.dreammachine.vc"
+  ],
+  "fits": [
+   "an opportunistic seed fund for consumer and frontier technology",
+   "https://www.dreammachine.vc"
+  ]
+ },
+ "Cake Ventures": {
+  "stages": [
+   "We invest in pre-seed and Seed stage companies.",
+   "https://www.cake.vc/about"
+  ],
+  "fits": [
+   "We invest in consumer businesses and the B2B and enterprise companies",
+   "https://www.cake.vc/about"
+  ],
+  "geo": [
+   "We invest in North America.",
+   "https://www.cake.vc/about"
+  ]
+ },
+ "Cleo Capital": {
+  "fits": [
+   "future of income, complicated consumer and decentralized enterprise",
+   "https://www.cleocap.com"
+  ],
+  "any": [
+   "Cleo Capital is a generalist venture capital fund",
+   "https://www.cleocap.com"
+  ]
+ },
+ "Side Door Ventures": {
+  "fits": [
+   "software, life sciences, space, frontier tech, blockchain, gaming, and financial services",
+   "https://www.sidedoorventures.co"
+  ],
+  "any": [
+   "We’re sector-agnostic",
+   "https://www.sidedoorventures.co"
+  ],
+  "geo": [
+   "we're geography agnostic",
+   "https://www.sidedoorventures.co/faq"
+  ],
+  "fast": [
+   "we average 12 days to make a final decision",
+   "https://www.sidedoorventures.co/faq"
+  ]
+ },
+ "Manresa Ventures": {
+  "lead": [
+   "we will be the lead investor or co-lead for the round",
+   "https://www.manresaventures.com"
+  ],
+  "fits": [
+   "FinTech, payments, small biz formation, e-comm enablement and data, privacy, identity and fraud mitigation",
+   "https://www.manresaventures.com"
+  ],
+  "only": [
+   "focused on fintech, payments, e-commerce software and adjacent technologies",
+   "https://www.manresaventures.com"
+  ],
+  "geo": [
+   "we will only invest in products targeted at the US market",
+   "https://www.manresaventures.com"
+  ]
+ },
+ "Dragonfly": {
+  "stages": [
+   "We invest across stages, from seed to Series B and beyond.",
+   "https://www.dragonfly.xyz"
+  ],
+  "geo": [
+   "we invest globally",
+   "https://www.dragonfly.xyz"
+  ]
+ },
+ "Clear Ventures": {
+  "stages": [
+   "Clear provides early seed capital",
+   "https://clear.ventures/approach/"
+  ],
+  "fits": [
+   "artificial intelligence, performance IT infrastructure, enterprise software, semiconductors, information security",
+   "https://clear.ventures/approach/"
+  ]
+ },
+ "Right Side Capital": {
+  "stages": [
+   "RSCM can lead Pre-VC and Pre-Seed rounds.",
+   "https://www.rightsidecapital.com/faq"
+  ],
+  "lead": [
+   "RSCM can lead Pre-VC and Pre-Seed rounds.",
+   "https://www.rightsidecapital.com/faq"
+  ],
+  "fits": [
+   "Target markets: Large Enterprise, B2B (high or low price point), B2C with strong engagement metrics",
+   "https://www.rightsidecapital.com/faq"
+  ],
+  "wont": [
+   "A primary business model is crypto mining, issuing tokens, or minting NFTs",
+   "https://www.rightsidecapital.com/submit"
+  ],
+  "any": [
+   "We don't have thesis-driven sector mandates.",
+   "https://www.rightsidecapital.com/faq"
+  ],
+  "geo": [
+   "RSCM invests in US and Canadian founders.",
+   "https://www.rightsidecapital.com/faq"
+  ]
+ },
+ "Forerunner Ventures": {
+  "stages": [
+   "At Seed and Series A, we most often lead or co-lead",
+   "https://www.forerunnerventures.com/faq.html"
+  ],
+  "lead": [
+   "At Seed and Series A, we most often lead or co-lead",
+   "https://www.forerunnerventures.com/faq.html"
+  ],
+  "fits": [
+   "consumer applications where the human relationship is the product, and AI-native infrastructure",
+   "https://www.forerunnerventures.com/faq.html"
+  ]
+ },
+ "Marketplace Capital": {
+  "stages": [
+   "we primarily invest at the Pre-Seed and Seed stages",
+   "https://www.obsessedwithmarketplaces.com"
+  ],
+  "fits": [
+   "focused exclusively on marketplaces and network-effect businesses",
+   "https://www.obsessedwithmarketplaces.com"
+  ],
+  "only": [
+   "focused exclusively on marketplaces and network-effect businesses",
+   "https://www.obsessedwithmarketplaces.com"
+  ],
+  "geo": [
+   "Primarily US, open to global marketplace founders",
+   "https://www.obsessedwithmarketplaces.com"
+  ]
+ },
+ "VSC Ventures": {
+  "geo": [
+   "early-stage fund for founders in North America",
+   "https://www.vscventures.com/about"
+  ]
+ },
+ "OVO Fund": {
+  "stages": [
+   "We invest in pre-seed companies",
+   "https://www.ovofund.com"
+  ]
+ }
+};
+if (typeof module !== "undefined") module.exports = { EVIDENCE };

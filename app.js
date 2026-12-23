@@ -96,6 +96,17 @@
 
   // ---------- Drawing ----------
 
+  /** What they say about leading, and the newest fund they told the SEC they were raising. */
+  function more(fund) {
+    const words = canLead(answers(), fund) && EVIDENCE[fund.name]?.lead?.[0];
+    const month = fund.filed && new Date(`${fund.filed}T12:00`).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+    const search = `https://www.sec.gov/edgar/search/#/q=${encodeURIComponent(`"${fund.newest}"`)}&forms=D`;
+    return (
+      (words && !fund.say.includes(words) ? `<p class="fact">On leading: “${escape(words)}”</p>` : "") +
+      (month ? `<p class="fact">Newest fund we found: ${escape(fund.newest)}, <a href="${escape(search)}" target="_blank" rel="noopener">filed with the SEC</a> in ${month}.</p>` : "")
+    );
+  }
+
   function panel({ fund }) {
     const write = `<a id="target" href="${escape(target(fund))}" target="_blank" rel="noopener">${isMail(fund) ? "Open in email" : "Open their page"}</a>`;
     const copyButton = `<button type="button" data-copy>Copy</button>`;
@@ -104,6 +115,7 @@
         <blockquote>“${escape(fund.say)}”</blockquote>
         <p class="cite"><a href="${escape(fund.src)}" target="_blank" rel="noopener">From their site</a></p>
         <p>${escape(fund.how)}</p>
+        ${more(fund)}
       </div>
       <div class="letter">
         ${isMail(fund) ? `<p class="to">To: ${escape(fund.to.slice(7))}</p>` : ""}

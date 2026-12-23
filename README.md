@@ -16,12 +16,13 @@ To change it yourself, edit `funds.js` and run both checks:
 
 ```
 node test.js      # the rules, the data, and how well each field is covered
-node recheck.js   # opens every fund's site and reports any quote or pitch link that has changed
+node recheck.js   # opens every fund's site and reports any quote, label or pitch link that has changed
 ```
 
 | File | What it does |
 |---|---|
 | `funds.js` | The funds. Each has a line copied from its own website |
+| `evidence.js` | The words on each site behind the labels: stage, fields, leading and location |
 | `match.js` | The matching rules and the order |
 | `app.js`, `style.css` | The page |
 

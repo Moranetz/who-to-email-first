@@ -3,6 +3,7 @@
  * Run with: node recheck.js        Exits 1 if anything changed.
  */
 const { FUNDS } = require("./funds.js");
+const { EVIDENCE } = require("./evidence.js");
 
 const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", rsquo: "’" };
 const plain = (html) =>
@@ -44,5 +45,22 @@ async function link(fund) {
   const links = (await Promise.all(FUNDS.map(async (f) => [f, await link(f)]))).filter(([, r]) => r !== "ok");
   for (const [f, r] of links) console.log(`${f.name}: ${r}`);
   if (!links.length) console.log("Every pitch link opens.");
-  process.exitCode = bad.length || links.length ? 1 : 0;
+
+  // The words behind each label. A page that won't open is reported, but only missing words count as a change.
+  const pages = {};
+  const read = (url) =>
+    (pages[url] ??= fetch(url, { headers: { "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(20000) })
+      .then((res) => (res.ok ? res.text() : null))
+      .catch(() => null));
+  const claims = Object.entries(EVIDENCE).flatMap(([name, labels]) => Object.entries(labels).map(([label, [quote, url]]) => ({ name, label, quote, url })));
+  let gone = 0, closed = 0;
+  await Promise.all(claims.map(async ({ name, label, quote, url }) => {
+    const html = await read(url);
+    if (html === null) return closed++;
+    if ([plain(html), html].some((t) => key(t).includes(key(quote)))) return;
+    gone++;
+    console.log(`${name}, ${label}: these words are gone from ${url}\n  "${quote}"`);
+  }));
+  console.log(`${claims.length - gone - closed} of ${claims.length} label quotes are still there${closed ? `, ${closed} on pages that didn't open` : ""}.`);
+  process.exitCode = bad.length || links.length || gone ? 1 : 0;
 })();
