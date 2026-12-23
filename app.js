@@ -11,7 +11,7 @@
 
   // ---------- State: saved in this browser, and the round itself in the link ----------
 
-  const DEFAULTS = { stage: "seed", field: "aiinfra", round: 3, place: "us", ai: true, name: "", building: "", proof: "" };
+  const DEFAULTS = { stage: "seed", field: "aiinfra", round: 3, place: "us", ai: true, name: "", building: "", who: "", proof: "", why: "" };
   const state = { round: { ...DEFAULTS }, sent: {}, open: null, groups: {} };
 
   function accept(input) {
@@ -21,7 +21,7 @@
     if (Object.hasOwn(PLACES, input.place)) r.place = input.place;
     if (input.round != null && +input.round > 0 && +input.round < 1000) r.round = +input.round;
     if (input.ai != null) r.ai = input.ai === true || input.ai === "1";
-    for (const key of ["name", "building", "proof"]) if (typeof input[key] === "string") r[key] = input[key];
+    for (const key of ["name", "building", "who", "proof", "why"]) if (typeof input[key] === "string") r[key] = input[key];
   }
   function load() {
     try {
@@ -57,16 +57,19 @@
 
   // ---------- The email ----------
 
+  // Funds that say what they want in a first email ask for these: what it is, who it's for, why now.
   function email(fund) {
     const r = state.round;
     const or = (value, blank) => value.trim().replace(/\.+$/, "") || `[${blank}]`;
-    const building = or(r.building, "what you're building");
+    const building = or(r.building, "your product");
+    const lead = canLead(answers(), fund) ? " and looking for a lead" : "";
     return {
-      subject: capital(building),
+      subject: `${capital(building)} for ${or(r.who, "who it's for")}`,
       body: [
-        `Hi ${fund.name} team,`,
-        `We're building ${building}. ${capital(or(r.proof, "your best proof so far"))}.`,
-        `We're raising ${r.round > 0 ? money(r.round) : "[your round]"} at ${lower(STAGES[r.stage])}. Your site says your first checks are ${range(fund)}, so I'm asking you directly: would you want to see more?`,
+        `Hi ${fund.name.replace(/^The /, "the ")} team,`,
+        `We're building ${building} for ${or(r.who, "who it's for")}. ${capital(or(r.proof, "your best proof so far"))}.`,
+        `It can work now because ${or(r.why, "what changed")}.`,
+        `We're raising ${r.round > 0 ? money(r.round) : "[your round]"} at ${lower(STAGES[r.stage])}${lead}. Your site says you write first checks of ${range(fund)}. Can I send you the deck?`,
         or(r.name, "your name"),
       ].join("\n\n"),
     };
@@ -81,14 +84,15 @@
   function letter(fund) {
     const blank = (key, hint) =>
       `<span class="blank" contenteditable="true" role="textbox" spellcheck="true" data-text="${key}" data-hint="${hint}" aria-label="${hint}">${escape(state.round[key])}</span>`;
-    const [hello, , ask] = email(fund).body.split("\n\n");
+    const [hello, , , ask] = email(fund).body.split("\n\n");
     return `<p class="subject">Subject: <span id="subject">${escape(subjectLine(fund))}</span></p>
       <p>${escape(hello)}</p>
-      <p>We're building ${blank("building", "your product in a few words")}. ${blank("proof", "Your best proof so far")}.</p>
+      <p>We're building ${blank("building", "your product")} for ${blank("who", "who it’s for")}. ${blank("proof", "Your best proof so far")}.</p>
+      <p>It can work now because ${blank("why", "what changed")}.</p>
       <p>${escape(ask)}</p>
       <p>${blank("name", "Your name")}</p>`;
   }
-  const subjectLine = (fund) => (state.round.building.trim() ? email(fund).subject : "Your product in a few words");
+  const subjectLine = (fund) => email(fund).subject.replace(/[[\]]/g, "");
 
   // ---------- Drawing ----------
 
@@ -118,7 +122,7 @@
     const left = place(fund.min || LOW);
     const width = place(fund.max) - left;
     const role = sent ? `Sent ${sent}` : lead ? "Could lead" : "";
-    const questions = rules.filter((x) => x.result === "ask").map((x) => x.why);
+    const questions = rules.filter((x) => x.result === "ask" || x.result === "far").map((x) => x.why);
     const edge = `${fund.min ? "" : " from-zero"}${fund.max > HIGH ? " beyond" : ""}`;
     return `<div class="fund${lead ? " lead" : ""}${sent ? " sent" : ""}">
       <button type="button" class="cols" data-open="${escape(fund.name)}" aria-expanded="${open}">
@@ -142,22 +146,24 @@
   function sorted() {
     const list = rank(answers(), FUNDS);
     const by = (v) => list.filter((x) => x.verdict === v);
-    return { list, fits: by("fit"), maybe: by("ask"), skip: by("no") };
+    return { list, fits: by("fit"), maybe: by("ask"), far: by("far"), skip: by("no") };
   }
 
   function drawResults() {
-    const { fits, maybe, skip } = sorted();
-    if (state.open && ![...fits, ...maybe].some((x) => x.fund.name === state.open)) state.open = null;
-    const sent = [...fits, ...maybe].filter((x) => state.sent[x.fund.name]).length;
+    const { fits, maybe, far, skip } = sorted();
+    const shown = [...fits, ...maybe, ...far];
+    if (state.open && !shown.some((x) => x.fund.name === state.open)) state.open = null;
+    const sent = shown.filter((x) => state.sent[x.fund.name]).length;
     const first = shortlist(fits, TOP);
     const rest = fits.filter((x) => !first.includes(x));
     $("#results").dataset.empty = !first.length;
     $("#results").innerHTML =
       (first.length
         ? first.map(row).join("")
-        : `<p class="empty">${maybe.length ? "No clear fit, but some are worth checking." : "None of these funds fit this round. Try dragging the line."}</p>`) +
+        : `<p class="empty">${maybe.length || far.length ? "No clear fit, but some are worth checking." : "None of these funds fit this round. Try dragging the line."}</p>`) +
       group("more", `${rest.length} more that fit`, rest, row) +
       group("maybe", `${maybe.length} maybe${maybe.length === 1 ? "" : "s"}, with something to check`, maybe, row) +
+      group("far", `${far.length} long shot${far.length === 1 ? "" : "s"} that name other fields`, far, row) +
       group("skip", `${skip.length} to skip, and why`, skip, skipped);
     const leads = first.filter((x) => x.lead).length;
     const leadNote = !first.length ? "" : leads ? `${leads} could lead your round` : "None of these say they’d lead a round this size";
@@ -334,7 +340,7 @@
 
   $("#link").addEventListener("click", () => copy(location.href.split("#")[0] + shareHash(), "Link copied. It holds your round, never your name or company."));
   $("#csv").addEventListener("click", () => {
-    const verdicts = { fit: "Fits", ask: "Check first", no: "Skip" };
+    const verdicts = { fit: "Fits", ask: "Check first", far: "Long shot", no: "Skip" };
     const cell = (v) => `"${String(v).replace(/"/g, '""')}"`;
     const rows = sorted().list.map(({ fund, rules, verdict: v, lead }) => [
       fund.name, verdicts[v], v === "no" ? "" : lead ? "Could lead" : "Could join", range(fund), fund.does,

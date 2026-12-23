@@ -24,6 +24,7 @@ const lower = (s) => (/^(AI|Series|United|Canada|Latin)/.test(s) ? s : s[0].toLo
 
 const fit = (why) => ({ result: "fit", why });
 const ask = (why) => ({ result: "ask", why });
+const far = (why) => ({ result: "far", why }); // they name fields, and this isn't one
 const no = (why) => ({ result: "no", why });
 
 function stageRule(c, f) {
@@ -46,7 +47,8 @@ function fieldRule(c, f) {
   if (f.niche && f.fits?.includes(c.field)) return ask(`Only if it’s for ${f.niche}`);
   if (f.fits?.includes(c.field)) return fit(`They back ${field}`);
   if (f.any) return fit("They’re open to most fields");
-  return f.only ? no(`${FIELDS[c.field]} isn’t their focus`) : ask(`They don’t mention ${field}`);
+  if (f.only) return no(`${FIELDS[c.field]} isn’t their focus`);
+  return f.fits ? far(`They name other fields, not ${field}`) : ask("Their site doesn’t say which fields they back");
 }
 function placeRule(c, f) {
   if (!f.geo) return c.place === "us" ? fit("You’re both in the US") : ask("They don’t say if they invest outside the US");
@@ -55,7 +57,7 @@ function placeRule(c, f) {
 }
 
 const match = (c, f) => [stageRule(c, f), roundRule(c, f), fieldRule(c, f), placeRule(c, f)];
-const verdict = (rules) => ["no", "ask"].find((v) => rules.some((r) => r.result === v)) || "fit";
+const verdict = (rules) => ["no", "far", "ask"].find((v) => rules.some((r) => r.result === v)) || "fit";
 const canLead = (c, f) => Boolean(f.lead) && !(c.round > f.leadCap) && f.max >= c.round * LEAD_SHARE;
 
 /**
@@ -76,7 +78,7 @@ function shortlist(fits, size = 5, leads = 2) {
 /** Best first: fewest open questions, then named field, able to lead, a check that fills more of the round, quick to answer. */
 function rank(c, funds) {
   const score = ({ fund, rules, verdict: v }) =>
-    ({ fit: 0, ask: 100, no: 1000 })[v] +
+    ({ fit: 0, ask: 100, far: 200, no: 1000 })[v] +
     rules.filter((r) => r.result === "ask").length * 10 -
     (fund.fits?.includes(c.field) ? 6 : 0) -
     (canLead(c, fund) ? 4 : 0) -

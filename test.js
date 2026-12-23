@@ -43,7 +43,7 @@ for (const f of FUNDS) {
 
 // Every founder gets a sorted list, and never a "no" above a "yes"
 const rounds = { pre: [0.5, 1, 2], seed: [2, 3, 5], a: [10, 15] };
-const order = { fit: 0, ask: 1, no: 2 };
+const order = { fit: 0, ask: 1, far: 2, no: 3 };
 let thinnest = { count: Infinity };
 for (const stage in STAGES)
   for (const field in FIELDS)
