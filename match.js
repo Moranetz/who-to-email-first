@@ -7,7 +7,7 @@ const FIELDS = {
   health: "Health software", bio: "Biotech", market: "Marketplace", crypto: "Crypto",
 };
 /** The fields the page offers. Add one when enough funds name it: `node test.js` prints the coverage. */
-const OFFERED = ["aiinfra", "devtools", "enterprise", "fintech"];
+const OFFERED = ["aiinfra", "devtools", "enterprise", "fintech", "health", "robotics"];
 const PLACES = { us: "United States", canmex: "Canada or Mexico", americas: "Latin America", other: "Another region" };
 const AREA = {
   us: ["us"], na: ["us", "canmex"], americas: ["us", "canmex", "americas"], world: ["us", "canmex", "americas", "other"],
@@ -72,14 +72,15 @@ function shortlist(fits, size = 5, leads = 2) {
   return top;
 }
 
-/** Best first: fewest open questions, then named field, able to lead, quick to answer, bigger check. */
+/** Best first: fewest open questions, then named field, able to lead, a check that fills more of the round, quick to answer. */
 function rank(c, funds) {
   const score = ({ fund, rules, verdict: v }) =>
     ({ fit: 0, ask: 100, no: 1000 })[v] +
     rules.filter((r) => r.result === "ask").length * 10 -
     (fund.fits?.includes(c.field) ? 6 : 0) -
     (canLead(c, fund) ? 4 : 0) -
-    (fund.fast ? 3 : 0);
+    (c.round > 0 ? 6 * Math.min(1, fund.max / c.round) : 0) -
+    (fund.fast ? 2 : 0);
   const share = (x) => Math.min(x.fund.max, c.round || 0);
   return funds
     .map((fund) => {
