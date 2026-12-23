@@ -1,5 +1,5 @@
 /**
- * Opens every fund's page and tests that the line we quote is still on it.
+ * Opens every fund's page and tests that the line we quote is still on it, and that the link for pitching still opens.
  * Run with: node recheck.js        Exits 1 if anything changed.
  */
 const { FUNDS } = require("./funds.js");
@@ -26,10 +26,23 @@ async function check(fund) {
   }
 }
 
+async function link(fund) {
+  if (!fund.to.startsWith("http")) return "ok";
+  try {
+    const res = await fetch(fund.to, { headers: { "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(20000) });
+    return res.ok ? "ok" : `pitch link failed (${res.status}): ${fund.to}`;
+  } catch (e) {
+    return `pitch link failed (${e.cause?.code || e.name}): ${fund.to}`;
+  }
+}
+
 (async () => {
   const results = await Promise.all(FUNDS.map(async (f) => [f, await check(f)]));
   const bad = results.filter(([, r]) => r !== "ok");
   for (const [f, r] of bad) console.log(`${f.name}: ${r}\n  ${f.src}\n  "${f.say}"`);
   console.log(`${results.length - bad.length} of ${results.length} quotes are still on the fund's page.`);
-  process.exitCode = bad.length ? 1 : 0;
+  const links = (await Promise.all(FUNDS.map(async (f) => [f, await link(f)]))).filter(([, r]) => r !== "ok");
+  for (const [f, r] of links) console.log(`${f.name}: ${r}`);
+  if (!links.length) console.log("Every pitch link opens.");
+  process.exitCode = bad.length || links.length ? 1 : 0;
 })();

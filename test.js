@@ -23,6 +23,8 @@ check({}, "Sugar Capital", "no");
 check({ place: "other" }, "NextGen Venture Partners", "no");
 check({ place: "other" }, "Weekend Fund", "fit");
 check({ round: 0 }, "Mango Capital", "ask");
+check({ field: "robotics" }, "Autotech Ventures", "ask");
+check({ field: "health" }, "RH Capital", "ask");
 assert(canLead(base, fund("Schematic Ventures")));
 assert(!canLead(base, fund("Mango Capital")));
 assert(canLead({ ...base, round: 1 }, fund("Precursor Ventures")));

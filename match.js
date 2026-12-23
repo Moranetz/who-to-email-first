@@ -7,7 +7,7 @@ const FIELDS = {
   health: "Health software", bio: "Biotech", market: "Marketplace", crypto: "Crypto",
 };
 /** The fields the page offers. Add one when enough funds name it: `node test.js` prints the coverage. */
-const OFFERED = ["aiinfra", "devtools", "enterprise", "fintech", "health", "robotics"];
+const OFFERED = ["aiinfra", "devtools", "enterprise", "fintech", "health", "consumer", "hardware", "robotics"];
 const PLACES = { us: "United States", canmex: "Canada or Mexico", americas: "Latin America", other: "Another region" };
 const AREA = {
   us: ["us"], na: ["us", "canmex"], americas: ["us", "canmex", "americas"], world: ["us", "canmex", "americas", "other"],
@@ -43,6 +43,7 @@ function fieldRule(c, f) {
   const field = lower(FIELDS[c.field]);
   if (f.wont?.includes(c.field)) return no(`They don’t back ${field}`);
   if (f.ai && !c.ai) return no("They only back AI products");
+  if (f.niche && f.fits?.includes(c.field)) return ask(`Only if it’s for ${f.niche}`);
   if (f.fits?.includes(c.field)) return fit(`They back ${field}`);
   if (f.any) return fit("They’re open to most fields");
   return f.only ? no(`${FIELDS[c.field]} isn’t their focus`) : ask(`They don’t mention ${field}`);

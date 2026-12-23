@@ -133,7 +133,7 @@
 
   function group(key, title, items, draw) {
     if (!items.length) return "";
-    const open = state.groups[key] || (key !== "skip" && items.some((x) => x.fund.name === state.open));
+    const open = (state.groups[key] ?? (key === "maybe" && $("#results").dataset.empty === "true")) || (key !== "skip" && items.some((x) => x.fund.name === state.open));
     return `<details data-group="${key}"${open ? " open" : ""}><summary>${title}</summary>${items.map(draw).join("")}</details>`;
   }
   const skipped = ({ fund, rules }) =>
@@ -151,6 +151,7 @@
     const sent = [...fits, ...maybe].filter((x) => state.sent[x.fund.name]).length;
     const first = shortlist(fits, TOP);
     const rest = fits.filter((x) => !first.includes(x));
+    $("#results").dataset.empty = !first.length;
     $("#results").innerHTML =
       (first.length
         ? first.map(row).join("")
