@@ -1,0 +1,360 @@
+/** The page. Rules live in match.js and funds in funds.js. Nothing here leaves the browser. */
+(() => {
+  "use strict";
+
+  const STORE = "founder-list-v3";
+  const TOP = 5;
+  const $ = (selector) => document.querySelector(selector);
+  const escape = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const longDate = new Date(`${CHECKED}T12:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+
+  // ---------- State: saved in this browser, and the round itself in the link ----------
+
+  const DEFAULTS = { stage: "seed", field: "aiinfra", round: 3, place: "us", ai: true, name: "", building: "", proof: "" };
+  const state = { round: { ...DEFAULTS }, sent: {}, open: null, groups: {} };
+
+  function accept(input) {
+    const r = state.round;
+    if (Object.hasOwn(STAGES, input.stage)) r.stage = input.stage;
+    if (OFFERED.includes(input.field)) r.field = input.field;
+    if (Object.hasOwn(PLACES, input.place)) r.place = input.place;
+    if (input.round != null && +input.round > 0 && +input.round < 1000) r.round = +input.round;
+    if (input.ai != null) r.ai = input.ai === true || input.ai === "1";
+    for (const key of ["name", "building", "proof"]) if (typeof input[key] === "string") r[key] = input[key];
+  }
+  function load() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE)) || {};
+      accept(saved.round || {});
+      for (const f of FUNDS) if (typeof saved.sent?.[f.name] === "string") state.sent[f.name] = saved.sent[f.name];
+    } catch { /* first visit, or storage is blocked */ }
+    const link = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
+    accept({ stage: link.stage, field: link.field, place: link.place, round: link.round, ai: link.ai });
+  }
+  function shareHash() {
+    const { stage, field, round, place, ai } = state.round;
+    return `#${new URLSearchParams({ round, stage, field, ai: ai ? 1 : 0, place })}`;
+  }
+  function save() {
+    try {
+      localStorage.setItem(STORE, JSON.stringify({ round: state.round, sent: state.sent }));
+    } catch { /* storage is blocked, so the page just won't remember */ }
+  }
+
+  // ---------- One logarithmic dollar scale for the axis, every bar and the round line ----------
+
+  const LOW = 0.05, HIGH = 25;
+  const TICKS = [0.1, 0.25, 0.5, 1, 2, 5, 10, 20];
+  const MINOR = new Set([0.25, 0.5, 2, 10]);
+  const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+  const place = (m) => clamp((Math.log(m / LOW) / Math.log(HIGH / LOW)) * 100, 0, 100);
+  const amount = (percent) => {
+    const m = LOW * (HIGH / LOW) ** (percent / 100);
+    const step = m < 1 ? 0.05 : m < 5 ? 0.25 : m < 10 ? 0.5 : 1;
+    return +(Math.round(m / step) * step).toFixed(2);
+  };
+
+  // ---------- The email ----------
+
+  function email(fund) {
+    const r = state.round;
+    const or = (value, blank) => value.trim().replace(/\.+$/, "") || `[${blank}]`;
+    const building = or(r.building, "what you're building");
+    return {
+      subject: capital(building),
+      body: [
+        `Hi ${fund.name} team,`,
+        `We're building ${building}. ${capital(or(r.proof, "your best proof so far"))}.`,
+        `We're raising ${r.round > 0 ? money(r.round) : "[your round]"} at ${lower(STAGES[r.stage])}. Your site says your first checks are ${range(fund)}, so I'm asking you directly: would you want to see more?`,
+        or(r.name, "your name"),
+      ].join("\n\n"),
+    };
+  }
+  const isMail = (fund) => fund.to.startsWith("mailto:");
+  function target(fund) {
+    if (!isMail(fund)) return fund.to;
+    const { subject, body } = email(fund);
+    return `${fund.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+  /** The letter, with the founder's own words typed straight into it. */
+  function letter(fund) {
+    const blank = (key, hint) =>
+      `<span class="blank" contenteditable="true" role="textbox" spellcheck="true" data-text="${key}" data-hint="${hint}" aria-label="${hint}">${escape(state.round[key])}</span>`;
+    const [hello, , ask] = email(fund).body.split("\n\n");
+    return `<p class="subject">Subject: <span id="subject">${escape(subjectLine(fund))}</span></p>
+      <p>${escape(hello)}</p>
+      <p>We're building ${blank("building", "your product in a few words")}. ${blank("proof", "Your best proof so far")}.</p>
+      <p>${escape(ask)}</p>
+      <p>${blank("name", "Your name")}</p>`;
+  }
+  const subjectLine = (fund) => (state.round.building.trim() ? email(fund).subject : "Your product in a few words");
+
+  // ---------- Drawing ----------
+
+  function panel({ fund }) {
+    const write = `<a id="target" href="${escape(target(fund))}" target="_blank" rel="noopener">${isMail(fund) ? "Open in email" : "Open their page"}</a>`;
+    const copyButton = `<button type="button" data-copy>Copy</button>`;
+    return `<div class="panel">
+      <div>
+        <blockquote>“${escape(fund.say)}”</blockquote>
+        <p class="cite"><a href="${escape(fund.src)}" target="_blank" rel="noopener">From their site</a></p>
+        <p>${escape(fund.how)}</p>
+      </div>
+      <div class="letter">
+        ${isMail(fund) ? `<p class="to">To: ${escape(fund.to.slice(7))}</p>` : ""}
+        ${letter(fund)}
+        <div class="actions">${isMail(fund) ? write + copyButton : copyButton + write}
+          <button type="button" data-sent>${state.sent[fund.name] ? "Mark as not sent" : "Mark as sent"}</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function row(item) {
+    const { fund, rules, lead } = item;
+    const sent = state.sent[fund.name];
+    const open = state.open === fund.name;
+    const left = place(fund.min || LOW);
+    const width = place(fund.max) - left;
+    const role = sent ? `Sent ${sent}` : lead ? "Could lead" : "";
+    const questions = rules.filter((x) => x.result === "ask").map((x) => x.why);
+    const edge = `${fund.min ? "" : " from-zero"}${fund.max > HIGH ? " beyond" : ""}`;
+    return `<div class="fund${lead ? " lead" : ""}${sent ? " sent" : ""}">
+      <button type="button" class="cols" data-open="${escape(fund.name)}" aria-expanded="${open}">
+        <span><span class="name">${escape(fund.name)}</span><span class="does">${escape(fund.does)}</span></span>
+        <span class="terms">${capital(range(fund))}${role ? `<small>${role}</small>` : ""}</span>
+        <span class="lane" aria-hidden="true"><span class="bar${edge}" style="left:${left}%;width:${width}%"></span>${state.round.round > 0 ? `<span class="round" style="left:${place(state.round.round)}%"></span>` : ""}</span>
+      </button>
+      ${questions.length ? `<p class="note">${escape(questions.join(". "))}.</p>` : ""}
+      ${open ? panel(item) : ""}
+    </div>`;
+  }
+
+  function group(key, title, items, draw) {
+    if (!items.length) return "";
+    const open = state.groups[key] || (key !== "skip" && items.some((x) => x.fund.name === state.open));
+    return `<details data-group="${key}"${open ? " open" : ""}><summary>${title}</summary>${items.map(draw).join("")}</details>`;
+  }
+  const skipped = ({ fund, rules }) =>
+    `<div class="skip"><span class="name">${escape(fund.name)}</span><span>${escape(rules.filter((x) => x.result === "no").map((x) => x.why).join(". "))}.</span></div>`;
+
+  function sorted() {
+    const list = rank(answers(), FUNDS);
+    const by = (v) => list.filter((x) => x.verdict === v);
+    return { list, fits: by("fit"), maybe: by("ask"), skip: by("no") };
+  }
+
+  function drawResults() {
+    const { fits, maybe, skip } = sorted();
+    if (state.open && ![...fits, ...maybe].some((x) => x.fund.name === state.open)) state.open = null;
+    const sent = [...fits, ...maybe].filter((x) => state.sent[x.fund.name]).length;
+    const first = shortlist(fits, TOP);
+    const rest = fits.filter((x) => !first.includes(x));
+    $("#results").innerHTML =
+      (first.length
+        ? first.map(row).join("")
+        : `<p class="empty">${maybe.length ? "No clear fit, but some are worth checking." : "None of these funds fit this round. Try dragging the line."}</p>`) +
+      group("more", `${rest.length} more that fit`, rest, row) +
+      group("maybe", `${maybe.length} maybe${maybe.length === 1 ? "" : "s"}, with something to check`, maybe, row) +
+      group("skip", `${skip.length} to skip, and why`, skip, skipped);
+    const leads = first.filter((x) => x.lead).length;
+    const leadNote = !first.length ? "" : leads ? `${leads} could lead your round` : "None of these say they’d lead a round this size";
+    $("#sent").textContent = [leadNote, sent && `${sent} sent`].filter(Boolean).join(", ");
+    drawRoundLine();
+  }
+
+  function drawRoundLine() {
+    const { round } = state.round;
+    const flag = $("#flag");
+    flag.hidden = !(round > 0);
+    flag.textContent = `${money(round || 0)} round`;
+    flag.style.left = `${place(round || LOW)}%`;
+    $("#drag").setAttribute("aria-valuetext", money(round || 0));
+  }
+
+  /** Shows each menu's choice in the sentence, and makes the round box as wide as its number. */
+  const ruler = document.createElement("canvas").getContext("2d");
+  function fitBlanks() {
+    for (const el of document.querySelectorAll(".pick select")) el.previousElementSibling.textContent = el.selectedOptions[0].text;
+    const el = $("#ask").elements.round;
+    const css = getComputedStyle(el);
+    ruler.font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
+    const text = el.value || "0";
+    const spacing = (parseFloat(css.letterSpacing) || 0) * text.length;
+    el.style.width = `${Math.ceil(ruler.measureText(text).width + spacing) + 2}px`;
+  }
+
+  // Choosing AI infrastructure already answers the AI question, so don't ask it twice.
+  const isAI = () => state.round.field === "aiinfra" || state.round.ai;
+  const answers = () => ({ ...state.round, ai: isAI() });
+  const drawAI = () => ($("#ai").hidden = state.round.field === "aiinfra");
+
+  function drawForm() {
+    const form = $("#ask").elements;
+    const options = (map, label = lower) => Object.entries(map).map(([k, v]) => `<option value="${k}">${escape(label(v))}</option>`).join("");
+    form.stage.innerHTML = options(STAGES);
+    form.field.innerHTML = options(Object.fromEntries(OFFERED.map((k) => [k, FIELDS[k]])));
+    form.place.innerHTML = options(PLACES, (v) => (v === "United States" ? "the United States" : lower(v)));
+    for (const key of ["stage", "field", "place", "round"]) form[key].value = state.round[key];
+    form.ai.checked = state.round.ai;
+    $("#drag").value = place(state.round.round);
+    drawAI();
+    fitBlanks();
+  }
+
+  // ---------- Events ----------
+
+  function changed() {
+    save();
+    try { history.replaceState(null, "", shareHash()); } catch { /* some browsers block this on local files */ }
+    fitBlanks();
+    drawResults();
+  }
+  function setRound(value, from) {
+    if (value === state.round.round) return;
+    state.round.round = value;
+    if (from !== "text") $("#ask").elements.round.value = value;
+    if (from !== "drag") $("#drag").value = place(value || LOW);
+    changed();
+  }
+
+  $("#ask").addEventListener("submit", (e) => e.preventDefault());
+  $("#ask").addEventListener("input", ({ target: el }) => {
+    if (el.name === "round") {
+      const value = parseFloat(el.value.replace(/[^\d.]/g, ""));
+      fitBlanks();
+      return setRound(value > 0 && value < 1000 ? value : 0, "text");
+    }
+    state.round[el.name] = el.name === "ai" ? el.checked : el.value;
+    drawAI();
+    changed();
+  });
+
+  // Dragging is handled here so the line stays under the pointer. The range input keeps the keyboard working.
+  const drag = $("#drag");
+  let dragging = false;
+  const follow = (e) => {
+    const box = drag.getBoundingClientRect();
+    const percent = clamp(((e.clientX - box.left) / box.width) * 100, 0, 100);
+    drag.value = percent;
+    setRound(amount(percent), "drag");
+  };
+  drag.addEventListener("pointerdown", (e) => {
+    if (e.button) return;
+    e.preventDefault();
+    drag.focus({ preventScroll: true });
+    dragging = true;
+    follow(e);
+  });
+  addEventListener("pointermove", (e) => dragging && follow(e));
+  for (const type of ["pointerup", "pointercancel"]) addEventListener(type, () => (dragging = false));
+  drag.addEventListener("keydown", (e) => {
+    const direction = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (!direction) return;
+    e.preventDefault();
+    let percent = place(state.round.round || LOW);
+    do percent += direction * 0.25;
+    while (amount(percent) === state.round.round && percent > 0 && percent < 100);
+    setRound(amount(clamp(percent, 0, 100)), "keys");
+  });
+
+  const results = $("#results");
+  results.addEventListener("click", (e) => {
+    const button = e.target.closest("button");
+    if (!button) return;
+    const fund = FUNDS.find((f) => f.name === state.open);
+    if (button.dataset.open) {
+      const name = button.dataset.open;
+      state.open = state.open === name ? null : name;
+      const before = button.getBoundingClientRect().top;
+      drawResults();
+      const now = [...results.querySelectorAll("[data-open]")].find((b) => b.dataset.open === name);
+      scrollBy(0, now.getBoundingClientRect().top - before); // keep the row where it was clicked
+      now.focus({ preventScroll: true });
+    } else if ("copy" in button.dataset) {
+      const { subject, body } = email(fund);
+      copy(`Subject: ${subject}\n\n${body}`, /\[/.test(subject + body) ? "Copied. Fill in the [brackets] before you send it." : "Email copied");
+    } else if ("sent" in button.dataset) {
+      if (state.sent[fund.name]) delete state.sent[fund.name];
+      else state.sent[fund.name] = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      save();
+      drawResults();
+      results.querySelector("[data-sent]").focus({ preventScroll: true });
+    }
+  });
+  results.addEventListener("input", ({ target: el }) => {
+    if (!el.dataset.text) return;
+    state.round[el.dataset.text] = el.textContent.replace(/\s+/g, " ");
+    if (!el.textContent.trim()) el.textContent = ""; // browsers leave a stray line break behind
+    save();
+    const fund = FUNDS.find((f) => f.name === state.open);
+    $("#subject").textContent = subjectLine(fund);
+    $("#target").href = target(fund);
+  });
+  // Safari focuses an empty blank when it's clicked but leaves the cursor outside, so typing does nothing.
+  results.addEventListener("click", ({ target: el }) => {
+    if (el.classList.contains("blank") && !el.textContent) getSelection().collapse(el, 0);
+  });
+  // The blanks take one line of plain text: no pasted formatting, and Enter moves on.
+  results.addEventListener("paste", (e) => {
+    if (!e.target.closest?.(".blank")) return;
+    e.preventDefault();
+    document.execCommand("insertText", false, e.clipboardData.getData("text/plain").replace(/\s+/g, " "));
+  });
+  results.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || !e.target.classList.contains("blank")) return;
+    e.preventDefault();
+    const blanks = [...results.querySelectorAll(".blank")];
+    (blanks[blanks.indexOf(e.target) + 1] || results.querySelector(".actions > *")).focus();
+  });
+  results.addEventListener("toggle", ({ target: el }) => { if (el.dataset?.group) state.groups[el.dataset.group] = el.open; }, true);
+
+  async function copy(text, message) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const area = Object.assign(document.createElement("textarea"), { value: text });
+      document.body.append(area);
+      area.select();
+      const worked = document.execCommand("copy");
+      area.remove();
+      if (!worked) message = "Your browser blocked copying. Select the text instead.";
+    }
+    toast(message);
+  }
+  let timer;
+  function toast(message) {
+    $("#toast").textContent = message;
+    $("#toast").classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(() => $("#toast").classList.remove("show"), 2600);
+  }
+
+  $("#link").addEventListener("click", () => copy(location.href.split("#")[0] + shareHash(), "Link copied. It holds your round, never your name or company."));
+  $("#csv").addEventListener("click", () => {
+    const verdicts = { fit: "Fits", ask: "Check first", no: "Skip" };
+    const cell = (v) => `"${String(v).replace(/"/g, '""')}"`;
+    const rows = sorted().list.map(({ fund, rules, verdict: v, lead }) => [
+      fund.name, verdicts[v], v === "no" ? "" : lead ? "Could lead" : "Could join", range(fund), fund.does,
+      rules.filter((x) => x.result === v).map((x) => x.why).join(". "), fund.how, fund.to.replace("mailto:", ""), fund.src, state.sent[fund.name] || "",
+    ]);
+    const header = ["Fund", "Match", "Role", "First check", "Backs", "Why", "How to reach them", "Contact", "Source", "Sent"];
+    const csv = "\ufeff" + [header, ...rows].map((r) => r.map(cell).join(",")).join("\r\n");
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: "funds-to-email.csv" });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast("List downloaded");
+  });
+  addEventListener("resize", fitBlanks);
+  addEventListener("hashchange", () => { load(); drawForm(); drawResults(); });
+
+  // ---------- Start ----------
+
+  load();
+  $("#scope").textContent = `${FUNDS.length} early-stage funds, checked ${longDate}`;
+  $("#source").textContent = `Each fund’s own website, read on ${longDate}. The quotes are word for word. The one-line summaries and the matching are ours, so check the fund’s site before you write.`;
+  $("#ticks").innerHTML = TICKS.map((t) => `<span class="tick${MINOR.has(t) ? " minor" : ""}" style="left:${place(t)}%">${money(t)}</span>`).join("");
+  drawForm();
+  drawResults();
+})();

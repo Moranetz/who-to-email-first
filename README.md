@@ -1,0 +1,34 @@
+# Who should I email first?
+
+A founder raising $3M at seed for AI infrastructure opens this page and gets five funds to write to, each with its check size, a line from its own website and a letter to finish. The funds that would turn them down are listed too, with the reason.
+
+It covers AI infrastructure, developer tools, enterprise software and fintech. The list is 29 early-stage funds, so plenty of good ones are missing. At Series A it finds only three or four per field.
+
+## Use it
+
+Download the folder and open `index.html`. There is nothing to install. What you type stays in your browser.
+
+## Fix a fund
+
+If an entry is wrong, [open an issue](../../issues/new/choose) with a link to the page that says otherwise. Funds can correct their own entry or ask to be removed the same way.
+
+To change it yourself, edit `funds.js` and run both checks:
+
+```
+node test.js      # the rules, the data, and how well each field is covered
+node recheck.js   # opens every fund's site and reports any quote that has changed
+```
+
+| File | What it does |
+|---|---|
+| `funds.js` | The funds. Each has a line copied from its own website |
+| `match.js` | The matching rules and the order |
+| `app.js`, `style.css` | The page |
+
+## What it gets wrong
+
+The quotes are word for word. Which fields a fund backs, and whether it could lead, are a reading of its site, so some will be wrong. The page can't see whether a fund is still writing checks this month.
+
+## License
+
+The code is MIT. Quotes belong to the funds that wrote them.

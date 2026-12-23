@@ -1,0 +1,72 @@
+/** Run with: node test.js */
+const assert = require("assert");
+const { FUNDS } = require("./funds.js");
+const { STAGES, FIELDS, OFFERED, PLACES, match, verdict, canLead, rank, range, shortlist } = require("./match.js");
+
+const base = { stage: "seed", round: 3, place: "us", field: "aiinfra", ai: true };
+const fund = (name) => FUNDS.find((f) => f.name === name) || assert.fail(`no fund called ${name}`);
+const check = (change, name, expected) =>
+  assert.equal(verdict(match({ ...base, ...change }, fund(name))), expected, `${name} ${JSON.stringify(change)}`);
+
+// Rules
+check({}, "Mango Capital", "fit");
+check({ field: "consumer" }, "Mango Capital", "no");
+check({}, "Baukunst", "no");
+check({ stage: "pre", round: 2 }, "Baukunst", "fit");
+check({}, "Root Ventures", "ask");
+check({ round: 5 }, "Root Ventures", "fit");
+check({ round: 2 }, "Root Ventures", "no");
+check({ round: 8 }, "Precursor Ventures", "no");
+check({ ai: false }, "Vela Partners", "no");
+check({ field: "commerce" }, "Sugar Capital", "fit");
+check({}, "Sugar Capital", "no");
+check({ place: "other" }, "NextGen Venture Partners", "no");
+check({ place: "other" }, "Weekend Fund", "fit");
+check({ round: 0 }, "Mango Capital", "ask");
+assert(canLead(base, fund("Schematic Ventures")));
+assert(!canLead(base, fund("Mango Capital")));
+assert(canLead({ ...base, round: 1 }, fund("Precursor Ventures")));
+assert(!canLead({ ...base, round: 1.2 }, fund("Precursor Ventures")));
+assert.equal(range(fund("Precursor Ventures")), "up to $500K");
+
+// Data
+assert.equal(new Set(FUNDS.map((f) => f.name)).size, FUNDS.length, "duplicate fund");
+for (const f of FUNDS) {
+  for (const key of ["name", "does", "say", "src", "how", "to"]) assert(f[key], `${f.name} is missing ${key}`);
+  assert(f.min <= f.max, f.name);
+  assert(/^(https:|mailto:)/.test(f.to) && f.src.startsWith("https:"), `${f.name} has a bad link`);
+  for (const x of [...(f.fits || []), ...(f.wont || [])]) assert(FIELDS[x], `${f.name}: ${x}`);
+  for (const x of f.fits || []) assert(!f.wont?.includes(x), `${f.name} both backs and rules out ${x}`);
+}
+
+// Every founder gets a sorted list, and never a "no" above a "yes"
+const rounds = { pre: [0.5, 1, 2], seed: [2, 3, 5], a: [10, 15] };
+const order = { fit: 0, ask: 1, no: 2 };
+let thinnest = { count: Infinity };
+for (const stage in STAGES)
+  for (const field in FIELDS)
+    for (const place in PLACES)
+      for (const round of rounds[stage]) {
+        const list = rank({ stage, field, round, place, ai: false }, FUNDS);
+        list.forEach((x, i) => i && assert(order[x.verdict] >= order[list[i - 1].verdict]));
+        const count = list.filter((x) => x.verdict !== "no").length;
+        if (place === "us" && count < thinnest.count) thinnest = { count, stage, field, round };
+      }
+// The short list never hides a fund that could lead
+for (const field of OFFERED)
+  for (const stage in STAGES)
+    for (const round of rounds[stage]) {
+      const fits = rank({ stage, field, round, place: "us", ai: true }, FUNDS).filter((x) => x.verdict === "fit");
+      const top = shortlist(fits);
+      const leads = (list) => list.filter((x) => x.lead).length;
+      assert.equal(new Set(top).size, Math.min(5, fits.length));
+      assert(leads(top) >= Math.min(2, leads(fits)), `${field} ${stage} ${round}`);
+    }
+
+console.log("\nCoverage for a $3M US seed round. * = offered on the page");
+for (const field in FIELDS) {
+  const fits = rank({ stage: "seed", field, round: 3, place: "us", ai: field === "aiinfra" }, FUNDS).filter((x) => x.verdict === "fit");
+  const named = fits.filter((x) => x.fund.fits?.includes(field)).length;
+  console.log(`${OFFERED.includes(field) ? "*" : " "} ${FIELDS[field].padEnd(28)} ${String(fits.length).padStart(2)} fit, ${named} name it, ${fits.filter((x) => x.lead).length} could lead`);
+}
+console.log(`\nAll tests pass. ${FUNDS.length} funds. Fewest options for a US founder: ${thinnest.count} (${thinnest.stage}, ${thinnest.field}, $${thinnest.round}M).`);

@@ -1,0 +1,93 @@
+/** The matching rules. Plain code, so a founder or a fund can see why a name is on the list. */
+const STAGES = { pre: "Pre-seed", seed: "Seed", a: "Series A" };
+const FIELDS = {
+  aiinfra: "AI infrastructure", enterprise: "Enterprise software", smb: "Small-business software",
+  devtools: "Developer tools", consumer: "Consumer app", commerce: "Consumer brand or commerce",
+  hardware: "Hardware", robotics: "Robotics or manufacturing", fintech: "Fintech",
+  health: "Health software", bio: "Biotech", market: "Marketplace", crypto: "Crypto",
+};
+/** The fields the page offers. Add one when enough funds name it: `node test.js` prints the coverage. */
+const OFFERED = ["aiinfra", "devtools", "enterprise", "fintech"];
+const PLACES = { us: "United States", canmex: "Canada or Mexico", americas: "Latin America", other: "Another region" };
+const AREA = {
+  us: ["us"], na: ["us", "canmex"], americas: ["us", "canmex", "americas"], world: ["us", "canmex", "americas", "other"],
+};
+
+const TOO_SMALL = 0.05; // a check under 5% of the round isn't worth the founder's time
+const MOST_OF_ROUND = 0.7; // a smallest check above this would crowd everyone else out
+const LEAD_SHARE = 0.4; // a lead usually takes at least this much
+
+const money = (m) => (m >= 1 ? `$${+m.toFixed(2)}M` : `$${Math.round(m * 1000)}K`);
+const range = (f) =>
+  f.min === f.max ? money(f.min) : f.min ? `${money(f.min)} to ${money(f.max)}` : `up to ${money(f.max)}`;
+const lower = (s) => (/^(AI|Series|United|Canada|Latin)/.test(s) ? s : s[0].toLowerCase() + s.slice(1));
+
+const fit = (why) => ({ result: "fit", why });
+const ask = (why) => ({ result: "ask", why });
+const no = (why) => ({ result: "no", why });
+
+function stageRule(c, f) {
+  if (!f.stages) return c.stage === "a" ? ask("They only say early stage") : fit("They invest early");
+  if (f.stages.includes(c.stage)) return fit(`They invest at ${lower(STAGES[c.stage])}`);
+  return no(`They only list ${f.stages.map((s) => lower(STAGES[s])).join(" and ")}`);
+}
+function roundRule(c, f) {
+  if (!(c.round > 0)) return ask("Add your round size");
+  if (f.min > c.round) return no(`Their smallest check, ${money(f.min)}, is more than your round`);
+  if (f.cap && c.round > f.cap) return no(`They join rounds of ${money(f.cap)} or less`);
+  if (f.max < c.round * TOO_SMALL) return no(`Their biggest check, ${money(f.max)}, is tiny next to your round`);
+  if (f.min > c.round * MOST_OF_ROUND) return ask("They’d want most of your round");
+  return fit(`They write ${range(f)}`);
+}
+function fieldRule(c, f) {
+  const field = lower(FIELDS[c.field]);
+  if (f.wont?.includes(c.field)) return no(`They don’t back ${field}`);
+  if (f.ai && !c.ai) return no("They only back AI products");
+  if (f.fits?.includes(c.field)) return fit(`They back ${field}`);
+  if (f.any) return fit("They’re open to most fields");
+  return f.only ? no(`${FIELDS[c.field]} isn’t their focus`) : ask(`They don’t mention ${field}`);
+}
+function placeRule(c, f) {
+  if (!f.geo) return c.place === "us" ? fit("You’re both in the US") : ask("They don’t say if they invest outside the US");
+  if (AREA[f.geo].includes(c.place)) return fit("Your location works for them");
+  return f.geo === "us" ? no("They focus on the US") : ask("You’re outside their main area");
+}
+
+const match = (c, f) => [stageRule(c, f), roundRule(c, f), fieldRule(c, f), placeRule(c, f)];
+const verdict = (rules) => ["no", "ask"].find((v) => rules.some((r) => r.result === v)) || "fit";
+const canLead = (c, f) => Boolean(f.lead) && !(c.round > f.leadCap) && f.max >= c.round * LEAD_SHARE;
+
+/**
+ * The short list. A round needs a lead, so if funds that could lead fit but rank lower,
+ * the best two take the last places.
+ */
+function shortlist(fits, size = 5, leads = 2) {
+  const top = fits.slice(0, size);
+  const extra = fits.slice(size).filter((x) => x.lead);
+  while (extra.length && top.filter((x) => x.lead).length < leads) {
+    const last = top.findLastIndex((x) => !x.lead);
+    top.splice(last, 1);
+    top.push(extra.shift());
+  }
+  return top;
+}
+
+/** Best first: fewest open questions, then named field, able to lead, quick to answer, bigger check. */
+function rank(c, funds) {
+  const score = ({ fund, rules, verdict: v }) =>
+    ({ fit: 0, ask: 100, no: 1000 })[v] +
+    rules.filter((r) => r.result === "ask").length * 10 -
+    (fund.fits?.includes(c.field) ? 6 : 0) -
+    (canLead(c, fund) ? 4 : 0) -
+    (fund.fast ? 3 : 0);
+  const share = (x) => Math.min(x.fund.max, c.round || 0);
+  return funds
+    .map((fund) => {
+      const rules = match(c, fund);
+      return { fund, rules, verdict: verdict(rules), lead: canLead(c, fund) };
+    })
+    .sort((a, b) => score(a) - score(b) || share(b) - share(a) || a.fund.name.localeCompare(b.fund.name));
+}
+
+if (typeof module !== "undefined")
+  module.exports = { STAGES, FIELDS, OFFERED, shortlist, PLACES, money, range, lower, match, verdict, canLead, rank };

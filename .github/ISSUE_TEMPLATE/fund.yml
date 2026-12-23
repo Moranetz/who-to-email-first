@@ -1,0 +1,17 @@
+name: Correct or add a fund
+description: For founders who spot a mistake, and for funds fixing their own entry
+title: "Fund: "
+body:
+  - type: input
+    id: fund
+    attributes: { label: Fund }
+    validations: { required: true }
+  - type: textarea
+    id: change
+    attributes:
+      label: What should it say?
+      description: Check size, stage, fields, location, whether you lead, or how to reach you. Or ask to be removed.
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Link to the page that says so, description: "If you work at the fund and it isn't on your site, say that instead." }

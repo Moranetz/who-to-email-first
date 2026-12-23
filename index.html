@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Say what you're raising. See which early-stage funds to email first, how each one wants to be pitched, and which to skip.">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Who should I email first?</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 8h9' stroke='%2315181c' stroke-width='3'/%3E%3Cpath d='M12.5 1v14' stroke='%238c1218' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Who should I email first?</h1>
+    <p id="scope"></p>
+  </header>
+
+  <main>
+    <form id="ask" aria-label="Your round">
+      <p class="ask">
+        Raising <span class="keep">$<input name="round" type="text" inputmode="decimal" autocomplete="off" aria-label="Round size, in millions of dollars">M</span>
+        at <span class="pick"><span aria-hidden="true"></span><select name="stage" aria-label="Stage"></select></span>
+        for <span class="pick"><span aria-hidden="true"></span><select name="field" aria-label="What you’re building"></select></span>
+      </p>
+      <p class="details">
+        <label>Based in <span class="pick"><span aria-hidden="true"></span><select name="place"></select></span></label>
+        <label id="ai"><input name="ai" type="checkbox"> AI is core to the product</label>
+      </p>
+    </form>
+
+    <h2 class="count">Start with these <span id="sent"></span></h2>
+    <div class="axis cols">
+      <span class="axis-name">Fund</span>
+      <span class="axis-name second">First check</span>
+      <div class="lane" id="lane">
+        <div id="ticks" aria-hidden="true"></div>
+        <output class="flag" id="flag"></output>
+        <input class="drag" id="drag" type="range" min="0" max="100" step="0.5" aria-label="Round size">
+      </div>
+    </div>
+
+    <div id="results"></div>
+
+    <div class="tools">
+      <button type="button" id="link">Copy link to this search</button>
+      <button type="button" id="csv">Download the list</button>
+    </div>
+  </main>
+
+  <footer>
+    <section>
+      <h2>How the order works</h2>
+      <p>Funds that fit on stage, round size, field and location come first. Among those, a fund ranks higher if it names your field, could lead your round, or promises a quick answer. The top five always make room for up to two funds that could lead, because a round needs one. “Could lead” means its site says it leads rounds and its biggest check covers at least 40% of yours.</p>
+    </section>
+    <section>
+      <h2>What it can’t tell you</h2>
+      <p>It covers AI infrastructure, developer tools, enterprise software and fintech, and it’s thin at Series A. It doesn’t know whether a fund is writing checks this month, or whether it already backs your competitor. An introduction from someone the partner trusts still beats a cold email.</p>
+    </section>
+    <section>
+      <h2>Where the facts come from</h2>
+      <p id="source"></p>
+      <p><a href="https://github.com/Moranetz/who-to-email-first/issues/new/choose">Correct or remove a fund</a></p>
+    </section>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">This page needs JavaScript to match you with funds.</p></noscript>
+  <script src="funds.js"></script>
+  <script src="match.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
