@@ -12,7 +12,7 @@
  * ai      AI must be core.         lead  they say they lead rounds.
  * cap     largest round they join. fast  they promise a quick answer.
  * leadCap largest round they lead, when they say so.
- * geo     us | na | americas | world | ca | eu | latam. Missing when the site doesn't say.
+ * geo     us | na | americas | world | ca | eu | latam, or a list of places. Missing when the site doesn't say.
  * strict  they say they can't invest outside geo.
  * from    the part of that region they back, when it's narrower.
  * native  the check in the fund's own currency. min and max are then rough dollar amounts for the scale.
@@ -114,5 +114,12 @@ const FUNDS=[
 {name:"NXTP",does:"B2B technology, AI, fintech and commerce",min:0.5,max:3,lead:1,only:1,stages:["pre","seed","a"],geo:"latam",fits:["enterprise","fintech","aiinfra","devtools","commerce"],say:"Our typical check size for seed rounds ranges from $500k to $3M USD",src:"https://nxtp.vc/philosophy",how:"Email them.",to:"mailto:info@nxtp.vc"},
 {name:"Newtopia",does:"Any sector, for Latin American founders",min:0.1,max:1,lead:1,any:1,stages:["pre","seed"],geo:"latam",fits:["fintech","enterprise","crypto","commerce","health"],say:"backing Latin American founders with $100K-$1M first checks",src:"https://newtopia.vc",how:"Apply on their site. They like to see you early.",to:"https://newtopia.vc/apply"},
 {name:"Hi Ventures",does:"Fintech, commerce, health and work",min:1,max:5,lead:1,fits:["fintech","commerce","health"],wont:["hardware","bio","crypto"],stages:["pre","seed","a"],geo:"latam",say:"Our ticket sizes have ranged from $1 to $5 million dollars",src:"https://hi.vc/faq",how:"Email your deck or a short blurb, with the round details.",to:"mailto:say@hi.vc"},
+{name:"IQ Capital",does:"Deep tech sold to businesses",min:1,max:10,lead:1,fits:["hardware","aiinfra","bio"],stages:["pre","seed","a"],geo:"eu",say:"we lead with $1-10m first tickets",src:"https://www.iqcapital.vc/contact",how:"Submit a deck on their contact page.",to:"https://www.iqcapital.vc/contact"},
+{name:"Possible Ventures",does:"Deep tech: energy, space, health and compute",min:0.4,max:2.3,native:"€350K to €2M",fits:["hardware","robotics","health"],stages:["pre","seed"],geo:["eu","us"],say:"First cheque €350k to €2m, at pre-seed or seed",src:"https://www.possible.ventures/pitch-us",how:"Use their pitch form. Have a one-file PDF deck ready.",to:"https://www.possible.ventures/pitch-us"},
+{name:"BACKED",does:"Early-stage. Sectors not stated",min:0.5,max:5,lead:1,stages:null,geo:"eu",say:"We lead and invest early, with average ticket size $500K - $5M",src:"https://www.backed.vc/",how:"Use their contact page.",to:"https://www.backed.vc/contact"},
+{name:"SMOK Ventures",does:"Founders from Central and Eastern Europe",min:0.1,max:1,stages:null,geo:"eu",from:"Central or Eastern Europe",say:"Our initial ticket size is between $100-1M USD",src:"https://www.smok.vc/faq/",how:"Email them.",to:"mailto:smok@smok.vc"},
+{name:"Faber",does:"Deep tech, mostly in Southern Europe",min:0,max:2.9,native:"up to €2.5M",stages:["pre","seed"],geo:"eu",say:"First ticket up to €2.5M",src:"https://faber.vc",how:"Their site gives no pitch address. Ask for an introduction.",to:"https://faber.vc"},
+{name:"Serena",does:"Applied AI, energy and deep tech",min:0.1,max:17.5,native:"€100K to €15M",lead:1,fits:["aiinfra","enterprise"],stages:["pre","seed","a"],geo:["eu","us"],say:"check size ranging from €100K to €15 million for our first ticket",src:"https://www.serena.vc/",how:"Their site gives no pitch address. Ask for an introduction.",to:"https://www.serena.vc/"},
+{name:"Together Fund",does:"AI founders between the US and India",min:1,max:10,ai:1,fits:["aiinfra","enterprise"],stages:["seed","a"],geo:["us","other"],from:"India, or building between India and the US",say:"typically writing initial checks of $1M-$10M at Seed and Series A",src:"https://www.together.fund/",how:"Use their contact page.",to:"https://www.together.fund/contact"},
 ];
 if(typeof module!=="undefined")module.exports={FUNDS,CHECKED};

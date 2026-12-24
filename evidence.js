@@ -1435,6 +1435,100 @@ const EVIDENCE = {
    "We invest in Latin American startups with global ambitions",
    "https://hi.vc"
   ]
+ },
+ "IQ Capital": {
+  "lead": [
+   "we lead with $1-10m first tickets",
+   "https://www.iqcapital.vc/contact"
+  ],
+  "stages": [
+   "at pre-Seed, Seed, and Series A, across industries",
+   "https://www.iqcapital.vc/contact"
+  ],
+  "geo": [
+   "in Europe and beyond",
+   "https://www.iqcapital.vc/contact"
+  ],
+  "fits": [
+   "advancing intelligence, reinventing energy, accelerating computation, decoding biology",
+   "https://www.iqcapital.vc/"
+  ]
+ },
+ "Possible Ventures": {
+  "fits": [
+   "energy, resilience, space, health, compute and industrials",
+   "https://www.possible.ventures/pitch-us"
+  ],
+  "stages": [
+   "First cheque €350k to €2m, at pre-seed or seed",
+   "https://www.possible.ventures/pitch-us"
+  ],
+  "geo": [
+   "mainly in Europe and also in the US and Australia",
+   "https://www.possible.ventures/pitch-us"
+  ]
+ },
+ "BACKED": {
+  "lead": [
+   "We lead and invest early",
+   "https://www.backed.vc/"
+  ],
+  "geo": [
+   "determined to do European venture differently",
+   "https://www.backed.vc/"
+  ]
+ },
+ "SMOK Ventures": {
+  "geo": [
+   "early stage startups in Central and Eastern Europe and CEE diaspora globally",
+   "https://www.smok.vc/faq/"
+  ]
+ },
+ "Faber": {
+  "stages": [
+   "Pre-seed & Seed",
+   "https://faber.vc"
+  ],
+  "geo": [
+   "Southern Europe, selectively investing in Europe",
+   "https://faber.vc"
+  ]
+ },
+ "Serena": {
+  "lead": [
+   "strong preference for leading or co-leading rounds",
+   "https://www.serena.vc/"
+  ],
+  "fits": [
+   "Applied AI and Energy Transition",
+   "https://www.serena.vc/"
+  ],
+  "stages": [
+   "Pre-Seed to Series A",
+   "https://www.serena.vc/"
+  ],
+  "geo": [
+   "We back exceptional teams from Europe and the US",
+   "https://www.serena.vc/"
+  ]
+ },
+ "Together Fund": {
+  "ai": [
+   "We focus on early-stage AI startups",
+   "https://www.together.fund/"
+  ],
+  "fits": [
+   "We focus on early-stage AI startups",
+   "https://www.together.fund/"
+  ],
+  "stages": [
+   "initial checks of $1M-$10M at Seed and Series A",
+   "https://www.together.fund/"
+  ],
+  "geo": [
+   "We specialize in the US-India corridor",
+   "https://www.together.fund/"
+  ]
  }
 };
 if (typeof module !== "undefined") module.exports = { EVIDENCE };

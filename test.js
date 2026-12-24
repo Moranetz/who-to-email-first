@@ -27,6 +27,9 @@ check({ place: "us" }, "MMC", "no");
 check({ place: "ca" }, "Two Small Fish", "fit");
 check({ place: "us" }, "Two Small Fish", "fit");
 check({ place: "eu" }, "Golden Ventures", "no");
+check({ place: "eu", field: "hardware", ai: false }, "IQ Capital", "fit");
+check({ place: "us" }, "Serena", "fit");
+check({ place: "ca" }, "Serena", "ask");
 check({ place: "ca" }, "Golden Ventures", "fit");
 check({ place: "eu", stage: "pre" }, "Credo Ventures", "ask"); // only part of Europe
 check({ round: 0 }, "Mango Capital", "ask");

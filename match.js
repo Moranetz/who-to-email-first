@@ -52,10 +52,11 @@ function fieldRule(c, f) {
   return f.fits ? far(`They name other fields, not ${field}`) : ask("Their site doesn’t say which fields they back");
 }
 function placeRule(c, f) {
+  const areas = Array.isArray(f.geo) ? f.geo : AREA[f.geo];
   if (!f.geo) return c.place === "us" ? fit("You’re both in the US") : ask("They don’t say if they invest outside the US");
-  if (AREA[f.geo].includes(c.place)) return f.from ? ask(`Only if you’re from ${f.from}`) : fit("Your location works for them");
+  if (areas.includes(c.place)) return f.from ? ask(`Only if you’re from ${f.from}`) : fit("Your location works for them");
   if (f.strict) return no("They can’t invest where you are");
-  return AREA[f.geo].length === 1 ? no(`They focus on ${f.geo === "us" ? "the US" : PLACES[f.geo]}`) : ask("You’re outside their main area");
+  return areas.length === 1 ? no(`They focus on ${f.geo === "us" ? "the US" : PLACES[f.geo]}`) : ask("You’re outside their main area");
 }
 
 const match = (c, f) => [stageRule(c, f), roundRule(c, f), fieldRule(c, f), placeRule(c, f)];
