@@ -78,6 +78,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .count b { font-weight: inherit; }
 .actions + .progress { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
 #next { scroll-margin-top: 24px; }
+#due:not([hidden]) { min-height: 44px; font-size: 15px; font-weight: 500; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.fund > button { scroll-margin-top: 24px; }
 @media (pointer: coarse) { /* a finger needs more room than the text takes */
   .cite a, .fact a, #source ~ a, #source ~ p a { padding-block: 14px; }
   .pick select { top: -12px; height: calc(100% + 24px); }

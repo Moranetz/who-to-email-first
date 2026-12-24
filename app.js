@@ -247,7 +247,7 @@
     if (state.open && !shown.some((x) => x.fund.name === state.open)) state.open = null;
     const tally = Object.keys(STATUS).map((s) => [mine.filter((x) => state.sent[x.fund.name].status === s).length, s]);
     const due = mine.filter((x) => isQuiet(state.sent[x.fund.name])).length;
-    const summary = (due ? `${due} to follow up, ` : "") + tally.map(([n, s]) => [s === "sent" ? n - due : n, s]).filter(([n]) => n).map(([n, s]) => `${n} ${s === "sent" ? "waiting" : s}`).join(", ");
+    const summary = [[due, "to follow up"], ...tally.map(([n, s]) => (s === "sent" ? [n - due, "waiting"] : [n, s]))].filter(([n]) => n).map(([n, s]) => `${n} ${s}`).join(", ");
     const first = shortlist(fits, TOP);
     const rest = fits.filter((x) => !first.includes(x));
     $("#results").dataset.empty = !first.length;
@@ -266,6 +266,8 @@
     const leadNote = !first.length || state.round.led ? "" : leads ? `${leads} could lead your round` : asked ? `${asked} you’ve emailed could lead` : "None of these say they’d lead a round this size";
     $("#next").textContent = !first.length ? "No clear fit here" : mine.length ? "Email these next" : "Start with these";
     $("#lead").textContent = leadNote;
+    $("#due").hidden = !due;
+    $("#due").textContent = `Follow up with ${due === 1 ? mine[0].fund.name : `${due} funds`} first`; // the overdue ones lead the list
     drawRoundLine();
   }
 
@@ -380,6 +382,14 @@
   });
 
   const results = $("#results");
+  $("#due").addEventListener("click", () => {
+    state.open = sorted().mine[0].fund.name;
+    state.groups.mine = true;
+    drawResults();
+    const first = results.querySelector("[data-group=mine] [data-open]");
+    first.scrollIntoView({ block: "start" });
+    first.focus({ preventScroll: true });
+  });
   results.addEventListener("click", (e) => {
     const button = e.target.closest("button");
     if (!button) return;
