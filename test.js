@@ -46,6 +46,7 @@ assert.equal(new Set(FUNDS.map((f) => f.name)).size, FUNDS.length, "duplicate fu
 for (const f of FUNDS) {
   for (const key of ["name", "does", "say", "src", "how", "to"]) assert(f[key], `${f.name} is missing ${key}`);
   assert(f.min <= f.max, f.name);
+  if (f.backed) assert(f.backed.startsWith("https:") && !f.fits && !f.any, `${f.name}: backed is for funds that name no fields`);
   assert(/^(https:|mailto:)/.test(f.to) && f.src.startsWith("https:"), `${f.name} has a bad link`);
   for (const x of [...(f.fits || []), ...(f.wont || [])]) assert(FIELDS[x], `${f.name}: ${x}`);
   for (const x of f.fits || []) assert(!f.wont?.includes(x), `${f.name} both backs and rules out ${x}`);

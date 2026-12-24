@@ -177,6 +177,7 @@
         <blockquote>“${escape(fund.say)}”</blockquote>
         <p class="cite"><a href="${escape(fund.src)}" target="_blank" rel="noopener">From their site</a></p>
         <p>${escape(fund.how)}</p>
+        ${fund.backed ? `<p class="fact"><a href="${escape(fund.backed)}" target="_blank" rel="noopener">See who they’ve backed</a></p>` : ""}
         ${more(fund)}
       </div>
       <div class="letter">

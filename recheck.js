@@ -32,14 +32,14 @@ async function check(fund) {
   }
 }
 
-async function link(fund) {
-  if (!fund.to.startsWith("http")) return "ok";
+async function link(url, what) {
+  if (!url?.startsWith("http")) return "ok";
   try {
-    const res = await fetch(fund.to, { headers: { "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(20000) });
-    if (!res.ok) return `pitch link failed (${res.status}): ${fund.to}`;
-    return hacked(await res.text()) ? `pitch page looks HACKED: ${fund.to}` : "ok";
+    const res = await fetch(url, { headers: { "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(20000) });
+    if (!res.ok) return `${what} link failed (${res.status}): ${url}`;
+    return hacked(await res.text()) ? `${what} page looks HACKED: ${url}` : "ok";
   } catch (e) {
-    return `pitch link failed (${e.cause?.code || e.name}): ${fund.to}`;
+    return `${what} link failed (${e.cause?.code || e.name}): ${url}`;
   }
 }
 
@@ -48,9 +48,9 @@ async function link(fund) {
   const bad = results.filter(([, r]) => r !== "ok");
   for (const [f, r] of bad) console.log(`${f.name}: ${r}\n  ${f.src}\n  "${f.say}"`);
   console.log(`${results.length - bad.length} of ${results.length} quotes are still on the fund's page.`);
-  const links = (await Promise.all(FUNDS.map(async (f) => [f, await link(f)]))).filter(([, r]) => r !== "ok");
+  const links = (await Promise.all(FUNDS.flatMap((f) => [[f, f.to, "pitch"], [f, f.backed, "portfolio"]]).map(async ([f, url, what]) => [f, await link(url, what)]))).filter(([, r]) => r !== "ok");
   for (const [f, r] of links) console.log(`${f.name}: ${r}`);
-  if (!links.length) console.log("Every pitch link opens.");
+  if (!links.length) console.log("Every pitch and portfolio link opens.");
 
   // The words behind each label. A page that won't open is reported, but only missing words count as a change.
   const pages = {};
