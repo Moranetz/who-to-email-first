@@ -320,6 +320,10 @@ const EVIDENCE = {
   "fits": [
    "from financial services to the frontier of AI, energy, compute, and emerging markets",
    "https://propel.vc/"
+  ],
+  "geo": [
+   "U.S. first; also Brazil, Mexico, Colombia, Chile, Argentina, India, and Israel",
+   "https://www.propel.vc/llms.txt"
   ]
  },
  "Volt Capital": {
@@ -982,6 +986,10 @@ const EVIDENCE = {
   "only": [
    "early-stage deep technology infrastructure fund focused on AI, Robotics and Advanced Energy",
    "https://www.gritventures.com/about"
+  ],
+  "geo": [
+   "growing and under capitalized hubs of emerging innovation across America",
+   "https://www.gritventures.com/about"
   ]
  },
  "RH Capital": {
@@ -1130,6 +1138,10 @@ const EVIDENCE = {
   "fits": [
    "artificial intelligence, performance IT infrastructure, enterprise software, semiconductors, information security",
    "https://clear.ventures/approach/"
+  ],
+  "geo": [
+   "active in investments on the East Coast as well as in Israel, Europe, and India",
+   "https://www.clear.ventures/approach/"
   ]
  },
  "Right Side Capital": {
@@ -1672,6 +1684,10 @@ const EVIDENCE = {
   "ai": [
    "The non-negotiables AI-native B2B company",
    "https://bonfirevc.com/investment-criteria"
+  ],
+  "geo": [
+   "Bonfire invests in U.S.-incorporated companies, no matter where their founders and teams are located",
+   "https://www.bonfirevc.com/faq"
   ]
  },
  "Fika Ventures": {

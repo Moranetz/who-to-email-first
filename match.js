@@ -53,6 +53,7 @@ function fieldRule(c, f) {
 }
 function placeRule(c, f) {
   const areas = Array.isArray(f.geo) ? f.geo : AREA[f.geo];
+  if (f.abroad && c.place !== "us") return ask(f.abroad); // their own condition for founders outside the US
   if (!f.geo) return c.place === "us" ? fit("You’re both in the US") : { ...ask("They don’t say if they invest outside the US"), unsaid: true };
   if (areas.includes(c.place)) return f.from ? ask(`Only if you’re from ${f.from}`) : fit("Your location works for them");
   if (f.strict) return no("They can’t invest where you are");
