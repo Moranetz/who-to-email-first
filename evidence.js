@@ -120,7 +120,7 @@ const EVIDENCE = {
    "https://www.alchemist.vc/faq"
   ],
   "fits": [
-   "Our portfolio spans AI, deep tech, data and analytics, developer tools, IoT, health, sales and marketing, manufacturing, financial services and more. AI is our largest field, and we have a strong focus in deep tech, back",
+   "AI, deep tech, data and analytics, developer tools, IoT, health, sales and marketing, manufacturing, financial services and more",
    "https://www.alchemist.vc/faq"
   ],
   "any": [
@@ -160,7 +160,7 @@ const EVIDENCE = {
    "https://beepartners.vc/"
   ],
   "fits": [
-   "A future where enterprises can hire and manage AI agents with full visibility and control A future where best-in-class AI models are securely tuned to proprietary data in seamless, unified experiences A future where hard",
+   "A future where enterprises can hire and manage AI agents with full visibility and control",
    "https://beepartners.vc/what-we-believe"
   ]
  },
@@ -170,7 +170,7 @@ const EVIDENCE = {
    "https://www.framework.ventures"
   ],
   "fits": [
-   "one of the first venture capital firms in the digital asset space. Framework has since raised three additional funds for $100M ( WSJ ), $400M ( Bloomberg ), and $400M ( Fortune ), expanding the team’s focus toward other ",
+   "one of the first venture capital firms in the digital asset space",
    "https://www.framework.ventures/about-us"
   ]
  },
@@ -208,7 +208,7 @@ const EVIDENCE = {
    "https://www.corevc.com"
   ],
   "fits": [
-   "We invest across six core wealth drivers Our investments range from $500K to $5M across pre-seed, seed, and series A. Wealth Expanding financial access, ownership, and upward mobility for Americans. Health Extending heal",
+   "Expanding financial access, ownership, and upward mobility for Americans",
    "https://www.corevc.com"
   ],
   "fast": [
@@ -332,7 +332,7 @@ const EVIDENCE = {
    "https://www.volt.capital/faqs-and-info"
   ],
   "fits": [
-   "The machine economy includes marketplaces and the financial rails powering agents and physical AI. What sectors does Volt invest in? Volt Capital invests in the machine economy, the financial layer of compute, AI, and ph",
+   "The machine economy includes marketplaces and the financial rails powering agents and physical AI",
    "https://www.volt.capital/faqs-and-info"
   ]
  },
@@ -378,7 +378,7 @@ const EVIDENCE = {
    "https://www.canonical.cc/faqs"
   ],
   "fits": [
-   "Compute and data infrastructure AI agents and agent infrastructure Blockchain / crypto infrastructure and cryptographic coordination Robotics and physical AI Semiconductors / the silicon stack Quantum computing — error c",
+   "Compute and data infrastructure",
    "https://www.canonical.cc/faqs"
   ],
   "only": [

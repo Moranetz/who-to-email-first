@@ -14,7 +14,7 @@
   const DEFAULTS = { stage: "seed", field: "aiinfra", round: 3, place: "us", ai: true, name: "", building: "", who: "", proof: "", why: "" };
   const STATUS = { sent: "Sent", replied: "Replied", passed: "Passed" };
   const PATIENCE = 7; // days to wait before suggesting a follow-up
-  const state = { round: { ...DEFAULTS }, sent: {}, open: null, groups: {} };
+  const state = { round: { ...DEFAULTS }, sent: {}, reason: {}, open: null, groups: {} }; // reason: why this fund, in the founder's words
 
   function accept(input) {
     const r = state.round;
@@ -33,6 +33,7 @@
       for (const f of FUNDS) {
         const mail = saved.sent?.[f.name];
         if (Object.hasOwn(STATUS, mail?.status) && Date.parse(mail.on)) state.sent[f.name] = { status: mail.status, on: mail.on };
+        if (typeof saved.reason?.[f.name] === "string") state.reason[f.name] = saved.reason[f.name];
       }
     } catch { /* first visit, or storage is blocked */ }
     const link = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
@@ -44,7 +45,7 @@
   }
   function save() {
     try {
-      localStorage.setItem(STORE, JSON.stringify({ round: state.round, sent: state.sent }));
+      localStorage.setItem(STORE, JSON.stringify({ round: state.round, sent: state.sent, reason: state.reason }));
     } catch { /* storage is blocked, so the page just won't remember */ }
   }
 
@@ -75,7 +76,8 @@
         `Hi ${fund.name.replace(/^The /, "the ")} team,`,
         `We're building ${building} for ${or(r.who, "who it's for")}. ${capital(or(r.proof, "your best proof so far"))}.`,
         `It can work now because ${or(r.why, "what changed")}.`,
-        `We're raising ${r.round > 0 ? money(r.round) : "[your round]"} at ${lower(STAGES[r.stage])}${lead}. Your site says you write first checks of ${range(fund)}. Can I send you the deck?`,
+        `We're writing to you because ${or(state.reason[fund.name] || "", "why this fund")}.`,
+        `We're raising ${r.round > 0 ? money(r.round) : "[your round]"} at ${lower(STAGES[r.stage])}${lead}. Can I send you the deck?`,
         or(r.name, "your name"),
       ].join("\n\n"),
     };
@@ -89,13 +91,14 @@
   }
   /** The letter, with the founder's own words typed straight into it. */
   function letter(fund) {
-    const blank = (key, hint) =>
-      `<span class="blank" contenteditable="true" role="textbox" spellcheck="true" data-text="${key}" data-hint="${hint}" aria-label="${hint}">${escape(state.round[key])}</span>`;
-    const [hello, , , ask] = email(fund).body.split("\n\n");
+    const blank = (key, hint, value = state.round[key]) =>
+      `<span class="blank" contenteditable="true" role="textbox" spellcheck="true" data-text="${key}" data-hint="${hint}" aria-label="${hint}">${escape(value)}</span>`;
+    const [hello, , , , ask] = email(fund).body.split("\n\n");
     return `<p class="subject">Subject: <span id="subject">${escape(subjectLine(fund))}</span></p>
       <p>${escape(hello)}</p>
       <p>We're building ${blank("building", "your product")} for ${blank("who", "who it’s for")}. ${blank("proof", "Your best proof so far")}.</p>
       <p>It can work now because ${blank("why", "what changed")}.</p>
+      <p>We're writing to you because ${blank("reason", "why this fund", state.reason[fund.name])}.</p>
       <p>${escape(ask)}</p>
       <p>${blank("name", "Your name")}</p>`;
   }
@@ -113,12 +116,14 @@
 
   // ---------- Drawing ----------
 
-  /** What they say about leading, and the newest fund they told the SEC they were raising. */
+  /** What they say they back, what they say about leading, and the newest fund they told the SEC they were raising. */
   function more(fund) {
     const words = canLead(answers(), fund) && EVIDENCE[fund.name]?.lead?.[0];
+    const backs = (EVIDENCE[fund.name]?.fits || EVIDENCE[fund.name]?.any)?.[0];
     const month = fund.filed && new Date(`${fund.filed}T12:00`).toLocaleDateString("en-US", { month: "long", year: "numeric" });
     const search = `https://www.sec.gov/edgar/search/#/q=${encodeURIComponent(`"${fund.newest}"`)}&forms=D`;
     return (
+      (backs && !fund.say.includes(backs) ? `<p class="fact">What they back: “${escape(backs)}”</p>` : "") +
       (words && !fund.say.includes(words) ? `<p class="fact">On leading: “${escape(words)}”</p>` : "") +
       (month ? `<p class="fact">Newest fund we found: ${escape(fund.newest)}, <a href="${escape(search)}" target="_blank" rel="noopener">filed with the SEC</a> in ${month}.</p>` : "")
     );
@@ -376,7 +381,9 @@
   });
   results.addEventListener("input", ({ target: el }) => {
     if (!el.dataset.text) return;
-    state.round[el.dataset.text] = el.textContent.replace(/\s+/g, " ");
+    const text = el.textContent.replace(/\s+/g, " ");
+    if (el.dataset.text === "reason") state.reason[state.open] = text;
+    else state.round[el.dataset.text] = text;
     if (!el.textContent.trim()) el.textContent = ""; // browsers leave a stray line break behind
     save();
     const fund = FUNDS.find((f) => f.name === state.open);
