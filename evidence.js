@@ -2488,6 +2488,42 @@ const EVIDENCE = {
    "We go through all submissions on a weekly basis and will get back to you no matter what",
    "https://vendep.com/pitch"
   ]
+ },
+ "Graphite Ventures": {
+  "lead": [
+   "high-conviction lead investor for your pre-seed or seed round",
+   "https://www.graphitevc.com/contact/"
+  ],
+  "fits": [
+   "early-stage capital-efficient enterprise software and hardware companies",
+   "https://www.graphitevc.com/contact/"
+  ],
+  "only": [
+   "We invest exclusively in Canadian companies creating hardware and software tech solutions",
+   "https://www.graphitevc.com/contact/"
+  ],
+  "stages": [
+   "Our sweet spot is Pre-Seed and Seed",
+   "https://www.graphitevc.com/contact/"
+  ],
+  "geo": [
+   "We invest exclusively in Canadian founders and B2B tech companies",
+   "https://www.graphitevc.com/philosophy/"
+  ]
+ },
+ "Pelorus": {
+  "any": [
+   "Newfoundland & Labrador, Sector Agnostic",
+   "https://pelorusvc.com"
+  ],
+  "stages": [
+   "Stage Pre-seed & seed",
+   "https://pelorusvc.com"
+  ],
+  "geo": [
+   "We are a Venture Capital fund focused on Newfoundland and Labrador",
+   "https://pelorusvc.com"
+  ]
  }
 };
 if (typeof module !== "undefined") module.exports = { EVIDENCE };
