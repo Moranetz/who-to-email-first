@@ -145,11 +145,11 @@
         ${more(fund)}
       </div>
       <div class="letter">
-        ${isMail(fund) ? `<p class="to">To: ${escape(fund.to.slice(7))}</p>` : ""}
+        ${mail && !quiet ? "" : `${isMail(fund) ? `<p class="to">To: ${escape(fund.to.slice(7))}</p>` : ""}
         ${quiet ? followUp(fund).split("\n\n").map((p) => `<p>${escape(p)}</p>`).join("") : letter(fund)}
         <div class="actions">${quiet ? `<button type="button" data-follow>Copy follow-up</button>` + write : isMail(fund) ? write + copyButton : copyButton + write}
           ${mail ? "" : `<button type="button" data-status="sent">Mark as sent</button>`}
-        </div>
+        </div>`}
         ${mail ? progress(mail) : ""}
       </div>
     </div>`;
@@ -337,7 +337,13 @@
       if (!mail) { state.open = null; state.groups.mine = true; toast(`${fund.name} moved to your emails`); }
       save();
       drawResults();
-      (mail && results.querySelector(status ? `[data-status="${status}"]` : `[data-open="${CSS.escape(fund.name)}"]`) || results.querySelector("[data-open]") || results.querySelector("summary"))?.focus({ preventScroll: true });
+      if (mail) {
+        (results.querySelector(status ? `[data-status="${status}"]` : `[data-open="${CSS.escape(fund.name)}"]`) || results.querySelector("summary"))?.focus({ preventScroll: true });
+      } else {
+        // On to the next one: bring the top of the list back into view.
+        $("#next").scrollIntoView({ block: "start" });
+        results.querySelector("[data-open], summary")?.focus({ preventScroll: true });
+      }
     }
   });
   results.addEventListener("input", ({ target: el }) => {

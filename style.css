@@ -73,7 +73,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .passed .bar { opacity: .35; }
 .passed .name { color: var(--mid); }
 .count b { font-weight: inherit; }
-.progress { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.actions + .progress { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+#next { scroll-margin-top: 24px; }
+@media (pointer: coarse) { /* a finger needs more room than the text takes */
+  .cite a, .fact a, #source ~ a, #source ~ p a { padding-block: 14px; }
+  .pick select { top: -12px; height: calc(100% + 24px); }
+}
 .progress [aria-pressed="true"] { color: var(--accent); border-color: currentColor; }
 .note { padding-bottom: 16px; margin-top: -8px; font-size: 14px; color: var(--accent); }
 
