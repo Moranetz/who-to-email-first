@@ -2548,6 +2548,70 @@ const EVIDENCE = {
    "We are a Venture Capital fund focused on Newfoundland and Labrador",
    "https://pelorusvc.com"
   ]
+ },
+ "TheVentureCity": {
+  "fits": [
+   "across sectors like fintech, health, logistics or cybersecurity. Mostly B2B software",
+   "https://www.theventure.city/q-a-theventurecity"
+  ],
+  "stages": [
+   "We invest at Series A, when startups have product-market fit and clear growth traction",
+   "https://www.theventure.city/q-a-theventurecity"
+  ],
+  "geo": [
+   "We invest across Europe, the United States and LatAm",
+   "https://www.theventure.city/q-a-theventurecity"
+  ]
+ },
+ "Senovo": {
+  "fits": [
+   "primarily in the areas of cybersecurity, industrial tech, open source, infrastructure, SaaS or other deep tech B2B software products",
+   "https://senovo.vc"
+  ],
+  "only": [
+   "We are an early-stage B2B software fund",
+   "https://senovo.vc"
+  ],
+  "stages": [
+   "Seed & Series A | Stage Focus",
+   "https://senovo.vc"
+  ],
+  "geo": [
+   "a new generation of European B2B software companies",
+   "https://senovo.vc"
+  ]
+ },
+ "Speedinvest": {
+  "lead": [
+   "leading 85% of initial rounds",
+   "https://www.speedinvest.com/how-we-work"
+  ],
+  "fits": [
+   "AI & Infra | Climate Tech & Industrial Tech | Deep Tech | Fintech & DeFi | Health & Bio | Consumer",
+   "https://www.speedinvest.com"
+  ],
+  "stages": [
+   "Investing in pre-seed, seed and growth-stage companies",
+   "https://www.speedinvest.com/how-we-work"
+  ],
+  "geo": [
+   "across Europe and beyond",
+   "https://www.speedinvest.com/how-we-work"
+  ]
+ },
+ "b2venture": {
+  "stages": [
+   "We invest in companies in Pre-Seed, Seed, and Series A financing rounds",
+   "https://www.b2venture.vc/contact"
+  ],
+  "geo": [
+   "We are focused on Europe",
+   "https://www.b2venture.vc/contact"
+  ],
+  "seek": [
+   "We invest at the earliest stages in the best ideas and the brightest minds",
+   "https://www.b2venture.vc"
+  ]
  }
 };
 if (typeof module !== "undefined") module.exports = { EVIDENCE };

@@ -2,7 +2,7 @@
 
 A founder raising $3M at seed for AI infrastructure opens this page and gets five funds to write to, each with its check size, a line from its own website and a letter to finish. The funds that would turn them down are listed too, with the reason.
 
-It covers AI infrastructure, developer tools, enterprise software, fintech, health software, consumer apps, hardware and robotics. The list is 142 early-stage funds that state their check size in public, so plenty of good ones are missing. Most are in the United States. Canada, Europe and Latin America have fewer.
+It covers AI infrastructure, developer tools, enterprise software, fintech, health software, consumer apps, hardware and robotics. The list is 146 early-stage funds that state their check size in public, so plenty of good ones are missing. Most are in the United States. Canada, Europe and Latin America have fewer.
 
 ## Use it
 
