@@ -92,7 +92,7 @@
       <p>${escape(ask)}</p>
       <p>${blank("name", "Your name")}</p>`;
   }
-  const subjectLine = (fund) => email(fund).subject.replace(/[[\]]/g, "");
+  const subjectLine = (fund) => capital(email(fund).subject.replace(/[[\]]/g, ""));
 
   // ---------- Drawing ----------
 

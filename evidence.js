@@ -1197,6 +1197,208 @@ const EVIDENCE = {
    "We invest in pre-seed companies",
    "https://www.ovofund.com"
   ]
+ },
+ "Connect Ventures": {
+  "lead": [
+   "We often lead the first round pre product and pre revenues",
+   "https://www.connectventures.co/"
+  ],
+  "geo": [
+   "We invest across Europe, from our home in London",
+   "https://www.connectventures.co/"
+  ],
+  "fits": [
+   "AI, robotics, biotech, energy, manufacturing and defence",
+   "https://www.connectventures.co/"
+  ],
+  "stages": [
+   "investing in pre-seed and seed stage product companies",
+   "https://www.connectventures.co/"
+  ]
+ },
+ "Cherry Ventures": {
+  "any": [
+   "We invest across all industries and sectors across Europe",
+   "https://cherry.vc/about"
+  ],
+  "geo": [
+   "We invest across all industries and sectors across Europe",
+   "https://cherry.vc/about"
+  ],
+  "stages": [
+   "early-stage investors, from pre-seed to Series A",
+   "https://cherry.vc/about"
+  ]
+ },
+ "Concept Ventures": {
+  "lead": [
+   "Typically lead or co-lead",
+   "https://concept.vc/about-us"
+  ],
+  "any": [
+   "generalist investors, but pre-seed specialists",
+   "https://concept.vc/about-us"
+  ],
+  "stages": [
+   "generalist investors, but pre-seed specialists",
+   "https://concept.vc/about-us"
+  ],
+  "geo": [
+   "Europe's largest pre-seed fund",
+   "https://concept.vc/"
+  ]
+ },
+ "Credo Ventures": {
+  "lead": [
+   "Leading Pre-Seed rounds",
+   "https://www.credoventures.com/"
+  ],
+  "stages": [
+   "Leading Pre-Seed rounds",
+   "https://www.credoventures.com/"
+  ],
+  "geo": [
+   "We back the most ambitious founders from Central and Eastern Europe",
+   "https://www.credoventures.com/"
+  ]
+ },
+ "MMC": {
+  "fits": [
+   "focused on enterprise AI, fintech, data-driven health, data infrastructure and cloud",
+   "https://mmc.vc/about-us/"
+  ],
+  "stages": [
+   "we have partnered with founders from Seed and Series A stages",
+   "https://mmc.vc/about-us/"
+  ],
+  "geo": [
+   "venture capital fund investing in exceptional entrepreneurs across Europe",
+   "https://mmc.vc"
+  ]
+ },
+ "Golden Ventures": {
+  "any": [
+   "Sector Agnostic",
+   "https://golden.ventures"
+  ],
+  "stages": [
+   "Investing at Pre-seed, Seed, Seed+",
+   "https://golden.ventures"
+  ],
+  "geo": [
+   "based in Toronto and investing across North America",
+   "https://golden.ventures"
+  ]
+ },
+ "Panache Ventures": {
+  "any": [
+   "we back founders across all sectors",
+   "https://www.panache.vc"
+  ],
+  "geo": [
+   "unwavering conviction in Canadian entrepreneurs",
+   "https://www.panache.vc"
+  ],
+  "stages": [
+   "Leading Pre-Seed & Seed Fund",
+   "https://www.panache.vc"
+  ]
+ },
+ "Ripple Ventures": {
+  "lead": [
+   "Typically lead or co-lead deals",
+   "https://www.rippleventures.com"
+  ],
+  "stages": [
+   "pre-incorporation, pre-product, or pre-traction",
+   "https://www.rippleventures.com"
+  ],
+  "geo": [
+   "Canadian and US startups that sell to global markets",
+   "https://www.rippleventures.com"
+  ]
+ },
+ "Two Small Fish": {
+  "lead": [
+   "ready to lead rounds but are also happy to co-lead",
+   "https://twosmallfish.vc/approach"
+  ],
+  "stages": [
+   "We focus on supporting pre-seed and seed-stage founders",
+   "https://twosmallfish.vc/approach"
+  ],
+  "fits": [
+   "Physical AI, AI Infrastructure, Advanced Computing Hardware",
+   "https://twosmallfish.vc/approach"
+  ]
+ },
+ "N49P": {
+  "geo": [
+   "We focus on Canadian startups in the seed stage or earlier",
+   "https://n49p.com/apply"
+  ],
+  "stages": [
+   "Inception, pre-seed, and early seed",
+   "https://n49p.com/founders"
+  ]
+ },
+ "NXTP": {
+  "lead": [
+   "we like to lead or co-lead rounds",
+   "https://nxtp.vc/philosophy"
+  ],
+  "only": [
+   "By exclusively focusing on B2B businesses in specific domains",
+   "https://nxtp.vc/philosophy"
+  ],
+  "stages": [
+   "We invest at every phase between a PowerPoint and Series A",
+   "https://nxtp.vc/philosophy"
+  ],
+  "geo": [
+   "founders across Latin America and the world",
+   "https://nxtp.vc/philosophy"
+  ]
+ },
+ "Newtopia": {
+  "lead": [
+   "we can lead rounds, co-lead, follow strong leads",
+   "https://newtopia.vc/manifesto/"
+  ],
+  "any": [
+   "We have decided to be vertical-agnostic",
+   "https://newtopia.vc/manifesto/"
+  ],
+  "stages": [
+   "We invest in pre-seed and seed",
+   "https://newtopia.vc"
+  ],
+  "geo": [
+   "backing Latin American founders with $100K-$1M first checks",
+   "https://newtopia.vc"
+  ]
+ },
+ "Hi Ventures": {
+  "lead": [
+   "we only invest if we can lead or co-lead rounds",
+   "https://hi.vc/faq"
+  ],
+  "wont": [
+   "We do not invest in hardware startups, biotechnology or crypto",
+   "https://hi.vc/faq"
+  ],
+  "fits": [
+   "We are focused on Fintech, The Future of Commerce, Smart Cities, Foodtech, and Human Capital",
+   "https://hi.vc/faq"
+  ],
+  "stages": [
+   "We mainly focus on investing in Pre-Seed, Seed and Series A rounds",
+   "https://hi.vc/faq"
+  ],
+  "geo": [
+   "We invest in Latin American startups with global ambitions",
+   "https://hi.vc"
+  ]
  }
 };
 if (typeof module !== "undefined") module.exports = { EVIDENCE };

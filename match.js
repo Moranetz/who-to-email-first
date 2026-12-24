@@ -8,9 +8,10 @@ const FIELDS = {
 };
 /** The fields the page offers. Add one when enough funds name it: `node test.js` prints the coverage. */
 const OFFERED = ["aiinfra", "devtools", "enterprise", "fintech", "health", "consumer", "hardware", "robotics"];
-const PLACES = { us: "United States", canmex: "Canada or Mexico", americas: "Latin America", other: "Another region" };
+const PLACES = { us: "United States", ca: "Canada", eu: "Europe", latam: "Latin America", other: "Another region" };
 const AREA = {
-  us: ["us"], na: ["us", "canmex"], americas: ["us", "canmex", "americas"], world: ["us", "canmex", "americas", "other"],
+  us: ["us"], na: ["us", "ca"], americas: ["us", "ca", "latam"], world: Object.keys(PLACES),
+  ca: ["ca"], eu: ["eu"], latam: ["latam"],
 };
 
 const TOO_SMALL = 0.05; // a check under 5% of the round isn't worth the founder's time
@@ -19,8 +20,8 @@ const LEAD_SHARE = 0.4; // a lead usually takes at least this much
 
 const money = (m) => (m >= 1 ? `$${+m.toFixed(2)}M` : `$${Math.round(m * 1000)}K`);
 const range = (f) =>
-  f.min === f.max ? money(f.min) : f.min ? `${money(f.min)} to ${money(f.max)}` : `up to ${money(f.max)}`;
-const lower = (s) => (/^(AI|Series|United|Canada|Latin)/.test(s) ? s : s[0].toLowerCase() + s.slice(1));
+  f.native ? f.native : f.min === f.max ? money(f.min) : f.min ? `${money(f.min)} to ${money(f.max)}` : `up to ${money(f.max)}`;
+const lower = (s) => (/^(AI|Series|United|Canada|Europe|Latin)/.test(s) ? s : s[0].toLowerCase() + s.slice(1));
 
 const fit = (why) => ({ result: "fit", why });
 const ask = (why) => ({ result: "ask", why });
@@ -34,9 +35,9 @@ function stageRule(c, f) {
 }
 function roundRule(c, f) {
   if (!(c.round > 0)) return ask("Add your round size");
-  if (f.min > c.round) return no(`Their smallest check, ${money(f.min)}, is more than your round`);
+  if (f.min > c.round) return no(`Their smallest check${f.native ? "" : `, ${money(f.min)},`} is more than your round`);
   if (f.cap && c.round > f.cap) return no(`They join rounds of ${money(f.cap)} or less`);
-  if (f.max < c.round * TOO_SMALL) return no(`Their biggest check, ${money(f.max)}, is tiny next to your round`);
+  if (f.max < c.round * TOO_SMALL) return no(`Their biggest check${f.native ? "" : `, ${money(f.max)},`} is tiny next to your round`);
   if (f.min > c.round * MOST_OF_ROUND) return ask("They’d want most of your round");
   return fit(`They write ${range(f)}`);
 }
@@ -51,9 +52,11 @@ function fieldRule(c, f) {
   return f.fits ? far(`They name other fields, not ${field}`) : ask("Their site doesn’t say which fields they back");
 }
 function placeRule(c, f) {
-  if (!f.geo) return c.place === "us" ? fit("You’re both in the US") : ask("They don’t say if they invest outside the US");
-  if (AREA[f.geo].includes(c.place)) return fit("Your location works for them");
-  return f.geo === "us" ? no("They focus on the US") : ask("You’re outside their main area");
+  const home = f.home || "us";
+  const where = home === "us" ? "the US" : PLACES[home];
+  if (!f.geo) return c.place === home ? fit(`You’re both in ${where}`) : ask(`They don’t say if they invest outside ${where}`);
+  if (AREA[f.geo].includes(c.place)) return f.from ? ask(`Only if you’re from ${f.from}`) : fit("Your location works for them");
+  return AREA[f.geo].length === 1 ? no(`They focus on ${f.geo === "us" ? "the US" : PLACES[f.geo]}`) : ask("You’re outside their main area");
 }
 
 const match = (c, f) => [stageRule(c, f), roundRule(c, f), fieldRule(c, f), placeRule(c, f)];

@@ -22,6 +22,12 @@ check({ field: "commerce" }, "Sugar Capital", "fit");
 check({}, "Sugar Capital", "no");
 check({ place: "other" }, "NextGen Venture Partners", "no");
 check({ place: "other" }, "Weekend Fund", "fit");
+check({ place: "eu" }, "MMC", "fit");
+check({ place: "us" }, "MMC", "no");
+check({ place: "ca" }, "Two Small Fish", "fit");
+check({ place: "us" }, "Two Small Fish", "ask");
+check({ place: "ca" }, "Golden Ventures", "fit");
+check({ place: "eu", stage: "pre" }, "Credo Ventures", "ask"); // only part of Europe
 check({ round: 0 }, "Mango Capital", "ask");
 check({ field: "robotics" }, "Autotech Ventures", "ask");
 check({ field: "health" }, "RH Capital", "ask");
