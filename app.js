@@ -194,6 +194,11 @@
     return { list, mine, fits: by("fit"), maybe: by("ask").filter((x) => !unsaid(x)), abroad: by("ask").filter(unsaid), far: by("far"), skip: by("no") };
   }
 
+  function nothingFits(emailedAll, others) {
+    if (emailedAll) return others ? "You’ve emailed every clear fit. Some others are worth checking." : "You’ve emailed every fund that fits.";
+    return others ? "No clear fit, but some are worth checking." : "None of these funds fit this round. Try dragging the line.";
+  }
+
   function drawResults() {
     const { fits, maybe, abroad, far, skip, mine } = sorted();
     const shown = [...mine, ...fits, ...maybe, ...abroad, ...far];
@@ -206,7 +211,7 @@
     $("#results").innerHTML =
       (first.length
         ? first.map(row).join("")
-        : `<p class="empty">${mine.length && !fits.length ? "No clear fits left to email. " : ""}${maybe.length || abroad.length || far.length ? "No clear fit, but some are worth checking." : "None of these funds fit this round. Try dragging the line."}</p>`) +
+        : `<p class="empty">${nothingFits(mine.some((x) => x.verdict === "fit"), maybe.length + abroad.length + far.length > 0)}</p>`) +
       group("mine", `Your emails: ${summary}`, mine, row) +
       group("more", `${rest.length} more that fit${rest.length === 1 ? "s" : ""}`, rest, row) +
       group("maybe", `${maybe.length} maybe${maybe.length === 1 ? "" : "s"}, with something to check`, maybe, row) +
@@ -214,7 +219,8 @@
       group("far", `${far.length} long shot${far.length === 1 ? " that names" : "s that name"} other fields`, far, row) +
       group("skip", `${skip.length} to skip, and why`, skip, skipped);
     const leads = first.filter((x) => x.lead).length;
-    const leadNote = !first.length ? "" : leads ? `${leads} could lead your round` : "None of these say they’d lead a round this size";
+    const asked = mine.filter((x) => x.lead && x.verdict === "fit" && state.sent[x.fund.name].status !== "passed").length;
+    const leadNote = !first.length ? "" : leads ? `${leads} could lead your round` : asked ? `${asked} you’ve emailed could lead` : "None of these say they’d lead a round this size";
     $("#next").textContent = mine.length ? "Email these next" : "Start with these";
     $("#lead").textContent = leadNote;
     drawRoundLine();
@@ -434,7 +440,7 @@
 
   load();
   const monthsOld = Math.floor((Date.now() - Date.parse(`${CHECKED}T12:00`)) / (30 * 864e5));
-  const age = monthsOld < 1 ? "" : `, ${monthsOld} month${monthsOld === 1 ? "" : "s"} ago. Terms may have changed`;
+  const age = monthsOld < 1 ? "" : `, ${monthsOld}\u00a0month${monthsOld === 1 ? "" : "s"}\u00a0ago. Terms may have changed.`;
   $("#scope").textContent = `${FUNDS.length} early-stage funds, checked ${longDate}${age}`;
   $("#source").textContent = `Each fund’s own website, read on ${longDate}. The quotes are word for word. The one-line summaries and the matching are ours, so check the fund’s site before you write.`;
   $("#ticks").innerHTML = TICKS.map((t) => `<span class="tick${MINOR.has(t) ? " minor" : ""}" style="left:${place(t)}%">${money(t)}</span>`).join("");
