@@ -2278,6 +2278,92 @@ const EVIDENCE = {
    "We back founders building for the new world",
    "https://www.originalcapital.com"
   ]
+ },
+ "Trind": {
+  "lead": [
+   "Sometimes we lead rounds, sometimes we join great syndicates",
+   "https://trind.vc/the-trind-way"
+  ],
+  "fits": [
+   "We back bold consumer ideas across Europe — from apps you love to marketplaces that change how we shop and play",
+   "https://trind.vc"
+  ],
+  "only": [
+   "Consumer or community-driven models",
+   "https://trind.vc/the-trind-way"
+  ],
+  "geo": [
+   "European focus",
+   "https://trind.vc/the-trind-way"
+  ]
+ },
+ "Pitchdrive": {
+  "lead": [
+   "Pitchdrive leads Backbone round of €4M",
+   "https://pitchdrive.com"
+  ],
+  "any": [
+   "Industry agnostic, at pre-seed and seed",
+   "https://pitchdrive.com"
+  ],
+  "ai": [
+   "Exceptional AI-native founders",
+   "https://pitchdrive.com"
+  ],
+  "fits": [
+   "Software that rebuilds how businesses run, from vertical AI tools to the infrastructure underneath",
+   "https://pitchdrive.com"
+  ],
+  "for_consumer": [
+   "Products people reach for every day. Brands and apps with real pull",
+   "https://pitchdrive.com"
+  ],
+  "for_hardware": [
+   "Physical products where the durable edge lives in the software: robotics, devices and systems",
+   "https://pitchdrive.com"
+  ],
+  "for_robotics": [
+   "Physical products where the durable edge lives in the software: robotics, devices and systems",
+   "https://pitchdrive.com"
+  ],
+  "stages": [
+   "Industry agnostic, at pre-seed and seed",
+   "https://pitchdrive.com"
+  ],
+  "geo": [
+   "The Co-founder Capital model is now winning beyond Europe",
+   "https://www.pitchdrive.com/stories/pitchdrive-closes-oversubscribed-eu60m-fund-iv-to-back-europes-ai-native-founders"
+  ]
+ },
+ "Newfund": {
+  "lead": [
+   "usually as lead or co-lead",
+   "https://newfundcap.com/founders"
+  ],
+  "any": [
+   "It invests in software, deeptech and tech-enabled services",
+   "https://newfundcap.com/founders"
+  ],
+  "wont": [
+   "Newfund does not invest in biotech (drug development), in crypto",
+   "https://newfundcap.com/founders"
+  ],
+  "stages": [
+   "Newfund backs European tech startups from pre-seed to pre-Series A",
+   "https://newfundcap.com/founders"
+  ],
+  "geo": [
+   "Newfund backs founders in Europe and the US",
+   "https://newfundcap.com/founders"
+  ],
+  "fast": [
+   "Newfund answers most decks within a few days",
+   "https://newfundcap.com/founders"
+  ],
+  "cap": [
+   "It participates in rounds from €800k to €10M",
+   "https://newfundcap.com/founders"
+  ]
  }
 };
 if (typeof module !== "undefined") module.exports = { EVIDENCE };
