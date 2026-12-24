@@ -107,6 +107,11 @@ for (const f of FUNDS.filter((f) => f.mainly)) {
   if (place.result === "fit") assert(Object.values(place).some((v) => /^Most of their investing/.test(v)), f.name);
 }
 
+// A list of labels needs its breaks marked with " | ", or the page shows one long run of words
+for (const [name, said] of Object.entries(require("./evidence.js").EVIDENCE))
+  for (const [label, [quote]] of Object.entries(said)) if (/^(fits|for_)/.test(label))
+    assert(!/([A-Z][\w/-]*[a-z][\w/-]* (& )?){5}[A-Z]/.test(quote), `${name}, ${label}: labels run together: ${quote}`);
+
 console.log("\nCoverage for a $3M US seed round. * = offered on the page");
 for (const field in FIELDS) {
   const fits = rank({ stage: "seed", field, round: 3, place: "us", ai: field === "aiinfra" }, FUNDS).filter((x) => x.verdict === "fit");

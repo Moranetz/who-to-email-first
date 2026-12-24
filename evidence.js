@@ -185,7 +185,7 @@ const EVIDENCE = {
    "https://haystack.vc/portfolio"
   ],
   "fits": [
-   "Consumer & Commerce Intelligent Software & Services Vertical & Industry Software Hardware & Frontier Technology Developer Tools, Infrastructure, Security Healthcare & Life Sciences",
+   "Consumer & Commerce | Intelligent Software & Services | Vertical & Industry Software | Hardware & Frontier Technology | Developer Tools, Infrastructure, Security | Healthcare & Life Sciences",
    "https://haystack.vc/portfolio"
   ],
   "stages": [
@@ -253,7 +253,7 @@ const EVIDENCE = {
    "https://www.javelinvp.com"
   ],
   "fits": [
-   "AI SaaS Digital Health Consumer Internet FinTech Infrastructure PropTech Gaming",
+   "AI | SaaS | Digital Health | Consumer Internet | FinTech | Infrastructure | PropTech | Gaming",
    "https://www.javelinvp.com/companies"
   ]
  },
@@ -359,7 +359,7 @@ const EVIDENCE = {
    "https://www.wayfinder.com/about"
   ],
   "fits": [
-   "industries we invest in Finance Enterprise Software B2B AI Manufacturing Technology Robotics",
+   "Finance | Enterprise Software | B2B AI | Manufacturing Technology | Robotics",
    "https://www.wayfinder.com/about"
   ]
  },
@@ -427,7 +427,7 @@ const EVIDENCE = {
    "https://www.octave.fund"
   ],
   "fits": [
-   "Enterprise data dev tools, infra, and AI",
+   "Enterprise data | dev tools, infra, and AI",
    "https://www.octave.fund"
   ],
   "only": [
@@ -441,7 +441,7 @@ const EVIDENCE = {
    "https://vela.partners/"
   ],
   "fits": [
-   "AI-native infrastructure and data Picks and shovels for the people digging",
+   "AI-native infrastructure and data | Picks and shovels for the people digging",
    "https://vela.partners/"
   ],
   "ai": [
@@ -595,7 +595,7 @@ const EVIDENCE = {
    "https://www.valleycapital.vc"
   ],
   "fits": [
-   "Focus Enterprise, security and AI infrastructure",
+   "Enterprise, security and AI infrastructure",
    "https://www.valleycapital.vc"
   ],
   "only": [
@@ -685,12 +685,12 @@ const EVIDENCE = {
    "https://www.acrewcapital.com"
   ],
   "fits": [
-   "Early Fintech",
-   "https://www.acrewcapital.com/companies"
+   "Lauren leads the fintech thesis area at Acrew",
+   "https://www.acrewcapital.com/team"
   ],
   "for_health": [
-   "Early Health",
-   "https://www.acrewcapital.com/companies"
+   "She leads investments across Health and Fintech",
+   "https://www.acrewcapital.com/team"
   ]
  },
  "Uncork Capital": {
@@ -703,7 +703,7 @@ const EVIDENCE = {
    "https://www.uncorkcapital.com/approach"
   ],
   "fits": [
-   "Frontier Tech/Hardware Breakthroughs in space, robotics, silicon, and hardware",
+   "Frontier Tech/Hardware | Breakthroughs in space, robotics, silicon, and hardware",
    "https://www.uncorkcapital.com/approach"
   ],
   "ai": [
@@ -915,7 +915,7 @@ const EVIDENCE = {
    "https://www.r2vc.com"
   ],
   "fits": [
-   "Vertical AI Data infrastructure Fintech Digital health Proptech Insurance Legal Tax Privacy and compliance Frontier technology Deep tech Physical AI Defense",
+   "Vertical AI | Data infrastructure | Fintech | Digital health | Proptech | Insurance | Legal | Tax | Privacy and compliance | Frontier technology | Deep tech | Physical AI | Defense",
    "https://www.r2vc.com"
   ],
   "geo": [
@@ -943,7 +943,7 @@ const EVIDENCE = {
    "https://www.southparkcommons.com/apply"
   ],
   "fits": [
-   "Consumer Crypto Deep Tech Enterprise Fintech Frontier AI Healthcare & Bio Infrastructure Security",
+   "Consumer | Crypto | Deep Tech | Enterprise | Fintech | Frontier AI | Healthcare & Bio | Infrastructure | Security",
    "https://www.southparkcommons.com/companies"
   ]
  },
@@ -1081,7 +1081,7 @@ const EVIDENCE = {
    "https://www.julian.capital"
   ],
   "fits": [
-   "Robotics Chips Energy Medtech Climate Chemicals Materials Transportation Manufacturing Bio Space Agriculture",
+   "Robotics | Chips | Energy | Medtech | Climate | Chemicals | Materials | Transportation | Manufacturing | Bio | Space | Agriculture",
    "https://www.julian.capital"
   ],
   "wont": [
@@ -1863,7 +1863,7 @@ const EVIDENCE = {
    "https://www.bonfirevc.com/"
   ],
   "fits": [
-   "Commerce Infrastructure Enterprise AI Fintech GTM Tech Digital Health Industrial AI Logistics & Supply Chain Technology Physical AI Vertical AI",
+   "Commerce Infrastructure | Enterprise AI | Fintech | GTM Tech | Digital Health | Industrial AI | Logistics & Supply Chain Technology | Physical AI | Vertical AI",
    "https://bonfirevc.com/faq"
   ],
   "wont": [
@@ -1915,7 +1915,7 @@ const EVIDENCE = {
    "https://inspiredcapital.com"
   ],
   "fits": [
-   "Inspiring the future of Commerce Biotech Parenting Defense Wellness Quantum Labor Space Education Real Estate Fintech Robotics Climate",
+   "Commerce | Biotech | Parenting | Defense | Wellness | Quantum | Labor | Space | Education | Real Estate | Fintech | Robotics | Climate",
    "https://inspiredcapital.com"
   ]
  },
@@ -2433,7 +2433,7 @@ const EVIDENCE = {
  },
  "Swisscom Ventures": {
   "fits": [
-   "Artificial Intelligence Deeptech Robotics Sustainability AgTech EdTech Enterprise Solutions Fintech Cybersecurity Cloud",
+   "Artificial Intelligence | Deeptech | Robotics | Sustainability | AgTech | EdTech | Enterprise Solutions | Fintech | Cybersecurity | Cloud",
    "https://ventures.swisscom.com/strategy/"
   ],
   "stages": [
