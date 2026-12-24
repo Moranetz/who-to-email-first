@@ -1760,6 +1760,10 @@ const EVIDENCE = {
   "stages": [
    "Pre-Seed to Series B",
    "https://www.av.vc/for-founders"
+  ],
+  "any": [
+   "across all regions, and in (almost) all sectors",
+   "https://av.vc/faq"
   ]
  },
  "Dynamo Ventures": {
@@ -1798,7 +1802,20 @@ const EVIDENCE = {
    "https://www.pillar.vc/belief/faqs/"
   ]
  },
- "Boldstart Ventures": {},
+ "Boldstart Ventures": {
+  "stages": [
+   "Since we only invest at inception",
+   "https://boldstart.vc/what-we-dont-do/"
+  ],
+  "lead": [
+   "leading those rounds upon company formation so founders can run fast out of gates",
+   "https://boldstart.vc/resources/inception-investing-first/"
+  ],
+  "fits": [
+   "Partnering from inception across cybersecurity, AI infrastructure, physical AI, and agents",
+   "https://boldstart.vc"
+  ]
+ },
  "Champion Hill Ventures": {
   "lead": [
    "$300k-$500k checks to lead pre-seed rounds",
@@ -1869,6 +1886,10 @@ const EVIDENCE = {
   "geo": [
    "focuses on startups outside of Silicon Valley",
    "https://www.mercuryfund.com/resources/faq"
+  ],
+  "lead": [
+   "Mercury is almost always a lead or co-lead investor",
+   "https://mercuryfund.com/about"
   ]
  }
 };

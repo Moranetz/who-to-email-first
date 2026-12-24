@@ -78,12 +78,16 @@ function shortlist(fits, size = 5, leads = 2) {
   return top;
 }
 
-/** Best first: fewest open questions, then named field, able to lead, a check that fills more of the round, quick to answer. */
+/** Their newest SEC filing is under two years old. */
+const isFresh = (f) => Boolean(f.filed) && Date.now() - Date.parse(f.filed) < 2 * 365 * 864e5;
+
+/** Best first: fewest open questions, then named field, able to lead, a check that fills more of the round, focus on the field, a fund raised lately, quick to answer. */
 function rank(c, funds) {
   const score = ({ fund, rules, verdict: v }) =>
     ({ fit: 0, ask: 100, far: 200, no: 1000 })[v] +
     rules.filter((r) => r.result === "ask").length * 10 -
-    (fund.fits?.includes(c.field) ? 6 : 0) -
+    (fund.fits?.includes(c.field) ? 6 + 4 / fund.fits.length : 0) - // a fund that names two fields means it more than one that names eight
+    (isFresh(fund) ? 2 : 0) -
     (canLead(c, fund) ? 4 : 0) -
     (c.round > 0 ? 6 * Math.min(1, fund.max / c.round) : 0) -
     (fund.fast ? 2 : 0);
