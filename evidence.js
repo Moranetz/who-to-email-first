@@ -2300,7 +2300,7 @@ const EVIDENCE = {
  "Pitchdrive": {
   "lead": [
    "Pitchdrive leads Backbone round of €4M",
-   "https://pitchdrive.com"
+   "https://www.pitchdrive.com/stories/pitchdrive-leads-backbone-round-of-eur4m-to-build-the-compliance-os-for-food-and-feed"
   ],
   "any": [
    "Industry agnostic, at pre-seed and seed",
@@ -2331,7 +2331,15 @@ const EVIDENCE = {
    "https://pitchdrive.com"
   ],
   "geo": [
-   "The Co-founder Capital model is now winning beyond Europe",
+   "early-stage startups in Europe and beyond",
+   "https://www.pitchdrive.com/stories/pitchdrive-closes-oversubscribed-eu60m-fund-iv-to-back-europes-ai-native-founders"
+  ],
+  "for_aiinfra": [
+   "AI-native products (vertical AI, developer infrastructure, agent platforms)",
+   "https://www.pitchdrive.com/stories/pitchdrive-closes-oversubscribed-eu60m-fund-iv-to-back-europes-ai-native-founders"
+  ],
+  "for_devtools": [
+   "AI-native products (vertical AI, developer infrastructure, agent platforms)",
    "https://www.pitchdrive.com/stories/pitchdrive-closes-oversubscribed-eu60m-fund-iv-to-back-europes-ai-native-founders"
   ]
  },
