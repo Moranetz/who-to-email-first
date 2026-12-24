@@ -1917,10 +1917,6 @@ const EVIDENCE = {
    "Early-stage capital for AI-native B2B founders",
    "https://mistral.vc"
   ],
-  "ai": [
-   "Early-stage capital for AI-native B2B founders",
-   "https://mistral.vc"
-  ],
   "stages": [
    "Stage Pre-Seed & Seed",
    "https://mistral.vc"
