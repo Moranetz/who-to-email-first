@@ -10,6 +10,8 @@ Download the folder and open `index.html`. There is nothing to install. What you
 
 Mark a fund as sent and the next one takes its place. After a week with no reply, the page writes a short follow-up.
 
+Your sent emails live in one browser. To move them, use "Download the list" there and "Open a saved list" on the other device.
+
 ## Fix a fund
 
 If an entry is wrong, [open an issue](../../issues/new/choose) with a link to the page that says otherwise. Funds can correct their own entry or ask to be removed the same way.

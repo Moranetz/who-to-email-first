@@ -169,6 +169,10 @@ const EVIDENCE = {
   "geo": [
    "Your startup is located in North or South America",
    "https://www.homebrew.co"
+  ],
+  "seek": [
+   "You also have a chip on your shoulder to solve a problem you know intimately",
+   "https://www.homebrew.co"
   ]
  },
  "Haystack": {
@@ -1512,6 +1516,18 @@ const EVIDENCE = {
   ],
   "geo": [
    "Canadian and US startups that sell to global markets",
+   "https://www.rippleventures.com"
+  ],
+  "seek": [
+   "Have rare earned insight or technical depth to build what others can’t",
+   "https://www.rippleventures.com"
+  ],
+  "fits": [
+   "Vertical AI",
+   "https://www.rippleventures.com"
+  ],
+  "for_aiinfra": [
+   "AI Infra",
    "https://www.rippleventures.com"
   ]
  },
