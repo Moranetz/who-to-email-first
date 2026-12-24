@@ -2079,24 +2079,6 @@ const EVIDENCE = {
    "Founded in São Paulo",
    "https://dgf.com.br"
   ]
- },
- "Bossa Invest": {
-  "fits": [
-   "Investimos em startups de base tecnológica, B2B",
-   "https://bossainvest.com/receber-investimento/"
-  ],
-  "only": [
-   "Investimos em startups de base tecnológica, B2B",
-   "https://bossainvest.com/receber-investimento/"
-  ],
-  "stages": [
-   "Estágio pré-seed ou seed",
-   "https://bossainvest.com/receber-investimento/"
-  ],
-  "geo": [
-   "maior ecossistema de startups investidas do Brasil",
-   "https://bossainvest.com/receber-investimento/"
-  ]
  }
 };
 if (typeof module !== "undefined") module.exports = { EVIDENCE };

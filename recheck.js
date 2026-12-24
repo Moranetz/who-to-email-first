@@ -15,11 +15,16 @@ const plain = (html) =>
     .replace(/&(\w+);/g, (m, n) => ENTITIES[n] ?? m);
 const key = (s) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[\s*|]+/g, " ").trim();
 
+// Links a hacked site gets stuffed with. One is a coincidence, several mean we shouldn't send founders there.
+const SPAM = /href="[^"]*(casino|gacor|togel|judi|slot-?(online|gacor|88)|viagra|cialis|sportsbet|toto\d*\.)[^"]*"/gi;
+const hacked = (html) => (html.match(SPAM) || []).length >= 3;
+
 async function check(fund) {
   try {
     const res = await fetch(fund.src, { headers: { "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(20000) });
     if (!res.ok) return `couldn't open (${res.status})`;
     const html = await res.text();
+    if (hacked(html)) return "HACKED? The page is full of gambling or pill links";
     // Some quotes sit in the page's description tag, so test the raw source too.
     return [plain(html), html].some((t) => key(t).includes(key(fund.say))) ? "ok" : "CHANGED";
   } catch (e) {
@@ -31,7 +36,8 @@ async function link(fund) {
   if (!fund.to.startsWith("http")) return "ok";
   try {
     const res = await fetch(fund.to, { headers: { "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(20000) });
-    return res.ok ? "ok" : `pitch link failed (${res.status}): ${fund.to}`;
+    if (!res.ok) return `pitch link failed (${res.status}): ${fund.to}`;
+    return hacked(await res.text()) ? `pitch page looks HACKED: ${fund.to}` : "ok";
   } catch (e) {
     return `pitch link failed (${e.cause?.code || e.name}): ${fund.to}`;
   }
