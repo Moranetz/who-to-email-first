@@ -2003,6 +2003,100 @@ const EVIDENCE = {
    "We specialize in leading Seed rounds across North America",
    "https://impression.ventures"
   ]
+ },
+ "Mosaic Ventures": {
+  "lead": [
+   "leading or co-leading a small number of investments per year",
+   "https://mosaicventures.com"
+  ],
+  "any": [
+   "AI applications will massively impact the way we work and live, and are our sole focus",
+   "https://mosaicventures.com"
+  ],
+  "ai": [
+   "AI applications will massively impact the way we work and live, and are our sole focus",
+   "https://mosaicventures.com"
+  ],
+  "wont": [
+   "AI applications will massively impact the way we work and live, and are our sole focus",
+   "https://mosaicventures.com"
+  ],
+  "stages": [
+   "investing $1-10M at Seed and Series A",
+   "https://mosaicventures.com"
+  ],
+  "geo": [
+   "we partner with the continent’s leading AI entrepreneurs",
+   "https://mosaicventures.com"
+  ]
+ },
+ "henQ": {
+  "fits": [
+   "We like any early stage B2B business that is simply a little different",
+   "https://henq.vc"
+  ],
+  "only": [
+   "the venture capital fund for B2B startups",
+   "https://henq.vc"
+  ],
+  "geo": [
+   "We back the best European founders",
+   "https://henq.vc"
+  ]
+ },
+ "Beringea": {
+  "lead": [
+   "We tend to lead Series A or Series B rounds",
+   "https://beringea.co.uk/about"
+  ],
+  "stages": [
+   "We tend to lead Series A or Series B rounds",
+   "https://beringea.co.uk/about"
+  ],
+  "geo": [
+   "For U.K. and European entrepreneurs",
+   "https://beringea.co.uk/about"
+  ]
+ },
+ "DGF": {
+  "lead": [
+   "We lead US$1M–US$3M rounds with a board seat",
+   "https://dgf.com.br"
+  ],
+  "fits": [
+   "We back B2B software architectures",
+   "https://dgf.com.br"
+  ],
+  "only": [
+   "Building something meaningful in B2B software",
+   "https://dgf.com.br"
+  ],
+  "stages": [
+   "Seed / Series A",
+   "https://dgf.com.br"
+  ],
+  "geo": [
+   "Founded in São Paulo",
+   "https://dgf.com.br"
+  ]
+ },
+ "Bossa Invest": {
+  "fits": [
+   "Investimos em startups de base tecnológica, B2B",
+   "https://bossainvest.com/receber-investimento/"
+  ],
+  "only": [
+   "Investimos em startups de base tecnológica, B2B",
+   "https://bossainvest.com/receber-investimento/"
+  ],
+  "stages": [
+   "Estágio pré-seed ou seed",
+   "https://bossainvest.com/receber-investimento/"
+  ],
+  "geo": [
+   "maior ecossistema de startups investidas do Brasil",
+   "https://bossainvest.com/receber-investimento/"
+  ]
  }
 };
 if (typeof module !== "undefined") module.exports = { EVIDENCE };
