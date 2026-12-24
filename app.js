@@ -28,6 +28,7 @@
   function load() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORE)) || {};
+      $("#hint").hidden = Boolean(saved.round); // it stays for the whole first visit, so nothing jumps
       accept(saved.round || {});
       for (const f of FUNDS) {
         const mail = saved.sent?.[f.name];
