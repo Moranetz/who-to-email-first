@@ -162,7 +162,7 @@
     const left = place(fund.min || LOW);
     const width = place(fund.max) - left;
     const role = isQuiet(mail) ? `No reply in ${waited(mail)} days` : mail ? (mail.status === "sent" ? `Sent ${shortDate(mail.on)}` : STATUS[mail.status]) : lead ? "Could lead" : "";
-    const questions = rules.filter((x) => x.result === "ask" || x.result === "far").map((x) => x.why);
+    const questions = rules.filter((x) => (x.result === "ask" || x.result === "far") && !(x.unsaid && item.verdict === "ask")).map((x) => x.why);
     const edge = `${fund.min ? "" : " from-zero"}${fund.max > HIGH ? " beyond" : ""}`;
     return `<div class="fund${lead ? " lead" : ""}${mail ? ` mail ${mail.status}` : ""}">
       <button type="button" class="cols" data-open="${escape(fund.name)}" aria-expanded="${open}">
@@ -177,23 +177,26 @@
 
   function group(key, title, items, draw) {
     if (!items.length) return "";
-    const open = (state.groups[key] ?? (key === "mine" || key === "maybe" && $("#results").dataset.empty === "true")) || (key !== "skip" && items.some((x) => x.fund.name === state.open));
+    const open = (state.groups[key] ?? (key === "mine" || ["maybe", "abroad"].includes(key) && $("#results").dataset.empty === "true")) || (key !== "skip" && items.some((x) => x.fund.name === state.open));
     return `<details data-group="${key}"${open ? " open" : ""}><summary>${title}</summary>${items.map(draw).join("")}</details>`;
   }
   const skipped = ({ fund, rules }) =>
     `<div class="skip"><span class="name">${escape(fund.name)}</span><span>${escape(rules.filter((x) => x.result === "no").map((x) => x.why).join(". "))}.</span></div>`;
+
+  /** Their site is silent on founders outside the US. The group title says so once, for all of them. */
+  const unsaid = (x) => x.rules.some((rule) => rule.unsaid);
 
   function sorted() {
     const list = rank(answers(), FUNDS);
     const by = (v) => list.filter((x) => x.verdict === v && !state.sent[x.fund.name]);
     const order = (x) => (isQuiet(state.sent[x.fund.name]) ? 0 : { replied: 1, sent: 2, passed: 3 }[state.sent[x.fund.name].status]);
     const mine = list.filter((x) => state.sent[x.fund.name]).sort((x, y) => order(x) - order(y));
-    return { list, mine, fits: by("fit"), maybe: by("ask"), far: by("far"), skip: by("no") };
+    return { list, mine, fits: by("fit"), maybe: by("ask").filter((x) => !unsaid(x)), abroad: by("ask").filter(unsaid), far: by("far"), skip: by("no") };
   }
 
   function drawResults() {
-    const { fits, maybe, far, skip, mine } = sorted();
-    const shown = [...mine, ...fits, ...maybe, ...far];
+    const { fits, maybe, abroad, far, skip, mine } = sorted();
+    const shown = [...mine, ...fits, ...maybe, ...abroad, ...far];
     if (state.open && !shown.some((x) => x.fund.name === state.open)) state.open = null;
     const tally = Object.keys(STATUS).map((s) => [mine.filter((x) => state.sent[x.fund.name].status === s).length, s]);
     const summary = tally.filter(([n]) => n).map(([n, s]) => `${n} ${s === "sent" ? "waiting" : s}`).join(", ");
@@ -203,10 +206,11 @@
     $("#results").innerHTML =
       (first.length
         ? first.map(row).join("")
-        : `<p class="empty">${mine.length && !fits.length ? "No clear fits left to email. " : ""}${maybe.length || far.length ? "No clear fit, but some are worth checking." : "None of these funds fit this round. Try dragging the line."}</p>`) +
+        : `<p class="empty">${mine.length && !fits.length ? "No clear fits left to email. " : ""}${maybe.length || abroad.length || far.length ? "No clear fit, but some are worth checking." : "None of these funds fit this round. Try dragging the line."}</p>`) +
       group("mine", `Your emails: ${summary}`, mine, row) +
       group("more", `${rest.length} more that fit${rest.length === 1 ? "s" : ""}`, rest, row) +
       group("maybe", `${maybe.length} maybe${maybe.length === 1 ? "" : "s"}, with something to check`, maybe, row) +
+      group("abroad", `${abroad.length} that ${abroad.length === 1 ? "doesn’t" : "don’t"} say if ${abroad.length === 1 ? "it invests" : "they invest"} outside the US`, abroad, row) +
       group("far", `${far.length} long shot${far.length === 1 ? " that names" : "s that name"} other fields`, far, row) +
       group("skip", `${skip.length} to skip, and why`, skip, skipped);
     const leads = first.filter((x) => x.lead).length;
@@ -429,7 +433,9 @@
   // ---------- Start ----------
 
   load();
-  $("#scope").textContent = `${FUNDS.length} early-stage funds, checked ${longDate}`;
+  const monthsOld = Math.floor((Date.now() - Date.parse(`${CHECKED}T12:00`)) / (30 * 864e5));
+  const age = monthsOld < 1 ? "" : `, ${monthsOld} month${monthsOld === 1 ? "" : "s"} ago. Terms may have changed`;
+  $("#scope").textContent = `${FUNDS.length} early-stage funds, checked ${longDate}${age}`;
   $("#source").textContent = `Each fund’s own website, read on ${longDate}. The quotes are word for word. The one-line summaries and the matching are ours, so check the fund’s site before you write.`;
   $("#ticks").innerHTML = TICKS.map((t) => `<span class="tick${MINOR.has(t) ? " minor" : ""}" style="left:${place(t)}%">${money(t)}</span>`).join("");
   drawForm();
