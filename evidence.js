@@ -179,6 +179,14 @@ const EVIDENCE = {
   "seek": [
    "Backing outlier founders at the earliest stages",
    "https://www.haystack.vc"
+  ],
+  "any": [
+   "We don’t actively seek out themes or sectors",
+   "https://haystack.vc/portfolio"
+  ],
+  "fits": [
+   "Consumer & Commerce Intelligent Software & Services Vertical & Industry Software Hardware & Frontier Technology Developer Tools, Infrastructure, Security Healthcare & Life Sciences",
+   "https://haystack.vc/portfolio"
   ]
  },
  "Afore Capital": {
@@ -239,6 +247,10 @@ const EVIDENCE = {
   "seek": [
    "We focus on unique ideas, people and business models",
    "https://www.javelinvp.com"
+  ],
+  "fits": [
+   "AI SaaS Digital Health Consumer Internet FinTech Infrastructure PropTech Gaming",
+   "https://www.javelinvp.com/companies"
   ]
  },
  "NextGen Venture Partners": {
@@ -667,6 +679,14 @@ const EVIDENCE = {
   "lead": [
    "Check size $1-15 MM Lead / Co-Lead",
    "https://www.acrewcapital.com"
+  ],
+  "fits": [
+   "Early Fintech",
+   "https://www.acrewcapital.com/companies"
+  ],
+  "for_health": [
+   "Early Health",
+   "https://www.acrewcapital.com/companies"
   ]
  },
  "Uncork Capital": {
@@ -917,6 +937,10 @@ const EVIDENCE = {
   "seek": [
    "We look for collaborators who are highly creative",
    "https://www.southparkcommons.com/apply"
+  ],
+  "fits": [
+   "Consumer Crypto Deep Tech Enterprise Fintech Frontier AI Healthcare & Bio Infrastructure Security",
+   "https://www.southparkcommons.com/companies"
   ]
  },
  "Hustle Fund": {
