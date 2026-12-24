@@ -2056,6 +2056,10 @@ const EVIDENCE = {
   "geo": [
    "For U.K. and European entrepreneurs",
    "https://beringea.co.uk/about"
+  ],
+  "any": [
+   "successful investing across a wide range of sectors",
+   "https://beringea.co.uk"
   ]
  },
  "DGF": {
