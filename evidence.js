@@ -1465,7 +1465,7 @@ const EVIDENCE = {
   ],
   "geo": [
    "mainly in Europe and also in the US and Australia",
-   "https://www.possible.ventures/pitch-us"
+   "https://possible.ventures"
   ]
  },
  "BACKED": {
@@ -1474,14 +1474,38 @@ const EVIDENCE = {
    "https://www.backed.vc/"
   ],
   "geo": [
-   "determined to do European venture differently",
-   "https://www.backed.vc/"
+   "Our mission is to invest in Europe's generational founders building globally relevant companies",
+   "https://www.backed.vc/ethos"
+  ],
+  "stages": [
+   "We are early stage investors leading Seed Rounds, investing between $500k and $5m as a first check",
+   "https://www.backed.vc/ethos"
+  ],
+  "fits": [
+   "the future of healthcare, the future of finance and the future of manufacturing",
+   "https://www.backed.vc/ethos"
   ]
  },
  "SMOK Ventures": {
   "geo": [
    "early stage startups in Central and Eastern Europe and CEE diaspora globally",
    "https://www.smok.vc/faq/"
+  ],
+  "stages": [
+   "in case of Delaware C-Corps at the pre-seed stage we usually invest using standard YC SAFE",
+   "https://smok.vc/faq"
+  ],
+  "lead": [
+   "We’ve led around 75% of the startup rounds we participated in",
+   "https://smok.vc/faq"
+  ],
+  "any": [
+   "We’re not limiting ourselves to specific industries",
+   "https://smok.vc/faq"
+  ],
+  "fits": [
+   "We especially like software development tools & artificial intelligence companies",
+   "https://smok.vc/faq"
   ]
  },
  "Faber": {
@@ -1492,6 +1516,14 @@ const EVIDENCE = {
   "geo": [
    "Southern Europe, selectively investing in Europe",
    "https://faber.vc"
+  ],
+  "lead": [
+   "While we tend to lead, we have an extensive track record of partnering with VCs and angels in Europe and the US",
+   "https://faber.vc/approach"
+  ],
+  "fits": [
+   "vertical applied AI & AI governance, robotics, computational biology & chemistry, AI & data infrastructure, and novel computation paradigms",
+   "https://faber.vc/focus"
   ]
  },
  "Serena": {
@@ -1500,8 +1532,8 @@ const EVIDENCE = {
    "https://www.serena.vc/"
   ],
   "fits": [
-   "Applied AI and Energy Transition",
-   "https://www.serena.vc/"
+   "Infrastructures via Serena Data Ventures II (modern data stack & AI, open-souce, blockchain, quantum)",
+   "https://serena.vc"
   ],
   "stages": [
    "Pre-Seed to Series A",
@@ -1518,8 +1550,8 @@ const EVIDENCE = {
    "https://www.together.fund/"
   ],
   "fits": [
-   "We focus on early-stage AI startups",
-   "https://www.together.fund/"
+   "We exclusively invest in AI-native companies across horizontal applications, vertical solutions, healthcare, infrastructure, and consumer experiences",
+   "https://together.fund"
   ],
   "stages": [
    "initial checks of $1M-$10M at Seed and Series A",
@@ -1528,6 +1560,158 @@ const EVIDENCE = {
   "geo": [
    "We specialize in the US-India corridor",
    "https://www.together.fund/"
+  ]
+ },
+ "QED Investors": {
+  "only": [
+   "QED invests exclusively in fintech companies",
+   "https://qedinvestors.com"
+  ],
+  "fits": [
+   "QED invests exclusively in fintech companies",
+   "https://qedinvestors.com"
+  ],
+  "geo": [
+   "QED invests globally",
+   "https://qedinvestors.com"
+  ]
+ },
+ "Flybridge": {
+  "lead": [
+   "we lead or co-lead rounds and are high-conviction",
+   "https://www.flybridge.com/"
+  ],
+  "fits": [
+   "ENABLEMENT, DEV TOOLS, MEMORY AND INFERENCE",
+   "https://www.flybridge.com/"
+  ],
+  "stages": [
+   "Seed Led by our GPs and investment team members",
+   "https://www.flybridge.com/"
+  ]
+ },
+ "Oak HC/FT": {
+  "fits": [
+   "Historically, healthcare and fintech have been the slowest to adopt",
+   "https://www.oakhcft.com/"
+  ],
+  "stages": [
+   "from seed to growth",
+   "https://www.oakhcft.com/"
+  ]
+ },
+ "S3 Ventures": {
+  "lead": [
+   "We lead Seed, Series A, and Series B rounds",
+   "https://www.s3vc.com/"
+  ],
+  "stages": [
+   "We lead Seed, Series A, and Series B rounds",
+   "https://www.s3vc.com/"
+  ],
+  "fits": [
+   "software applications, IT infrastructure, developer tools and platforms, hardware",
+   "https://www.s3vc.com/"
+  ],
+  "geo": [
+   "INVESTING NATIONWIDE",
+   "https://www.s3vc.com/"
+  ]
+ },
+ "ATX Venture Partners": {
+  "ai": [
+   "invests in AI-native companies with technical depth",
+   "https://www.atxventurepartners.com/"
+  ],
+  "fits": [
+   "industrial and physical operations, healthcare and enterprise, and financial services and infrastructure",
+   "https://www.atxventurepartners.com/"
+  ],
+  "geo": [
+   "investing across North America",
+   "https://www.atxventurepartners.com/"
+  ]
+ },
+ "Bonfire Ventures": {
+  "lead": [
+   "We lead about 95% of our rounds",
+   "https://www.bonfirevc.com/"
+  ],
+  "only": [
+   "Every company we back sells to businesses",
+   "https://www.bonfirevc.com/"
+  ],
+  "fits": [
+   "leads seed rounds for AI-native B2B companies",
+   "https://www.bonfirevc.com/"
+  ],
+  "wont": [
+   "Every company we back sells to businesses",
+   "https://www.bonfirevc.com/"
+  ],
+  "stages": [
+   "leads seed rounds for AI-native B2B companies",
+   "https://www.bonfirevc.com/"
+  ]
+ },
+ "Fika Ventures": {
+  "lead": [
+   "Fika leads almost all of our investments",
+   "https://www.fika.vc/"
+  ],
+  "fits": [
+   "AI-native services, cybersecurity, enterprise, fintech, healthcare, industrials, and vertical AI",
+   "https://www.fika.vc/"
+  ],
+  "stages": [
+   "Our first checks are typically in Seed rounds",
+   "https://www.fika.vc/"
+  ],
+  "geo": [
+   "Fika invests across the US and Canada",
+   "https://www.fika.vc/"
+  ]
+ },
+ "Inspired Capital": {
+  "lead": [
+   "leading early-stage rounds with checks from $500K to $20M",
+   "https://www.inspiredcapital.com/"
+  ],
+  "any": [
+   "Inspired is a generalist fund",
+   "https://www.inspiredcapital.com/"
+  ]
+ },
+ "Tribeca Venture Partners": {
+  "lead": [
+   "We lead or co-lead seed and Series A rounds",
+   "https://tribecavp.com/approach/"
+  ],
+  "fits": [
+   "We invest across enterprise software, AI, fintech, healthcare, commerce, logistics",
+   "https://tribecavp.com/approach/"
+  ],
+  "stages": [
+   "Seed and Series A, where we lead or co-lead",
+   "https://tribecavp.com/approach/"
+  ],
+  "geo": [
+   "we invest across the U.S. where we can help",
+   "https://tribecavp.com/approach/"
+  ]
+ },
+ "Jump Capital": {
+  "only": [
+   "checks into AI infrastructure, AI applications, and cybersecurity",
+   "https://jumpcap.com"
+  ],
+  "fits": [
+   "checks into AI infrastructure, AI applications, and cybersecurity",
+   "https://jumpcap.com"
+  ],
+  "geo": [
+   "across North America and Israel",
+   "https://jumpcap.com"
   ]
  }
 };
