@@ -146,11 +146,19 @@ const EVIDENCE = {
   "lead": [
    "can lead or participate",
    "https://haystack.vc/"
+  ],
+  "seek": [
+   "Backing outlier founders at the earliest stages",
+   "https://www.haystack.vc"
   ]
  },
  "Afore Capital": {
   "stages": [
    "We don’t just say we invest Pre-Seed",
+   "https://www.afore.vc"
+  ],
+  "seek": [
+   "We look for what can go right",
    "https://www.afore.vc"
   ]
  },
@@ -177,6 +185,10 @@ const EVIDENCE = {
  "Javelin Venture Partners": {
   "stages": [
    "late Seed and early Series A rounds",
+   "https://www.javelinvp.com"
+  ],
+  "seek": [
+   "We focus on unique ideas, people and business models",
    "https://www.javelinvp.com"
   ]
  },
@@ -224,6 +236,10 @@ const EVIDENCE = {
   "lead": [
    "when we can lead a round",
    "https://btv.vc/"
+  ],
+  "seek": [
+   "We invest in exceptional teams we’re excited to work with over decades",
+   "https://www.btv.vc"
   ]
  },
  "Weekend Fund": {
@@ -481,6 +497,10 @@ const EVIDENCE = {
   ],
   "lead": [
    "We lead rounds for technical founders",
+   "https://www.pebblebed.com"
+  ],
+  "seek": [
+   "We back people solving technically rigorous problems",
    "https://www.pebblebed.com"
   ]
  },
@@ -804,6 +824,10 @@ const EVIDENCE = {
   "stages": [
    "partner further with us as pre-seed or seed investors",
    "https://www.southparkcommons.com/faq"
+  ],
+  "seek": [
+   "We look for collaborators who are highly creative",
+   "https://www.southparkcommons.com/apply"
   ]
  },
  "Hustle Fund": {
@@ -1128,6 +1152,10 @@ const EVIDENCE = {
   "geo": [
    "we invest globally",
    "https://www.dragonfly.xyz"
+  ],
+  "fits": [
+   "We back researchers and builders reinventing money and markets",
+   "https://www.dragonfly.xyz"
   ]
  },
  "Clear Ventures": {
@@ -1206,11 +1234,19 @@ const EVIDENCE = {
   "geo": [
    "early-stage fund for founders in North America",
    "https://www.vscventures.com/about"
+  ],
+  "seek": [
+   "Move relentlessly and prioritize momentum",
+   "https://www.vscventures.com/about"
   ]
  },
  "OVO Fund": {
   "stages": [
    "We invest in pre-seed companies",
+   "https://www.ovofund.com"
+  ],
+  "seek": [
+   "We back founders, not just ideas",
    "https://www.ovofund.com"
   ]
  },
@@ -1278,6 +1314,10 @@ const EVIDENCE = {
    "https://www.credoventures.com/"
   ],
   "geo": [
+   "We back the most ambitious founders from Central and Eastern Europe",
+   "https://www.credoventures.com/"
+  ],
+  "seek": [
    "We back the most ambitious founders from Central and Eastern Europe",
    "https://www.credoventures.com/"
   ]
@@ -1383,6 +1423,10 @@ const EVIDENCE = {
   ],
   "stages": [
    "Inception, pre-seed, and early seed",
+   "https://n49p.com/founders"
+  ],
+  "seek": [
+   "We seek founders who prioritize speed and execution over traditional credentials",
    "https://n49p.com/founders"
   ]
  },
@@ -1862,6 +1906,10 @@ const EVIDENCE = {
   "niche": [
    "We invest in early-stage national security companies",
    "https://www.squadra.vc/"
+  ],
+  "fits": [
+   "We invest in early-stage cyber and national security companies",
+   "https://www.squadra.vc/"
   ]
  },
  "Humba Ventures": {
@@ -1891,6 +1939,10 @@ const EVIDENCE = {
   ],
   "geo": [
    "technology investor focused \"between the coasts",
+   "https://www.matchstick.vc/about"
+  ],
+  "seek": [
+   "backing founders with diverse backgrounds and life experiences",
    "https://www.matchstick.vc/about"
   ]
  },
@@ -2082,6 +2134,12 @@ const EVIDENCE = {
   "geo": [
    "Founded in São Paulo",
    "https://dgf.com.br"
+  ]
+ },
+ "Original Capital": {
+  "seek": [
+   "We back founders building for the new world",
+   "https://www.originalcapital.com"
   ]
  }
 };

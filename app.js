@@ -11,7 +11,7 @@
 
   // ---------- State: saved in this browser, and the round itself in the link ----------
 
-  const DEFAULTS = { stage: "seed", field: "aiinfra", round: 3, place: "us", ai: true, name: "", building: "", who: "", proof: "", why: "" };
+  const DEFAULTS = { stage: "seed", field: "aiinfra", round: 3, place: "us", ai: true, name: "", building: "", who: "", proof: "", why: "", news: "" };
   const STATUS = { sent: "Sent", replied: "Replied", passed: "Passed" };
   const PATIENCE = 7; // days to wait before suggesting a follow-up
   const state = { round: { ...DEFAULTS }, sent: {}, reason: {}, open: null, groups: {} }; // reason: why this fund, in the founder's words
@@ -23,7 +23,7 @@
     if (Object.hasOwn(PLACES, input.place)) r.place = input.place;
     if (input.round != null && +input.round > 0 && +input.round < 1000) r.round = +input.round;
     if (input.ai != null) r.ai = input.ai === true || input.ai === "1";
-    for (const key of ["name", "building", "who", "proof", "why"]) if (typeof input[key] === "string") r[key] = input[key];
+    for (const key of ["name", "building", "who", "proof", "why", "news"]) if (typeof input[key] === "string") r[key] = input[key];
   }
   function load() {
     try {
@@ -89,10 +89,11 @@
     const { subject, body } = isQuiet(state.sent[fund.name]) ? { subject: `Re: ${first.subject}`, body: followUp(fund) } : first;
     return `${fund.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
-  /** The letter, with the founder's own words typed straight into it. */
+  /** A gap in a letter that the founder types straight into. */
+  const blank = (key, hint, value = state.round[key]) =>
+    `<span class="blank" contenteditable="true" role="textbox" spellcheck="true" data-text="${key}" data-hint="${hint}" aria-label="${hint}">${escape(value)}</span>`;
+
   function letter(fund) {
-    const blank = (key, hint, value = state.round[key]) =>
-      `<span class="blank" contenteditable="true" role="textbox" spellcheck="true" data-text="${key}" data-hint="${hint}" aria-label="${hint}">${escape(value)}</span>`;
     const [hello, , , , ask] = email(fund).body.split("\n\n");
     return `<p class="subject">Subject: <span id="subject">${escape(subjectLine(fund))}</span></p>
       <p>${escape(hello)}</p>
@@ -108,8 +109,17 @@
 
   function followUp(fund) {
     const r = state.round;
-    const building = r.building.trim().replace(/\.+$/, "") || "[your product]";
-    return `Hi ${fund.name.replace(/^The /, "the ")} team,\n\nI wrote on ${shortDate(state.sent[fund.name].on)} about ${building}. We're still raising${r.round > 0 ? ` ${money(r.round)} at ${lower(STAGES[r.stage])}` : ""}. Since then, [one thing that has moved].\n\nIs this one for you? A no is useful too.\n\n${r.name.trim() || "[your name]"}`;
+    const or = (value, blank) => value.trim().replace(/\.+$/, "") || `[${blank}]`;
+    return `Hi ${fund.name.replace(/^The /, "the ")} team,\n\nI wrote on ${shortDate(state.sent[fund.name].on)} about ${or(r.building, "your product")}. We're still raising${r.round > 0 ? ` ${money(r.round)} at ${lower(STAGES[r.stage])}` : ""}. Since then, ${or(r.news, "one thing that has moved")}.\n\nIs this one for you? A no is useful too.\n\n${r.name.trim() || "[your name]"}`;
+  }
+
+  function followUpLetter(fund) {
+    const [hello, , ask] = followUp(fund).split("\n\n");
+    const r = state.round;
+    return `<p>${escape(hello)}</p>
+      <p>I wrote on ${shortDate(state.sent[fund.name].on)} about ${blank("building", "your product")}. We're still raising${r.round > 0 ? ` ${money(r.round)} at ${lower(STAGES[r.stage])}` : ""}. Since then, ${blank("news", "one thing that has moved")}.</p>
+      <p>${escape(ask)}</p>
+      <p>${blank("name", "Your name")}</p>`;
   }
 
   const subjectLine = (fund) => capital(email(fund).subject.replace(/[[\]]/g, ""));
@@ -119,11 +129,12 @@
   /** What they say they back, what they say about leading, and the newest fund they told the SEC they were raising. */
   function more(fund) {
     const words = canLead(answers(), fund) && EVIDENCE[fund.name]?.lead?.[0];
-    const backs = (EVIDENCE[fund.name]?.fits || EVIDENCE[fund.name]?.any)?.[0];
+    const { fits, any, seek } = EVIDENCE[fund.name] ?? {};
+    const backs = (fits || any || seek)?.[0];
     const month = fund.filed && new Date(`${fund.filed}T12:00`).toLocaleDateString("en-US", { month: "long", year: "numeric" });
     const search = `https://www.sec.gov/edgar/search/#/q=${encodeURIComponent(`"${fund.newest}"`)}&forms=D`;
     return (
-      (backs && !fund.say.includes(backs) ? `<p class="fact">What they back: “${escape(backs)}”</p>` : "") +
+      (backs && !fund.say.includes(backs) ? `<p class="fact">${fits || any ? "What they back" : "What they look for"}: “${escape(backs)}”</p>` : "") +
       (words && !fund.say.includes(words) ? `<p class="fact">On leading: “${escape(words)}”</p>` : "") +
       (month ? `<p class="fact">Newest fund we found: ${escape(fund.newest)}, <a href="${escape(search)}" target="_blank" rel="noopener">filed with the SEC</a> in ${month}.</p>` : "")
     );
@@ -152,7 +163,7 @@
       </div>
       <div class="letter">
         ${mail && !quiet ? "" : `${isMail(fund) ? `<p class="to">To: ${escape(fund.to.slice(7))}</p>` : ""}
-        ${quiet ? followUp(fund).split("\n\n").map((p) => `<p>${escape(p)}</p>`).join("") : letter(fund)}
+        ${quiet ? followUpLetter(fund) : letter(fund)}
         <div class="actions">${quiet ? `<button type="button" data-follow>Copy follow-up</button>` + write : isMail(fund) ? write + copyButton : copyButton + write}
           ${mail ? "" : `<button type="button" data-status="sent">Mark as sent</button>`}
         </div>`}
@@ -361,7 +372,7 @@
       const { subject, body } = email(fund);
       copy(`Subject: ${subject}\n\n${body}`, /\[/.test(subject + body) ? "Copied. Fill in the [brackets] before you send it." : "Email copied");
     } else if ("follow" in button.dataset) {
-      copy(followUp(fund), "Follow-up copied. Fill in what has moved.");
+      copy(followUp(fund), /\[/.test(followUp(fund)) ? "Copied. Fill in the [brackets] before you send it." : "Follow-up copied");
     } else if ("status" in button.dataset) {
       const { status } = button.dataset;
       const mail = state.sent[fund.name];
@@ -387,7 +398,7 @@
     if (!el.textContent.trim()) el.textContent = ""; // browsers leave a stray line break behind
     save();
     const fund = FUNDS.find((f) => f.name === state.open);
-    $("#subject").textContent = subjectLine(fund);
+    if ($("#subject")) $("#subject").textContent = subjectLine(fund); // a follow-up has no subject line
     $("#target").href = target(fund);
   });
   // Safari focuses an empty blank when it's clicked but leaves the cursor outside, so typing does nothing.
