@@ -79,6 +79,9 @@
   /** What was typed, ready for the middle of a sentence: no full stop, and no capital on a word that never needs one. Names keep theirs. */
   const inside = (text) => text.trim().replace(/\.+$/, "").replace(/^(You|Your|We|Our|They|Their|It|Its|The|This|That|These|There|A|An|New|Most|Many|More)\b(?! [A-Z])/, (word) => word.toLowerCase());
 
+  /** "A tool for shops" already says who it's for, so the next blank can stay empty. */
+  const saysWho = (text) => / for \S/i.test(text);
+
   // Funds that say what they want in a first email ask for these: what it is, who it's for, why now.
   function email(fund) {
     const r = state.round;
@@ -86,10 +89,10 @@
     const building = or(r.building, "your product");
     const lead = r.led ? " and have a lead" : canLead(answers(), fund) ? " and looking for a lead" : "";
     return {
-      subject: / for /i.test(building) ? capital(building) : `${capital(building)} for ${or(r.who, "who it's for")}`, // never "a tool for X for Y"
+      subject: saysWho(building) ? capital(building) : `${capital(building)} for ${or(r.who, "who it's for")}`, // never "a tool for X for Y"
       body: [
         `Hi ${fund.name.replace(/^The /, "the ")} team,`,
-        `We're building ${building} for ${or(r.who, "who it's for")}. ${capital(r.proof.trim().replace(/\.+$/, "") || `[${PROOF[r.stage]}]`)}.`,
+        `We're building ${building}${saysWho(building) && !r.who.trim() ? "" : ` for ${or(r.who, "who it's for")}`}. ${capital(r.proof.trim().replace(/\.+$/, "") || `[${PROOF[r.stage]}]`)}.`,
         `It can work now because ${or(r.why, "what changed")}.`,
         `We're writing to you because ${or(state.reason[fund.name] || "", "why this fund")}.`,
         `We're raising ${r.round > 0 ? money(r.round) : "[your round]"} at ${lower(STAGES[r.stage])}${lead}${r.committed.trim() ? `, with ${r.committed.trim().replace(/\.+$/, "")} committed` : ""}. Can I send you the deck?`,
@@ -113,7 +116,7 @@
     const raising = ask.split(/, with .* committed\. Can|\. Can/)[0];
     return `<p class="subject">Subject: <span id="subject">${escape(subjectLine(fund))}</span></p>
       <p>${escape(hello)}</p>
-      <p>We're building ${blank("building", "your product")} for ${blank("who", "who it’s for")}. ${blank("proof", capital(PROOF[state.round.stage]))}.</p>
+      <p>We're building ${blank("building", "your product")}<span id="who"${saysWho(state.round.building) ? ' class="optional"' : ""}> for ${blank("who", "who it’s for")}</span>. ${blank("proof", capital(PROOF[state.round.stage]))}.</p>
       <p>It can work now because ${blank("why", "what changed")}.</p>
       <p>We're writing to you because ${blank("reason", "why this fund", state.reason[fund.name])}.</p>
       <p>${escape(raising)}<span class="optional">, with ${blank("committed", "any amount")} committed</span>. Can I send you the deck?</p>
@@ -445,6 +448,7 @@
     if (!el.textContent.trim()) el.textContent = ""; // browsers leave a stray line break behind
     save();
     const fund = FUNDS.find((f) => f.name === state.open);
+    $("#who")?.classList.toggle("optional", saysWho(state.round.building));
     if ($("#subject")) $("#subject").textContent = subjectLine(fund); // a follow-up has no subject line
     $("#target").href = target(fund);
   });
