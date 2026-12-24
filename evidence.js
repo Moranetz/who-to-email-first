@@ -187,6 +187,10 @@ const EVIDENCE = {
   "fits": [
    "Consumer & Commerce Intelligent Software & Services Vertical & Industry Software Hardware & Frontier Technology Developer Tools, Infrastructure, Security Healthcare & Life Sciences",
    "https://haystack.vc/portfolio"
+  ],
+  "stages": [
+   "always prior to the Series A",
+   "https://haystack.vc/about-us"
   ]
  },
  "Afore Capital": {
