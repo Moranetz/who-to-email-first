@@ -766,6 +766,10 @@ const EVIDENCE = {
   "stages": [
    "We invest $1–3M at pre-seed and seed",
    "https://www.tsvcap.com/apply/"
+  ],
+  "fits": [
+   "Healthcare AI & TechBio",
+   "https://www.tsvcap.com"
   ]
  },
  "R-Squared Ventures": {
