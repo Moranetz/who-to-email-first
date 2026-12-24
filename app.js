@@ -32,7 +32,10 @@
       accept(saved.round || {});
       for (const f of FUNDS) {
         const mail = saved.sent?.[f.name];
-        if (Object.hasOwn(STATUS, mail?.status) && Date.parse(mail.on)) state.sent[f.name] = { status: mail.status, on: mail.on };
+        if (Object.hasOwn(STATUS, mail?.status) && Date.parse(mail.on)) {
+          state.sent[f.name] = { status: mail.status, on: mail.on };
+          if (Date.parse(mail.again)) state.sent[f.name].again = mail.again;
+        }
         if (typeof saved.reason?.[f.name] === "string") state.reason[f.name] = saved.reason[f.name];
       }
     } catch { $("#hint").hidden = false; /* storage is blocked, so every visit is a first visit */ }
@@ -109,7 +112,7 @@
   }
   const shortDate = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
   const waited = (mail) => Math.floor((Date.now() - Date.parse(mail.on)) / 864e5);
-  const isQuiet = (mail) => mail?.status === "sent" && waited(mail) >= PATIENCE;
+  const isQuiet = (mail) => mail?.status === "sent" && !mail.again && waited(mail) >= PATIENCE; // one follow-up is enough
 
   function followUp(fund) {
     const r = state.round;
@@ -148,7 +151,7 @@
   function progress(mail) {
     const choice = (status, label) => `<button type="button" data-status="${status}" aria-pressed="${mail.status === status}">${label}</button>`;
     return `<div class="progress">
-      <p>You emailed them on ${shortDate(mail.on)}.</p>
+      <p>You emailed them on ${shortDate(mail.on)}${mail.again ? ` and followed up on ${shortDate(mail.again)}` : ""}.</p>
       <div class="actions">${choice("replied", "They replied")}${choice("passed", "They passed")}<button type="button" data-status="">Not sent</button></div>
     </div>`;
   }
@@ -169,7 +172,7 @@
         ${mail && !quiet ? "" : `${isMail(fund) ? `<p class="to">To: ${escape(fund.to.slice(7))}</p>` : ""}
         ${quiet ? followUpLetter(fund) : letter(fund)}
         <div class="actions">${quiet ? `<button type="button" data-follow>Copy follow-up</button>` + write : isMail(fund) ? write + copyButton : copyButton + write}
-          ${mail ? "" : `<button type="button" data-status="sent">Mark as sent</button>`}
+          ${mail ? `<button type="button" data-again>Mark as followed up</button>` : `<button type="button" data-status="sent">Mark as sent</button>`}
         </div>`}
         ${mail ? progress(mail) : ""}
       </div>
@@ -182,7 +185,7 @@
     const open = state.open === fund.name;
     const left = place(fund.min || LOW);
     const width = place(fund.max) - left;
-    const role = isQuiet(mail) ? `No reply in ${waited(mail)} days` : mail ? (mail.status === "sent" ? `Sent ${shortDate(mail.on)}` : STATUS[mail.status]) : lead ? "Could lead" : "";
+    const role = isQuiet(mail) ? `No reply in ${waited(mail)} days` : mail ? (mail.status !== "sent" ? STATUS[mail.status] : mail.again ? `Followed up ${shortDate(mail.again)}` : `Sent ${shortDate(mail.on)}`) : lead ? "Could lead" : "";
     const questions = rules.filter((x) => (x.result === "ask" || x.result === "far") && !(x.unsaid && item.verdict === "ask")).map((x) => x.why);
     const edge = `${fund.min ? "" : " from-zero"}${fund.max > HIGH ? " beyond" : ""}`;
     return `<div class="fund${lead ? " lead" : ""}${mail ? ` mail ${mail.status}` : ""}">
@@ -211,7 +214,8 @@
     const list = rank(answers(), FUNDS);
     const by = (v) => list.filter((x) => x.verdict === v && !state.sent[x.fund.name]);
     const order = (x) => (isQuiet(state.sent[x.fund.name]) ? 0 : { replied: 1, sent: 2, passed: 3 }[state.sent[x.fund.name].status]);
-    const mine = list.filter((x) => state.sent[x.fund.name]).sort((x, y) => order(x) - order(y));
+    const mine = list.filter((x) => state.sent[x.fund.name])
+      .sort((x, y) => order(x) - order(y) || Date.parse(state.sent[x.fund.name].on) - Date.parse(state.sent[y.fund.name].on)); // longest wait first
     return { list, mine, fits: by("fit"), maybe: by("ask").filter((x) => !unsaid(x)), abroad: by("ask").filter(unsaid), far: by("far"), skip: by("no") };
   }
 
@@ -228,7 +232,8 @@
     const shown = [...mine, ...fits, ...maybe, ...abroad, ...far];
     if (state.open && !shown.some((x) => x.fund.name === state.open)) state.open = null;
     const tally = Object.keys(STATUS).map((s) => [mine.filter((x) => state.sent[x.fund.name].status === s).length, s]);
-    const summary = tally.filter(([n]) => n).map(([n, s]) => `${n} ${s === "sent" ? "waiting" : s}`).join(", ");
+    const due = mine.filter((x) => isQuiet(state.sent[x.fund.name])).length;
+    const summary = (due ? `${due} to follow up, ` : "") + tally.map(([n, s]) => [s === "sent" ? n - due : n, s]).filter(([n]) => n).map(([n, s]) => `${n} ${s === "sent" ? "waiting" : s}`).join(", ");
     const first = shortlist(fits, TOP);
     const rest = fits.filter((x) => !first.includes(x));
     $("#results").dataset.empty = !first.length;
@@ -377,11 +382,18 @@
       copy(`Subject: ${subject}\n\n${body}`, /\[/.test(subject + body) ? "Copied. Fill in the [brackets] before you send it." : "Email copied");
     } else if ("follow" in button.dataset) {
       copy(followUp(fund), /\[/.test(followUp(fund)) ? "Copied. Fill in the [brackets] before you send it." : "Follow-up copied");
+    } else if ("again" in button.dataset) {
+      state.sent[fund.name].again = new Date().toISOString();
+      state.open = null;
+      if (!save()) toast("Your browser won’t save this. Download the list before you close the page.");
+      else toast(`Followed up with ${fund.name}`);
+      drawResults();
+      (results.querySelector("[data-group=mine] [data-open]") || results.querySelector("summary"))?.focus({ preventScroll: true });
     } else if ("status" in button.dataset) {
       const { status } = button.dataset;
       const mail = state.sent[fund.name];
       if (!status) delete state.sent[fund.name];
-      else state.sent[fund.name] = { status: mail?.status === status ? "sent" : status, on: mail?.on || new Date().toISOString() };
+      else state.sent[fund.name] = { status: mail?.status === status ? "sent" : status, on: mail?.on || new Date().toISOString(), ...(mail?.again && { again: mail.again }) };
       if (!mail) { state.open = null; state.groups.mine = true; toast(`${fund.name} moved to your emails`); }
       if (!save()) toast("Your browser won’t save this. Download the list before you close the page.");
       drawResults();
@@ -452,9 +464,9 @@
     const rows = sorted().list.map(({ fund, rules, verdict: v, lead }) => [
       fund.name, verdicts[v], v === "no" ? "" : lead ? "Could lead" : "Could join", range(fund), fund.does,
       rules.filter((x) => x.result === v).map((x) => x.why).join(". "), fund.how, fund.to.replace("mailto:", ""), fund.src, fund.filed || "",
-      STATUS[state.sent[fund.name]?.status] || "", day(state.sent[fund.name]?.on), state.reason[fund.name] || "",
+      STATUS[state.sent[fund.name]?.status] || "", day(state.sent[fund.name]?.on), day(state.sent[fund.name]?.again), state.reason[fund.name] || "",
     ]);
-    const header = ["Fund", "Match", "Role", "First check", "Backs", "Why", "How to reach them", "Contact", "Source", "Newest SEC filing", "Status", "Emailed on", "Why them"];
+    const header = ["Fund", "Match", "Role", "First check", "Backs", "Why", "How to reach them", "Contact", "Source", "Newest SEC filing", "Status", "Emailed on", "Followed up on", "Why them"];
     const csv = "\ufeff" + [header, ...rows].map((r) => r.map(cell).join(",")).join("\r\n");
     const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: "funds-to-email.csv" });
     a.click();
