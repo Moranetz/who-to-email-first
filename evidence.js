@@ -1228,6 +1228,10 @@ const EVIDENCE = {
   "stages": [
    "early-stage investors, from pre-seed to Series A",
    "https://cherry.vc/about"
+  ],
+  "fits": [
+   "deep tech, from energy and space to robotics and industrials. We also back B2B software, fintech, healthtech, and consumer",
+   "https://cherry.vc/about"
   ]
  },
  "Concept Ventures": {
@@ -1290,8 +1294,20 @@ const EVIDENCE = {
    "https://golden.ventures"
   ],
   "geo": [
-   "based in Toronto and investing across North America",
-   "https://golden.ventures"
+   "we cannot invest outside of Canada and the U.S",
+   "https://faq.golden.ventures"
+  ],
+  "lead": [
+   "we generally like to lead or co-lead investments",
+   "https://faq.golden.ventures"
+  ],
+  "fits": [
+   "we've invested and developed expertise in consumer, SaaS, marketplaces, enterprise, and payments based businesses",
+   "https://faq.golden.ventures"
+  ],
+  "wont": [
+   "We do not invest in real estate, restaurants, films, medical devices, life sciences products where FDA Approval is still required",
+   "https://faq.golden.ventures"
   ]
  },
  "Panache Ventures": {
@@ -1334,6 +1350,14 @@ const EVIDENCE = {
   "fits": [
    "Physical AI, AI Infrastructure, Advanced Computing Hardware",
    "https://twosmallfish.vc/approach"
+  ],
+  "geo": [
+   "invest globally in deep tech",
+   "https://twosmallfish.vc/approach"
+  ],
+  "only": [
+   "Specifically, we invest in five key areas",
+   "https://twosmallfish.vc/approach"
   ]
  },
  "N49P": {
@@ -1362,6 +1386,10 @@ const EVIDENCE = {
   "geo": [
    "founders across Latin America and the world",
    "https://nxtp.vc/philosophy"
+  ],
+  "fits": [
+   "Specialization in enterprise, AI/ML, infrastructure & cloud, developer platforms, security, fintech & payments, e-commerce, logistics, and B2B platforms",
+   "https://nxtp.vc/philosophy.html"
   ]
  },
  "Newtopia": {
@@ -1380,6 +1408,10 @@ const EVIDENCE = {
   "geo": [
    "backing Latin American founders with $100K-$1M first checks",
    "https://newtopia.vc"
+  ],
+  "fits": [
+   "mainly inclined to Fintech, B2B SaaS, Web3 and Future of Commerce , but for example Insurtech, Edtech, Wellness, Healthtech and Future of Work",
+   "https://newtopia.vc/about-us/"
   ]
  },
  "Hi Ventures": {
