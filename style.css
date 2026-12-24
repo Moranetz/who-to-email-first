@@ -98,6 +98,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 #subject { color: var(--ink); }
 .blank { border-bottom: 1px solid var(--accent); outline: 0; cursor: text; padding-bottom: 1px; }
 .blank:empty::before { content: attr(data-hint); color: var(--accent); }
+.optional:has(.blank:empty), .optional .blank:empty::before { color: var(--mid); } /* left empty, it stays out of the email */
+.optional .blank:empty { border-bottom-style: dashed; border-color: var(--faint); }
 .blank:hover, .blank:focus { background: color-mix(in srgb, var(--accent) 9%, transparent); }
 .blank:focus { border-bottom-width: 2px; padding-bottom: 0; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding-top: 12px; }

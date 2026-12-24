@@ -11,7 +11,7 @@
 
   // ---------- State: saved in this browser, and the round itself in the link ----------
 
-  const DEFAULTS = { stage: "seed", field: "aiinfra", round: 3, place: "us", ai: true, name: "", building: "", who: "", proof: "", why: "", news: "" };
+  const DEFAULTS = { stage: "seed", field: "aiinfra", round: 3, place: "us", ai: true, name: "", building: "", who: "", proof: "", why: "", news: "", committed: "" };
   const STATUS = { sent: "Sent", replied: "Replied", passed: "Passed" };
   const PATIENCE = 7; // days to wait before suggesting a follow-up
   const state = { round: { ...DEFAULTS }, sent: {}, reason: {}, open: null, groups: {} }; // reason: why this fund, in the founder's words
@@ -23,7 +23,7 @@
     if (Object.hasOwn(PLACES, input.place)) r.place = input.place;
     if (input.round != null && +input.round > 0 && +input.round < 1000) r.round = +input.round;
     if (input.ai != null) r.ai = input.ai === true || input.ai === "1";
-    for (const key of ["name", "building", "who", "proof", "why", "news"]) if (typeof input[key] === "string") r[key] = input[key];
+    for (const key of ["name", "building", "who", "proof", "why", "news", "committed"]) if (typeof input[key] === "string") r[key] = input[key];
   }
   function load() {
     try {
@@ -85,7 +85,7 @@
         `We're building ${building} for ${or(r.who, "who it's for")}. ${capital(or(r.proof, "your best proof so far"))}.`,
         `It can work now because ${or(r.why, "what changed")}.`,
         `We're writing to you because ${or(state.reason[fund.name] || "", "why this fund")}.`,
-        `We're raising ${r.round > 0 ? money(r.round) : "[your round]"} at ${lower(STAGES[r.stage])}${lead}. Can I send you the deck?`,
+        `We're raising ${r.round > 0 ? money(r.round) : "[your round]"} at ${lower(STAGES[r.stage])}${lead}${r.committed.trim() ? `, with ${r.committed.trim().replace(/\.+$/, "")} committed` : ""}. Can I send you the deck?`,
         or(r.name, "your name"),
       ].join("\n\n"),
     };
@@ -103,12 +103,13 @@
 
   function letter(fund) {
     const [hello, , , , ask] = email(fund).body.split("\n\n");
+    const raising = ask.split(/, with .* committed\. Can|\. Can/)[0];
     return `<p class="subject">Subject: <span id="subject">${escape(subjectLine(fund))}</span></p>
       <p>${escape(hello)}</p>
       <p>We're building ${blank("building", "your product")} for ${blank("who", "who it’s for")}. ${blank("proof", "Your best proof so far")}.</p>
       <p>It can work now because ${blank("why", "what changed")}.</p>
       <p>We're writing to you because ${blank("reason", "why this fund", state.reason[fund.name])}.</p>
-      <p>${escape(ask)}</p>
+      <p>${escape(raising)}<span class="optional">, with ${blank("committed", "how much, if any,")} committed</span>. Can I send you the deck?</p>
       <p>${blank("name", "Your name")}</p>`;
   }
   const shortDate = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
