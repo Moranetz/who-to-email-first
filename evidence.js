@@ -2382,10 +2382,6 @@ const EVIDENCE = {
    "New Data Frontiers, Trusted AI Infrastructure, Deep Domain Computation, Real-World Systems",
    "https://adara.vc"
   ],
-  "only": [
-   "Early-stage European deep-tech VC",
-   "https://adara.vc"
-  ],
   "stages": [
    "Seed to Growth",
    "https://adara.vc"
@@ -2393,6 +2389,14 @@ const EVIDENCE = {
   "geo": [
    "Europe (75%) and Americas (25%)",
    "https://adara.vc"
+  ],
+  "for_hardware": [
+   "Industrial automation, energy grids, manufacturing, mobility, and embedded hardware",
+   "https://adara.vc/about"
+  ],
+  "for_robotics": [
+   "Industrial automation, energy grids, manufacturing, mobility, and embedded hardware",
+   "https://adara.vc/about"
   ]
  },
  "Swisscom Ventures": {
@@ -2405,8 +2409,8 @@ const EVIDENCE = {
    "https://ventures.swisscom.com/strategy/"
   ],
   "geo": [
-   "We are investing in Swiss and global technologies",
-   "https://ventures.swisscom.com/strategy/"
+   "we also focus on North America, Europe, and Israel",
+   "https://ventures.swisscom.com/about/"
   ]
  },
  "Kaya": {
@@ -2423,8 +2427,8 @@ const EVIDENCE = {
    "https://kaya.vc"
   ],
   "geo": [
-   "We invest in ambitious & gritty founders from CEE",
-   "https://kaya.vc"
+   "Central and Eastern Europe and its global diaspora",
+   "https://kaya.vc/ethos"
   ]
  },
  "Vendep Capital": {
@@ -2453,8 +2457,8 @@ const EVIDENCE = {
    "https://vendep.com/pitch"
   ],
   "geo": [
-   "based in the Nordics or Baltics",
-   "https://vendep.com/pitch"
+   "either you’re based in the Nordics or Baltics, or your founding team comes from the region",
+   "https://www.vendep.com/our-approach"
   ],
   "fast": [
    "We go through all submissions on a weekly basis and will get back to you no matter what",
