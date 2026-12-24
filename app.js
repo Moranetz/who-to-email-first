@@ -76,21 +76,24 @@
   // What to show for yourself depends on how far along you are.
   const PROOF = { pre: "why you’re the one to build it", seed: "your best proof so far", a: "your revenue and how fast it’s growing" };
 
+  /** What was typed, ready for the middle of a sentence: no full stop, and no capital on a word that never needs one. Names keep theirs. */
+  const inside = (text) => text.trim().replace(/\.+$/, "").replace(/^(You|Your|We|Our|They|Their|It|Its|The|This|That|These|There|A|An|New|Most|Many|More)\b(?! [A-Z])/, (word) => word.toLowerCase());
+
   // Funds that say what they want in a first email ask for these: what it is, who it's for, why now.
   function email(fund) {
     const r = state.round;
-    const or = (value, blank) => value.trim().replace(/\.+$/, "") || `[${blank}]`;
+    const or = (value, blank) => inside(value) || `[${blank}]`;
     const building = or(r.building, "your product");
     const lead = r.led ? " and have a lead" : canLead(answers(), fund) ? " and looking for a lead" : "";
     return {
       subject: / for /i.test(building) ? capital(building) : `${capital(building)} for ${or(r.who, "who it's for")}`, // never "a tool for X for Y"
       body: [
         `Hi ${fund.name.replace(/^The /, "the ")} team,`,
-        `We're building ${building} for ${or(r.who, "who it's for")}. ${capital(or(r.proof, PROOF[r.stage]))}.`,
+        `We're building ${building} for ${or(r.who, "who it's for")}. ${capital(r.proof.trim().replace(/\.+$/, "") || `[${PROOF[r.stage]}]`)}.`,
         `It can work now because ${or(r.why, "what changed")}.`,
         `We're writing to you because ${or(state.reason[fund.name] || "", "why this fund")}.`,
         `We're raising ${r.round > 0 ? money(r.round) : "[your round]"} at ${lower(STAGES[r.stage])}${lead}${r.committed.trim() ? `, with ${r.committed.trim().replace(/\.+$/, "")} committed` : ""}. Can I send you the deck?`,
-        or(r.name, "your name"),
+        r.name.trim() || "[your name]",
       ].join("\n\n"),
     };
   }
@@ -103,7 +106,7 @@
   }
   /** A gap in a letter that the founder types straight into. */
   const blank = (key, hint, value = state.round[key]) =>
-    `<span class="blank" contenteditable="true" role="textbox" spellcheck="true" data-text="${key}" data-hint="${hint}" aria-label="${hint}">${escape(value)}</span>`;
+    `<span class="blank" contenteditable="true" role="textbox" spellcheck="true" autocapitalize="${{ name: "words", proof: "sentences" }[key] ?? "none"}" data-text="${key}" data-hint="${hint}" aria-label="${hint}">${escape(value)}</span>`;
 
   function letter(fund) {
     const [hello, , , , ask] = email(fund).body.split("\n\n");
@@ -130,7 +133,7 @@
 
   function followUp(fund) {
     const r = state.round;
-    const or = (value, blank) => value.trim().replace(/\.+$/, "") || `[${blank}]`;
+    const or = (value, blank) => inside(value) || `[${blank}]`;
     return `Hi ${fund.name.replace(/^The /, "the ")} team,\n\nI wrote on ${shortDate(state.sent[fund.name].on)} about ${or(r.building, "your product")}. ${raisingNow(fund)} Since then, ${or(r.news, "one thing that has moved")}.\n\nIs this one for you? A no is useful too.\n\n${r.name.trim() || "[your name]"}`;
   }
 
