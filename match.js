@@ -2,7 +2,7 @@
 const STAGES = { pre: "Pre-seed", seed: "Seed", a: "Series A" };
 const FIELDS = {
   aiinfra: "AI infrastructure", enterprise: "Enterprise software", smb: "Small-business software",
-  devtools: "Developer tools", consumer: "Consumer app", commerce: "Consumer brand or commerce",
+  devtools: "Developer tools", consumer: "Consumer apps", commerce: "Consumer brand or commerce",
   hardware: "Hardware", robotics: "Robotics or manufacturing", fintech: "Fintech",
   health: "Health software", bio: "Biotech", market: "Marketplace", crypto: "Crypto",
 };
@@ -48,7 +48,7 @@ function fieldRule(c, f) {
   if (f.niche && f.fits?.includes(c.field)) return ask(`Only if it’s for ${f.niche}`);
   if (f.fits?.includes(c.field)) return fit(`They back ${field}`);
   if (f.any) return fit("They’re open to most fields");
-  if (f.only) return no(`${FIELDS[c.field]} isn’t their focus`);
+  if (f.only) return no(`Their focus isn’t ${field}`);
   return f.fits ? far(`They name other fields, not ${field}`) : ask("Their site doesn’t say which fields they back");
 }
 function placeRule(c, f) {

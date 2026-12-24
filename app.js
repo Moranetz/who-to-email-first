@@ -205,9 +205,9 @@
         ? first.map(row).join("")
         : `<p class="empty">${mine.length && !fits.length ? "No clear fits left to email. " : ""}${maybe.length || far.length ? "No clear fit, but some are worth checking." : "None of these funds fit this round. Try dragging the line."}</p>`) +
       group("mine", `Your emails: ${summary}`, mine, row) +
-      group("more", `${rest.length} more that fit`, rest, row) +
+      group("more", `${rest.length} more that fit${rest.length === 1 ? "s" : ""}`, rest, row) +
       group("maybe", `${maybe.length} maybe${maybe.length === 1 ? "" : "s"}, with something to check`, maybe, row) +
-      group("far", `${far.length} long shot${far.length === 1 ? "" : "s"} that name other fields`, far, row) +
+      group("far", `${far.length} long shot${far.length === 1 ? " that names" : "s that name"} other fields`, far, row) +
       group("skip", `${skip.length} to skip, and why`, skip, skipped);
     const leads = first.filter((x) => x.lead).length;
     const leadNote = !first.length ? "" : leads ? `${leads} could lead your round` : "None of these say they’d lead a round this size";
@@ -216,12 +216,26 @@
     drawRoundLine();
   }
 
+  /** Keeps the tag inside the scale, and hides any scale label the round line would cross. */
+  function keepClear(flag) {
+    const lane = $("#lane").getBoundingClientRect();
+    const line = lane.left + (parseFloat(flag.style.left) / 100) * lane.width;
+    const half = flag.firstChild.offsetWidth / 2;
+    const shift = Math.min(0, lane.right - line - half) + Math.max(0, lane.left - line + half);
+    flag.firstChild.style.transform = `translateX(${shift}px)`;
+    for (const tick of document.querySelectorAll(".tick")) {
+      const box = tick.getBoundingClientRect();
+      tick.classList.toggle("crossed", !flag.hidden && line > box.left - 4 && line < box.right + 4);
+    }
+  }
+
   function drawRoundLine() {
     const { round } = state.round;
     const flag = $("#flag");
     flag.hidden = !(round > 0);
-    flag.textContent = `${money(round || 0)} round`;
+    flag.innerHTML = `<span>${money(round || 0)} round</span>`;
     flag.style.left = `${place(round || LOW)}%`;
+    keepClear(flag);
     $("#drag").setAttribute("aria-valuetext", money(round || 0));
   }
 
@@ -409,7 +423,7 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     toast("List downloaded");
   });
-  addEventListener("resize", fitBlanks);
+  addEventListener("resize", () => { fitBlanks(); drawRoundLine(); });
   addEventListener("hashchange", () => { load(); drawForm(); drawResults(); });
 
   // ---------- Start ----------

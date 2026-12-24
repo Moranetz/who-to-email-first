@@ -46,8 +46,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .axis-name { align-self: end; padding-bottom: 10px; color: var(--mid); font-size: 13px; }
 .lane { position: relative; align-self: stretch; }
 .tick { position: absolute; bottom: 10px; transform: translateX(-50%); font-size: 13px; color: var(--mid); }
+.tick.crossed { color: transparent; }
 .tick::after { content: ""; position: absolute; left: 50%; bottom: -10px; width: 1px; height: 5px; background: var(--ink); }
 .flag { position: absolute; top: 8px; transform: translateX(-50%); font-weight: 600; font-size: 15px; color: var(--accent); white-space: nowrap; pointer-events: none; }
+.flag span { display: inline-block; }
 .flag::before { content: ""; position: absolute; left: 50%; top: 24px; bottom: -42px; width: 1px; background: var(--accent); }
 .flag::after { content: ""; position: absolute; left: 50%; bottom: -42px; width: 11px; height: 11px; margin: 0 0 -5px -5px; background: var(--accent); transform: rotate(45deg); }
 .drag { position: absolute; inset: 0; width: 100%; height: calc(100% + 8px); margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
