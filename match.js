@@ -89,7 +89,8 @@ const isFresh = (f) => Boolean(f.filed) && Date.now() - Date.parse(f.filed) < 2 
 function rank(c, funds) {
   const score = ({ fund, rules, verdict: v }) =>
     ({ fit: 0, ask: 100, far: 200, no: 1000 })[v] +
-    rules.filter((r) => r.result === "ask").length * 10 -
+    rules.filter((r) => r.result === "ask").length * 10 +
+    (fund.home && fund.home !== c.place ? 30 : 0) - // few founders elsewhere are from there, so it goes to the end of its group
     (fund.fits?.includes(c.field) ? 6 + 4 / fund.fits.length : 0) - // a fund that names two fields means it more than one that names eight
     (isFresh(fund) ? 2 : 0) -
     (canLead(c, fund) ? 4 : 0) -

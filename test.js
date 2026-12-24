@@ -91,6 +91,14 @@ for (const place in PLACES)
     for (const x of rank({ stage, field: "consumer", round: 3, place, ai: true }, FUNDS))
       for (const rule of x.rules) assert(rule.why && !/undefined|null|\.$/.test(rule.why), `${x.fund.name}: ${rule.why}`);
 
+// A fund for founders from one region sits below the other maybes for someone living elsewhere
+for (const f of FUNDS.filter((f) => f.home)) assert(f.from && PLACES[f.home], `${f.name}: home needs from`);
+{
+  const asks = rank({ stage: "seed", field: "enterprise", round: 2, place: "us", ai: true }, FUNDS).filter((x) => x.verdict === "ask");
+  const first = asks.findIndex((x) => x.fund.home);
+  assert(first > 0 && asks.slice(first).every((x) => x.fund.home));
+}
+
 console.log("\nCoverage for a $3M US seed round. * = offered on the page");
 for (const field in FIELDS) {
   const fits = rank({ stage: "seed", field, round: 3, place: "us", ai: field === "aiinfra" }, FUNDS).filter((x) => x.verdict === "fit");
