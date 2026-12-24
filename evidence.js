@@ -1,4 +1,5 @@
-/** The fund's own words behind each label in funds.js: { fund: { label: [quote, page] } }. `node recheck.js` tests them. */
+/** The fund's own words behind each label in funds.js: { fund: { label: [quote, page] } }. `node recheck.js` tests them.
+ * for_<field> is the quote to show a founder in that field, when `fits` talks about the others. */
 const EVIDENCE = {
  "Mango Capital": {
   "stages": [
@@ -112,6 +113,30 @@ const EVIDENCE = {
   "fast": [
    "**Decision Process**: Fast",
    "https://www.precursorvc.com/llms.txt"
+  ],
+  "for_enterprise": [
+   "AI-native companies, AI infrastructure, applied AI in healthcare, fintech, enterprise software, computer vision, and deeptech",
+   "https://www.precursorvc.com/llms.txt"
+  ],
+  "for_health": [
+   "AI-native companies, AI infrastructure, applied AI in healthcare, fintech, enterprise software, computer vision, and deeptech",
+   "https://www.precursorvc.com/llms.txt"
+  ],
+  "for_fintech": [
+   "we will invest globally in B2B and B2C fintech companies",
+   "https://www.precursorvc.com/llms.txt"
+  ],
+  "for_consumer": [
+   "Consumer Products, Content, Creator Economy",
+   "https://www.precursorvc.com/llms.txt"
+  ],
+  "for_hardware": [
+   "Government, Hardware",
+   "https://www.precursorvc.com/llms.txt"
+  ],
+  "for_robotics": [
+   "Restaurants, Retail, Robotics",
+   "https://www.precursorvc.com/llms.txt"
   ]
  },
  "Alchemist": {
@@ -129,6 +154,10 @@ const EVIDENCE = {
   ],
   "geo": [
    "Our founders come from 60+ countries across the Americas, Europe, the Middle East, Africa and Asia",
+   "https://www.alchemist.vc/faq"
+  ],
+  "for_enterprise": [
+   "building the next generation of enterprise infrastructure and technology",
    "https://www.alchemist.vc/faq"
   ]
  },
@@ -170,6 +199,14 @@ const EVIDENCE = {
   "fits": [
    "A future where enterprises can hire and manage AI agents with full visibility and control",
    "https://beepartners.vc/what-we-believe"
+  ],
+  "for_hardware": [
+   "A future where hardware takes months, not years, to design, prototype, and manufacture at scale",
+   "https://beepartners.vc/what-we-believe"
+  ],
+  "for_robotics": [
+   "A future where hardware takes months, not years, to design, prototype, and manufacture at scale",
+   "https://beepartners.vc/what-we-believe"
   ]
  },
  "Framework Ventures": {
@@ -179,6 +216,18 @@ const EVIDENCE = {
   ],
   "fits": [
    "one of the first venture capital firms in the digital asset space",
+   "https://www.framework.ventures/about-us"
+  ],
+  "for_robotics": [
+   "other emerging technologies, including AI, physical AI and robotics, fintech, and more",
+   "https://www.framework.ventures/about-us"
+  ],
+  "for_aiinfra": [
+   "other emerging technologies, including AI, physical AI and robotics, fintech, and more",
+   "https://www.framework.ventures/about-us"
+  ],
+  "for_fintech": [
+   "other emerging technologies, including AI, physical AI and robotics, fintech, and more",
    "https://www.framework.ventures/about-us"
   ]
  },
@@ -225,6 +274,10 @@ const EVIDENCE = {
   ],
   "fast": [
    "Pitch us in 5 minutes, hear back in 24 hours",
+   "https://www.corevc.com"
+  ],
+  "for_health": [
+   "Extending healthy lifespans through accessible and preventative healthcare",
    "https://www.corevc.com"
   ]
  },
@@ -404,6 +457,14 @@ const EVIDENCE = {
   "geo": [
    "Canonical invests globally and is geography-agnostic",
    "https://www.canonical.cc/faqs"
+  ],
+  "for_robotics": [
+   "compute, data, agents, cryptographic coordination, robotics, silicon, quantum computing",
+   "https://www.canonical.cc/faqs"
+  ],
+  "for_hardware": [
+   "compute, data, agents, cryptographic coordination, robotics, silicon, quantum computing",
+   "https://www.canonical.cc/faqs"
   ]
  },
  "Preston-Werner Ventures": {
@@ -477,6 +538,10 @@ const EVIDENCE = {
   ],
   "geo": [
    "we’ve also invested in Waterloo, Toronto, Los Angeles, New York, Israel, Asia, UK, France, and Turkey",
+   "https://www.S28capital.com/about"
+  ],
+  "for_devtools": [
+   "product-driven applications, developer tools, and infrastructure stack such as data & security",
    "https://www.S28capital.com/about"
   ]
  },
@@ -620,6 +685,22 @@ const EVIDENCE = {
   "ai": [
    "We invest early in the AI-native companies",
    "https://www.uncorkcapital.com"
+  ],
+  "for_devtools": [
+   "AI-powered tools and infrastructure that make software teams more effective",
+   "https://www.uncorkcapital.com/approach"
+  ],
+  "for_aiinfra": [
+   "AI-powered tools and infrastructure that make software teams more effective",
+   "https://www.uncorkcapital.com/approach"
+  ],
+  "for_consumer": [
+   "AI-native products and platforms that reshape everyday life",
+   "https://www.uncorkcapital.com/approach"
+  ],
+  "for_enterprise": [
+   "We invest in companies using AI and emerging technologies to create leverage, unlock scale",
+   "https://www.uncorkcapital.com/approach"
   ]
  },
  "Counterpart Ventures": {
@@ -793,6 +874,14 @@ const EVIDENCE = {
   ],
   "fits": [
    "Healthcare AI & TechBio",
+   "https://www.tsvcap.com"
+  ],
+  "for_hardware": [
+   "AI hardware infrastructure",
+   "https://www.tsvcap.com"
+  ],
+  "for_robotics": [
+   "AI automation systems · Robotics",
    "https://www.tsvcap.com"
   ]
  },
@@ -1284,6 +1373,10 @@ const EVIDENCE = {
   "fits": [
    "deep tech, from energy and space to robotics and industrials. We also back B2B software, fintech, healthtech, and consumer",
    "https://cherry.vc/about"
+  ],
+  "for_aiinfra": [
+   "AI, from agents and applications to the infrastructure layer powering them",
+   "https://cherry.vc/about"
   ]
  },
  "Concept Ventures": {
@@ -1494,6 +1587,10 @@ const EVIDENCE = {
   "geo": [
    "We invest in Latin American startups with global ambitions",
    "https://hi.vc"
+  ],
+  "for_health": [
+   "Human Capital, including HR, EdTech, and HealthTech",
+   "https://hi.vc/faq"
   ]
  },
  "IQ Capital": {
@@ -1602,6 +1699,10 @@ const EVIDENCE = {
   "geo": [
    "We back exceptional teams from Europe and the US",
    "https://www.serena.vc/"
+  ],
+  "for_consumer": [
+   "Impact through Racine² (environment, education, well-being), and Consumer Innovation",
+   "https://www.serena.vc/"
   ]
  },
  "Together Fund": {
@@ -1656,6 +1757,18 @@ const EVIDENCE = {
   "ai": [
    "Early-stage investors backing ambitious founders building our AI-powered future",
    "https://flybridge.com"
+  ],
+  "for_enterprise": [
+   "future of work, native ai, agentic business applications",
+   "https://www.flybridge.com/"
+  ],
+  "for_consumer": [
+   "Consumer AI, AI FOR BELONGING, CREATIVITY, FUTURE OF PLACE",
+   "https://www.flybridge.com/"
+  ],
+  "for_aiinfra": [
+   "AI ENABLEMENT, DEV TOOLS, MEMORY AND INFERENCE",
+   "https://www.flybridge.com/"
   ]
  },
  "Oak HC/FT": {
@@ -1687,6 +1800,10 @@ const EVIDENCE = {
   ],
   "geo": [
    "INVESTING NATIONWIDE",
+   "https://www.s3vc.com/"
+  ],
+  "for_health": [
+   "We invest in companies improving the human condition",
    "https://www.s3vc.com/"
   ]
  },
@@ -1818,6 +1935,10 @@ const EVIDENCE = {
   "geo": [
    "we invest in startups throughout North America",
    "https://amplify.la/faq/"
+  ],
+  "for_enterprise": [
+   "We invest in B2B, AI, and frontier tech",
+   "https://amplify.la/faq/"
   ]
  },
  "Alumni Ventures": {
@@ -1930,6 +2051,14 @@ const EVIDENCE = {
   "geo": [
    "US & Canada",
    "https://embark.vc/"
+  ],
+  "for_robotics": [
+   "Machines that understand and act in the physical world",
+   "https://embark.vc/"
+  ],
+  "for_health": [
+   "Engineering better outcomes for human health",
+   "https://embark.vc/"
   ]
  },
  "Matchstick Ventures": {
@@ -1962,6 +2091,14 @@ const EVIDENCE = {
   "lead": [
    "Mercury is almost always a lead or co-lead investor",
    "https://mercuryfund.com/about"
+  ],
+  "for_fintech": [
+   "reinvent core industries including financial services, retail and supply chain, healthcare, energy and industrials",
+   "https://www.mercuryfund.com/resources/faq"
+  ],
+  "for_enterprise": [
+   "reinvent core industries including financial services, retail and supply chain, healthcare, energy and industrials",
+   "https://www.mercuryfund.com/resources/faq"
   ]
  },
  "Mistral Venture Partners": {
