@@ -35,6 +35,7 @@
         if (Object.hasOwn(STATUS, mail?.status) && Date.parse(mail.on)) {
           state.sent[f.name] = { status: mail.status, on: mail.on };
           if (Date.parse(mail.again)) state.sent[f.name].again = mail.again;
+          if (+mail.round > 0 && Object.hasOwn(STAGES, mail.stage)) Object.assign(state.sent[f.name], { round: +mail.round, stage: mail.stage });
         }
         if (typeof saved.reason?.[f.name] === "string") state.reason[f.name] = saved.reason[f.name];
       }
@@ -78,7 +79,7 @@
     const building = or(r.building, "your product");
     const lead = canLead(answers(), fund) ? " and looking for a lead" : "";
     return {
-      subject: `${capital(building)} for ${or(r.who, "who it's for")}`,
+      subject: / for /i.test(building) ? capital(building) : `${capital(building)} for ${or(r.who, "who it's for")}`, // never "a tool for X for Y"
       body: [
         `Hi ${fund.name.replace(/^The /, "the ")} team,`,
         `We're building ${building} for ${or(r.who, "who it's for")}. ${capital(or(r.proof, "your best proof so far"))}.`,
@@ -114,17 +115,25 @@
   const waited = (mail) => Math.floor((Date.now() - Date.parse(mail.on)) / 864e5);
   const isQuiet = (mail) => mail?.status === "sent" && !mail.again && waited(mail) >= PATIENCE; // one follow-up is enough
 
+  /** "Still" only if the round is the one they were told about. */
+  function raisingNow(fund) {
+    const { round, stage } = state.round;
+    const told = state.sent[fund.name];
+    const same = !told.round || (told.round === round && told.stage === stage);
+    return `We're ${same ? "still" : "now"} raising${round > 0 ? ` ${money(round)} at ${lower(STAGES[stage])}` : ""}.`;
+  }
+
   function followUp(fund) {
     const r = state.round;
     const or = (value, blank) => value.trim().replace(/\.+$/, "") || `[${blank}]`;
-    return `Hi ${fund.name.replace(/^The /, "the ")} team,\n\nI wrote on ${shortDate(state.sent[fund.name].on)} about ${or(r.building, "your product")}. We're still raising${r.round > 0 ? ` ${money(r.round)} at ${lower(STAGES[r.stage])}` : ""}. Since then, ${or(r.news, "one thing that has moved")}.\n\nIs this one for you? A no is useful too.\n\n${r.name.trim() || "[your name]"}`;
+    return `Hi ${fund.name.replace(/^The /, "the ")} team,\n\nI wrote on ${shortDate(state.sent[fund.name].on)} about ${or(r.building, "your product")}. ${raisingNow(fund)} Since then, ${or(r.news, "one thing that has moved")}.\n\nIs this one for you? A no is useful too.\n\n${r.name.trim() || "[your name]"}`;
   }
 
   function followUpLetter(fund) {
     const [hello, , ask] = followUp(fund).split("\n\n");
     const r = state.round;
     return `<p>${escape(hello)}</p>
-      <p>I wrote on ${shortDate(state.sent[fund.name].on)} about ${blank("building", "your product")}. We're still raising${r.round > 0 ? ` ${money(r.round)} at ${lower(STAGES[r.stage])}` : ""}. Since then, ${blank("news", "one thing that has moved")}.</p>
+      <p>I wrote on ${shortDate(state.sent[fund.name].on)} about ${blank("building", "your product")}. ${raisingNow(fund)} Since then, ${blank("news", "one thing that has moved")}.</p>
       <p>${escape(ask)}</p>
       <p>${blank("name", "Your name")}</p>`;
   }
@@ -393,7 +402,7 @@
       const { status } = button.dataset;
       const mail = state.sent[fund.name];
       if (!status) delete state.sent[fund.name];
-      else state.sent[fund.name] = { status: mail?.status === status ? "sent" : status, on: mail?.on || new Date().toISOString(), ...(mail?.again && { again: mail.again }) };
+      else state.sent[fund.name] = { ...(mail || { on: new Date().toISOString(), round: state.round.round, stage: state.round.stage }), status: mail?.status === status ? "sent" : status };
       if (!mail) { state.open = null; state.groups.mine = true; toast(`${fund.name} moved to your emails`); }
       if (!save()) toast("Your browser won’t save this. Download the list before you close the page.");
       drawResults();
