@@ -444,11 +444,13 @@
   $("#csv").addEventListener("click", () => {
     const verdicts = { fit: "Fits", ask: "Check first", far: "Long shot", no: "Skip" };
     const cell = (v) => `"${String(v).replace(/"/g, '""')}"`;
+    const day = (iso) => (iso ? new Date(iso).toLocaleDateString("en-CA") : ""); // 2026-12-23, which sorts in any spreadsheet
     const rows = sorted().list.map(({ fund, rules, verdict: v, lead }) => [
       fund.name, verdicts[v], v === "no" ? "" : lead ? "Could lead" : "Could join", range(fund), fund.does,
-      rules.filter((x) => x.result === v).map((x) => x.why).join(". "), fund.how, fund.to.replace("mailto:", ""), fund.src, state.sent[fund.name] ? `${STATUS[state.sent[fund.name].status]}, emailed ${shortDate(state.sent[fund.name].on)}` : "",
+      rules.filter((x) => x.result === v).map((x) => x.why).join(". "), fund.how, fund.to.replace("mailto:", ""), fund.src, fund.filed || "",
+      STATUS[state.sent[fund.name]?.status] || "", day(state.sent[fund.name]?.on), state.reason[fund.name] || "",
     ]);
-    const header = ["Fund", "Match", "Role", "First check", "Backs", "Why", "How to reach them", "Contact", "Source", "Your email"];
+    const header = ["Fund", "Match", "Role", "First check", "Backs", "Why", "How to reach them", "Contact", "Source", "Newest SEC filing", "Status", "Emailed on", "Why them"];
     const csv = "\ufeff" + [header, ...rows].map((r) => r.map(cell).join(",")).join("\r\n");
     const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: "funds-to-email.csv" });
     a.click();

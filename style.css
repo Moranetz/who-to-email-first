@@ -93,6 +93,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .letter { background: var(--sheet); padding: 32px 40px 24px; font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
 .letter > p { max-width: 36em; margin-bottom: 16px; }
 .letter > .to { margin: 0; color: var(--mid); }
+.letter > .to + p:not(.subject) { margin-top: 20px; }
 .letter > .subject { padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--line); max-width: none; color: var(--mid); }
 #subject { color: var(--ink); }
 .blank { border-bottom: 1px solid var(--accent); outline: 0; cursor: text; padding-bottom: 1px; }
