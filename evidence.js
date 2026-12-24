@@ -1263,6 +1263,10 @@ const EVIDENCE = {
   ]
  },
  "MMC": {
+  "lead": [
+   "Our deepest experience is in leading Series A rounds",
+   "https://mmc.vc/about-us/"
+  ],
   "fits": [
    "focused on enterprise AI, fintech, data-driven health, data infrastructure and cloud",
    "https://mmc.vc/about-us/"
