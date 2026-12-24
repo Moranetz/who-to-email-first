@@ -154,6 +154,7 @@
     const search = `https://www.sec.gov/edgar/search/#/q=${encodeURIComponent(`"${fund.newest}"`)}&forms=D`;
     return (
       (backs && !fund.say.includes(backs) ? `<p class="fact">${said.fits || said.any ? "What they back" : "What they look for"}: “${escape(backs)}”</p>` : "") +
+      (fund.mainly && fund.mainly !== state.round.place && said.geo ? `<p class="fact">Where they invest: “${escape(said.geo[0])}”</p>` : "") +
       (words && !fund.say.includes(words) ? `<p class="fact">On leading: “${escape(words)}”</p>` : "") +
       (month ? `<p class="fact">Newest fund we found: ${escape(fund.newest)}, <a href="${escape(search)}" target="_blank" rel="noopener">filed with the SEC</a> in ${month}.</p>` : "")
     );

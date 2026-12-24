@@ -58,7 +58,11 @@ function placeRule(c, f) {
   const areas = Array.isArray(f.geo) ? f.geo : AREA[f.geo];
   if (f.abroad && c.place !== "us") return ask(f.abroad); // their own condition for founders outside the US
   if (!f.geo) return c.place === "us" ? fit("You’re both in the US") : { ...ask("They don’t say if they invest outside the US"), unsaid: true };
-  if (areas.includes(c.place)) return f.from ? ask(`Only if you’re from ${f.from}`) : fit("Your location works for them");
+  if (areas.includes(c.place)) {
+    if (f.from) return ask(`Only if you’re from ${f.from}`);
+    if (f.mainly && f.mainly !== c.place) return fit(`Most of their investing is in ${AREA_NAME[f.mainly]}, with some where you are`);
+    return fit("Your location works for them");
+  }
   if (f.strict) return no("They can’t invest where you are");
   return areas.length === 1 ? no(`They focus on ${AREA_NAME[areas[0]]}`) : ask(`They mostly invest in ${listed(areas.map((a) => AREA_NAME[a]))}`);
 }
@@ -90,6 +94,7 @@ function rank(c, funds) {
   const score = ({ fund, rules, verdict: v }) =>
     ({ fit: 0, ask: 100, far: 200, no: 1000 })[v] +
     rules.filter((r) => r.result === "ask").length * 10 +
+    (fund.mainly && fund.mainly !== c.place ? 5 : 0) + // they do invest here, less often
     (fund.home && fund.home !== c.place ? 30 : 0) - // few founders elsewhere are from there, so it goes to the end of its group
     (fund.fits?.includes(c.field) ? 6 + 4 / fund.fits.length : 0) - // a fund that names two fields means it more than one that names eight
     (isFresh(fund) ? 2 : 0) -

@@ -99,6 +99,14 @@ for (const f of FUNDS.filter((f) => f.home)) assert(f.from && PLACES[f.home], `$
   assert(first > 0 && asks.slice(first).every((x) => x.fund.home));
 }
 
+// A fund that mostly invests elsewhere says so, and never outranks itself at home
+for (const f of FUNDS.filter((f) => f.mainly)) {
+  assert(PLACES[f.mainly] && f.geo, `${f.name}: mainly needs geo`);
+  const away = f.mainly === "us" ? "eu" : "us";
+  const [, , , place] = match({ stage: "seed", field: f.fits[0], round: 3, place: away, ai: true }, f);
+  if (place.result === "fit") assert(Object.values(place).some((v) => /^Most of their investing/.test(v)), f.name);
+}
+
 console.log("\nCoverage for a $3M US seed round. * = offered on the page");
 for (const field in FIELDS) {
   const fits = rank({ stage: "seed", field, round: 3, place: "us", ai: field === "aiinfra" }, FUNDS).filter((x) => x.verdict === "fit");
