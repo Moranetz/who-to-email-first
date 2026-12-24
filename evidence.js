@@ -1911,6 +1911,102 @@ const EVIDENCE = {
    "Mercury is almost always a lead or co-lead investor",
    "https://mercuryfund.com/about"
   ]
+ },
+ "Mistral Venture Partners": {
+  "fits": [
+   "Early-stage capital for AI-native B2B founders",
+   "https://mistral.vc"
+  ],
+  "ai": [
+   "Early-stage capital for AI-native B2B founders",
+   "https://mistral.vc"
+  ],
+  "stages": [
+   "Stage Pre-Seed & Seed",
+   "https://mistral.vc"
+  ],
+  "geo": [
+   "Geography Canada & US",
+   "https://mistral.vc"
+  ]
+ },
+ "Portage": {
+  "fits": [
+   "We invest in early-stage companies at the cutting edge of fintech",
+   "https://portageinvest.com/ventures"
+  ],
+  "only": [
+   "We invest in early-stage companies at the cutting edge of fintech",
+   "https://portageinvest.com/ventures"
+  ],
+  "stages": [
+   "Seed to series C",
+   "https://portageinvest.com/ventures"
+  ],
+  "geo": [
+   "Partnering with founders in all markets",
+   "https://portageinvest.com/ventures"
+  ]
+ },
+ "MaRS IAF": {
+  "any": [
+   "Sector-agnostic",
+   "https://marsiaf.com/approach/"
+  ],
+  "stages": [
+   "from first cheques through seed",
+   "https://marsiaf.com/approach/"
+  ],
+  "geo": [
+   "companies building strong local presence",
+   "https://marsiaf.com/approach/"
+  ]
+ },
+ "Rhino": {
+  "geo": [
+   "the first investor in overlooked Canadian companies",
+   "https://rhinovc.com"
+  ]
+ },
+ "Staircase Ventures": {
+  "lead": [
+   "leads pre-seed and seed stage investment rounds",
+   "https://staircaseventures.com"
+  ],
+  "fits": [
+   "We invest primarily in B2B software companies",
+   "https://staircaseventures.com"
+  ],
+  "stages": [
+   "leads pre-seed and seed stage investment rounds",
+   "https://staircaseventures.com"
+  ],
+  "geo": [
+   "invests in Canadian-based companies",
+   "https://staircaseventures.com"
+  ]
+ },
+ "Impression Ventures": {
+  "lead": [
+   "We lead/ co-lead Seed investments",
+   "https://impression.ventures"
+  ],
+  "fits": [
+   "Fintech Specialists",
+   "https://impression.ventures"
+  ],
+  "only": [
+   "Fintech Specialists",
+   "https://impression.ventures"
+  ],
+  "stages": [
+   "We specialize in leading Seed rounds across North America",
+   "https://impression.ventures"
+  ],
+  "geo": [
+   "We specialize in leading Seed rounds across North America",
+   "https://impression.ventures"
+  ]
  }
 };
 if (typeof module !== "undefined") module.exports = { EVIDENCE };
