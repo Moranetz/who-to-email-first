@@ -1574,6 +1574,10 @@ const EVIDENCE = {
   "geo": [
    "QED invests globally",
    "https://qedinvestors.com"
+  ],
+  "stages": [
+   "QED invests in companies across their entire lifecycle from pre-seed to IPO",
+   "https://qedinvestors.com"
   ]
  },
  "Flybridge": {
@@ -1586,8 +1590,12 @@ const EVIDENCE = {
    "https://www.flybridge.com/"
   ],
   "stages": [
-   "Seed Led by our GPs and investment team members",
-   "https://www.flybridge.com/"
+   "New York and Boston Based Early-Stage Venture Capital Firm Backing Seed Stage AI Companies",
+   "https://flybridge.com"
+  ],
+  "ai": [
+   "Early-stage investors backing ambitious founders building our AI-powered future",
+   "https://flybridge.com"
   ]
  },
  "Oak HC/FT": {
@@ -1598,6 +1606,10 @@ const EVIDENCE = {
   "stages": [
    "from seed to growth",
    "https://www.oakhcft.com/"
+  ],
+  "lead": [
+   "Why We Led Latitude's $35 Million Series A",
+   "https://oakhcft.com"
   ]
  },
  "S3 Ventures": {
@@ -1630,6 +1642,10 @@ const EVIDENCE = {
   "geo": [
    "investing across North America",
    "https://www.atxventurepartners.com/"
+  ],
+  "lead": [
+   "Leading the round is just the beginning",
+   "https://atxventurepartners.com"
   ]
  },
  "Bonfire Ventures": {
@@ -1637,13 +1653,9 @@ const EVIDENCE = {
    "We lead about 95% of our rounds",
    "https://www.bonfirevc.com/"
   ],
-  "only": [
-   "Every company we back sells to businesses",
-   "https://www.bonfirevc.com/"
-  ],
   "fits": [
-   "leads seed rounds for AI-native B2B companies",
-   "https://www.bonfirevc.com/"
+   "Commerce Infrastructure Enterprise AI Fintech GTM Tech Digital Health Industrial AI Logistics & Supply Chain Technology Physical AI Vertical AI",
+   "https://bonfirevc.com/faq"
   ],
   "wont": [
    "Every company we back sells to businesses",
@@ -1652,6 +1664,10 @@ const EVIDENCE = {
   "stages": [
    "leads seed rounds for AI-native B2B companies",
    "https://www.bonfirevc.com/"
+  ],
+  "ai": [
+   "The non-negotiables AI-native B2B company",
+   "https://bonfirevc.com/investment-criteria"
   ]
  },
  "Fika Ventures": {
@@ -1680,6 +1696,14 @@ const EVIDENCE = {
   "any": [
    "Inspired is a generalist fund",
    "https://www.inspiredcapital.com/"
+  ],
+  "stages": [
+   "where she invests in pre-seed through series A opportunities across sectors",
+   "https://inspiredcapital.com"
+  ],
+  "fits": [
+   "Inspiring the future of Commerce Biotech Parenting Defense Wellness Quantum Labor Space Education Real Estate Fintech Robotics Climate",
+   "https://inspiredcapital.com"
   ]
  },
  "Tribeca Venture Partners": {
@@ -1712,6 +1736,139 @@ const EVIDENCE = {
   "geo": [
    "across North America and Israel",
    "https://jumpcap.com"
+  ]
+ },
+ "Amplify.LA": {
+  "lead": [
+   "We lead approximately half the investments we make",
+   "https://amplify.la/faq/"
+  ],
+  "fits": [
+   "manufacturing, aerospace and defense, robotics, data-as-a-service, fintech, health IT, and supply chain",
+   "https://amplify.la/faq/"
+  ],
+  "stages": [
+   "We’re a pre-seed fund",
+   "https://amplify.la/faq/"
+  ],
+  "geo": [
+   "we invest in startups throughout North America",
+   "https://amplify.la/faq/"
+  ]
+ },
+ "Alumni Ventures": {
+  "stages": [
+   "Pre-Seed to Series B",
+   "https://www.av.vc/for-founders"
+  ]
+ },
+ "Dynamo Ventures": {
+  "lead": [
+   "allows us to lead, co-lead, and in some instances, follow",
+   "https://dynamo.vc/about"
+  ],
+  "fits": [
+   "manufacturing, logistics and transportation, and commerce enablement",
+   "https://dynamo.vc/about"
+  ],
+  "stages": [
+   "We invest at inception and pre-seed",
+   "https://dynamo.vc/about"
+  ],
+  "geo": [
+   "open to exceptional founders anywhere in the world",
+   "https://dynamo.vc/about"
+  ]
+ },
+ "Pillar VC": {
+  "lead": [
+   "We often lead our investments",
+   "https://www.pillar.vc/belief/faqs/"
+  ],
+  "fits": [
+   "We invest in enterprise intelligence, chips & semiconductors, robotics, bio and biotech",
+   "https://www.pillar.vc/belief/faqs/"
+  ],
+  "stages": [
+   "typically in pre-seed and seed-stage rounds",
+   "https://www.pillar.vc/belief/faqs/"
+  ],
+  "geo": [
+   "invests globally",
+   "https://www.pillar.vc/belief/faqs/"
+  ]
+ },
+ "Boldstart Ventures": {},
+ "Champion Hill Ventures": {
+  "lead": [
+   "$300k-$500k checks to lead pre-seed rounds",
+   "https://www.championhillventures.com/investments"
+  ],
+  "fits": [
+   "Defense and hard technology",
+   "https://www.championhillventures.com/"
+  ],
+  "stages": [
+   "to lead pre-seed rounds and to participate in seed rounds",
+   "https://www.championhillventures.com/investments"
+  ]
+ },
+ "Squadra Ventures": {
+  "lead": [
+   "We are a lead investor",
+   "https://www.squadra.vc/pages/investment-process"
+  ],
+  "stages": [
+   "We invest in Pre-Seed, Seed and Series A companies",
+   "https://www.squadra.vc/pages/investment-process"
+  ],
+  "niche": [
+   "We invest in early-stage national security companies",
+   "https://www.squadra.vc/"
+  ]
+ },
+ "Humba Ventures": {
+  "fits": [
+   "We invest in hard tech and hard sectors",
+   "https://humbaventures.com"
+  ]
+ },
+ "Embark Ventures": {
+  "fits": [
+   "Intelligence, computation, and the semiconductors that power them",
+   "https://embark.vc/"
+  ],
+  "stages": [
+   "PRE-SEED & SEED",
+   "https://embark.vc/"
+  ],
+  "geo": [
+   "US & Canada",
+   "https://embark.vc/"
+  ]
+ },
+ "Matchstick Ventures": {
+  "stages": [
+   "in pre-seed and seed-stage startups",
+   "https://www.matchstick.vc/about"
+  ],
+  "geo": [
+   "technology investor focused \"between the coasts",
+   "https://www.matchstick.vc/about"
+  ]
+ },
+ "Mercury Fund": {
+  "fits": [
+   "healthcare, energy and industrials, construction, manufacturing, and defense",
+   "https://www.mercuryfund.com/resources/faq"
+  ],
+  "stages": [
+   "raising Seed or Series A capital",
+   "https://www.mercuryfund.com/resources/faq"
+  ],
+  "geo": [
+   "focuses on startups outside of Silicon Valley",
+   "https://www.mercuryfund.com/resources/faq"
   ]
  }
 };
