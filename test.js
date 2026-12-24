@@ -84,6 +84,12 @@ for (const field of OFFERED) {
   assert(list.filter((x) => x.verdict === "fit").length >= 5, field);
 }
 
+// A "maybe" always reads as a sentence with nothing missing
+for (const place in PLACES)
+  for (const stage in STAGES)
+    for (const x of rank({ stage, field: "consumer", round: 3, place, ai: true }, FUNDS))
+      for (const rule of x.rules) assert(rule.why && !/undefined|null|\.$/.test(rule.why), `${x.fund.name}: ${rule.why}`);
+
 console.log("\nCoverage for a $3M US seed round. * = offered on the page");
 for (const field in FIELDS) {
   const fits = rank({ stage: "seed", field, round: 3, place: "us", ai: field === "aiinfra" }, FUNDS).filter((x) => x.verdict === "fit");

@@ -29,7 +29,7 @@ const far = (why) => ({ result: "far", why }); // they name fields, and this isn
 const no = (why) => ({ result: "no", why });
 
 function stageRule(c, f) {
-  if (!f.stages) return c.stage === "a" ? ask("They only say early stage") : fit("They invest early");
+  if (!f.stages) return c.stage === "a" ? ask("They only say “early stage”, so ask if that covers Series A") : fit("They invest early");
   if (f.stages.includes(c.stage)) return fit(`They invest at ${lower(STAGES[c.stage])}`);
   return no(`They only list ${f.stages.map((s) => lower(STAGES[s])).join(" and ")}`);
 }
@@ -39,7 +39,7 @@ function roundRule(c, f) {
   if (f.cap && c.round > f.cap) return no(`They join rounds of ${money(f.cap)} or less`);
   if (f.max < c.round * TOO_SMALL) return no(`Their biggest check${f.native ? "" : `, ${money(f.max)},`} is tiny next to your round`);
   if (c.led && f.min > c.round / 2) return ask("Your lead may not leave room for their smallest check");
-  if (f.min > c.round * MOST_OF_ROUND) return ask("They’d want most of your round");
+  if (f.min > c.round * MOST_OF_ROUND) return ask("Even their smallest check is most of your round");
   return fit(`They write ${range(f)}`);
 }
 function fieldRule(c, f) {
@@ -50,15 +50,17 @@ function fieldRule(c, f) {
   if (f.fits?.includes(c.field)) return fit(`They back ${field}`);
   if (f.any) return fit("They’re open to most fields");
   if (f.only) return no(`Their focus isn’t ${field}`);
-  return f.fits ? far(`They name other fields, not ${field}`) : ask("Their site doesn’t say which fields they back");
+  return f.fits ? far(`They name other fields, not ${field}`) : ask("Look at their portfolio, because their site names no fields");
 }
+const AREA_NAME = { us: "the US", ca: "Canada", eu: "Europe", latam: "Latin America", other: "a few other countries" };
+const listed = (names) => (names.length < 2 ? names.join() : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
 function placeRule(c, f) {
   const areas = Array.isArray(f.geo) ? f.geo : AREA[f.geo];
   if (f.abroad && c.place !== "us") return ask(f.abroad); // their own condition for founders outside the US
   if (!f.geo) return c.place === "us" ? fit("You’re both in the US") : { ...ask("They don’t say if they invest outside the US"), unsaid: true };
   if (areas.includes(c.place)) return f.from ? ask(`Only if you’re from ${f.from}`) : fit("Your location works for them");
   if (f.strict) return no("They can’t invest where you are");
-  return areas.length === 1 ? no(`They focus on ${f.geo === "us" ? "the US" : PLACES[f.geo]}`) : ask("You’re outside their main area");
+  return areas.length === 1 ? no(`They focus on ${AREA_NAME[areas[0]]}`) : ask(`They mostly invest in ${listed(areas.map((a) => AREA_NAME[a]))}`);
 }
 
 const match = (c, f) => [stageRule(c, f), roundRule(c, f), fieldRule(c, f), placeRule(c, f)];
