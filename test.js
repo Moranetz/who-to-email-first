@@ -75,6 +75,15 @@ for (const field of OFFERED)
       assert(leads(top) >= Math.min(2, leads(fits)), `${field} ${stage} ${round}`);
     }
 
+// With a lead in place, nobody is pitched as one, and a check too big for what's left becomes a question
+for (const field of OFFERED) {
+  const c = { stage: "seed", field, round: 3, place: "us", ai: true, led: true };
+  const list = rank(c, FUNDS);
+  assert(list.every((x) => !x.lead));
+  assert(list.filter((x) => x.verdict === "fit").every((x) => x.fund.min <= 1.5), field);
+  assert(list.filter((x) => x.verdict === "fit").length >= 5, field);
+}
+
 console.log("\nCoverage for a $3M US seed round. * = offered on the page");
 for (const field in FIELDS) {
   const fits = rank({ stage: "seed", field, round: 3, place: "us", ai: field === "aiinfra" }, FUNDS).filter((x) => x.verdict === "fit");

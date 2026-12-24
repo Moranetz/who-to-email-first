@@ -11,7 +11,7 @@
 
   // ---------- State: saved in this browser, and the round itself in the link ----------
 
-  const DEFAULTS = { stage: "seed", field: "aiinfra", round: 3, place: "us", ai: true, name: "", building: "", who: "", proof: "", why: "", news: "", committed: "" };
+  const DEFAULTS = { stage: "seed", field: "aiinfra", round: 3, place: "us", ai: true, led: false, name: "", building: "", who: "", proof: "", why: "", news: "", committed: "" };
   const STATUS = { sent: "Sent", replied: "Replied", passed: "Passed" };
   const PATIENCE = 7; // days to wait before suggesting a follow-up
   const state = { round: { ...DEFAULTS }, sent: {}, reason: {}, open: null, groups: {} }; // reason: why this fund, in the founder's words
@@ -23,6 +23,7 @@
     if (Object.hasOwn(PLACES, input.place)) r.place = input.place;
     if (input.round != null && +input.round > 0 && +input.round < 1000) r.round = +input.round;
     if (input.ai != null) r.ai = input.ai === true || input.ai === "1";
+    if (input.led != null) r.led = input.led === true;
     for (const key of ["name", "building", "who", "proof", "why", "news", "committed"]) if (typeof input[key] === "string") r[key] = input[key];
   }
   function load() {
@@ -77,7 +78,7 @@
     const r = state.round;
     const or = (value, blank) => value.trim().replace(/\.+$/, "") || `[${blank}]`;
     const building = or(r.building, "your product");
-    const lead = canLead(answers(), fund) ? " and looking for a lead" : "";
+    const lead = r.led ? " and have a lead" : canLead(answers(), fund) ? " and looking for a lead" : "";
     return {
       subject: / for /i.test(building) ? capital(building) : `${capital(building)} for ${or(r.who, "who it's for")}`, // never "a tool for X for Y"
       body: [
@@ -109,7 +110,7 @@
       <p>We're building ${blank("building", "your product")} for ${blank("who", "who it’s for")}. ${blank("proof", "Your best proof so far")}.</p>
       <p>It can work now because ${blank("why", "what changed")}.</p>
       <p>We're writing to you because ${blank("reason", "why this fund", state.reason[fund.name])}.</p>
-      <p>${escape(raising)}<span class="optional">, with ${blank("committed", "how much, if any,")} committed</span>. Can I send you the deck?</p>
+      <p>${escape(raising)}<span class="optional">, with ${blank("committed", "any amount")} committed</span>. Can I send you the deck?</p>
       <p>${blank("name", "Your name")}</p>`;
   }
   const shortDate = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
@@ -259,7 +260,7 @@
       group("skip", `${skip.length} to skip, and why`, skip, skipped);
     const leads = first.filter((x) => x.lead).length;
     const asked = mine.filter((x) => x.lead && x.verdict === "fit" && state.sent[x.fund.name].status !== "passed").length;
-    const leadNote = !first.length ? "" : leads ? `${leads} could lead your round` : asked ? `${asked} you’ve emailed could lead` : "None of these say they’d lead a round this size";
+    const leadNote = !first.length || state.round.led ? "" : leads ? `${leads} could lead your round` : asked ? `${asked} you’ve emailed could lead` : "None of these say they’d lead a round this size";
     $("#next").textContent = !first.length ? "No clear fit here" : mine.length ? "Email these next" : "Start with these";
     $("#lead").textContent = leadNote;
     drawRoundLine();
@@ -313,6 +314,7 @@
     form.place.innerHTML = options(PLACES, (v) => (v === "United States" ? "the United States" : lower(v)));
     for (const key of ["stage", "field", "place", "round"]) form[key].value = state.round[key];
     form.ai.checked = state.round.ai;
+    form.led.checked = state.round.led;
     $("#drag").value = place(state.round.round);
     drawAI();
     fitBlanks();
@@ -341,7 +343,7 @@
       fitBlanks();
       return setRound(value > 0 && value < 1000 ? value : 0, "text");
     }
-    state.round[el.name] = el.name === "ai" ? el.checked : el.value;
+    state.round[el.name] = el.type === "checkbox" ? el.checked : el.value;
     drawAI();
     changed();
   });

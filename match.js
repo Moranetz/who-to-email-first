@@ -38,6 +38,7 @@ function roundRule(c, f) {
   if (f.min > c.round) return no(`Their smallest check${f.native ? "" : `, ${money(f.min)},`} is more than your round`);
   if (f.cap && c.round > f.cap) return no(`They join rounds of ${money(f.cap)} or less`);
   if (f.max < c.round * TOO_SMALL) return no(`Their biggest check${f.native ? "" : `, ${money(f.max)},`} is tiny next to your round`);
+  if (c.led && f.min > c.round / 2) return ask("Your lead may not leave room for their smallest check");
   if (f.min > c.round * MOST_OF_ROUND) return ask("They’d want most of your round");
   return fit(`They write ${range(f)}`);
 }
@@ -62,7 +63,7 @@ function placeRule(c, f) {
 
 const match = (c, f) => [stageRule(c, f), roundRule(c, f), fieldRule(c, f), placeRule(c, f)];
 const verdict = (rules) => ["no", "far", "ask"].find((v) => rules.some((r) => r.result === v)) || "fit";
-const canLead = (c, f) => Boolean(f.lead) && !(c.round > f.leadCap) && f.max >= c.round * LEAD_SHARE;
+const canLead = (c, f) => !c.led && Boolean(f.lead) && !(c.round > f.leadCap) && f.max >= c.round * LEAD_SHARE;
 
 /**
  * The short list. A round needs a lead, so if funds that could lead fit but rank lower,
@@ -90,9 +91,9 @@ function rank(c, funds) {
     (fund.fits?.includes(c.field) ? 6 + 4 / fund.fits.length : 0) - // a fund that names two fields means it more than one that names eight
     (isFresh(fund) ? 2 : 0) -
     (canLead(c, fund) ? 4 : 0) -
-    (c.round > 0 ? 6 * Math.min(1, fund.max / c.round) : 0) -
+    (c.round > 0 && !c.led ? 6 * Math.min(1, fund.max / c.round) : 0) -
     (fund.fast ? 2 : 0);
-  const share = (x) => Math.min(x.fund.max, c.round || 0);
+  const share = (x) => (c.led ? 0 : Math.min(x.fund.max, c.round || 0)); // with a lead in place, filling the round matters less
   return funds
     .map((fund) => {
       const rules = match(c, fund);
