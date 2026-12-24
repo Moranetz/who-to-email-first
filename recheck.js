@@ -19,9 +19,21 @@ const key = (s) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[\s*|]+/g,
 const SPAM = /href="[^"]*(casino|gacor|togel|judi|slot-?(online|gacor|88)|viagra|cialis|sportsbet|toto\d*\.)[^"]*"/gi;
 const hacked = (html) => (html.match(SPAM) || []).length >= 3;
 
+/** One more try when the connection drops or the server stumbles. A site that says no is not asked again. */
+async function open(url) {
+  const get = () => fetch(url, { headers: { "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(12000) });
+  const pause = () => new Promise((done) => setTimeout(done, 1500));
+  try {
+    const res = await get();
+    if (res.status < 500) return res;
+  } catch {}
+  await pause();
+  return get();
+}
+
 async function check(fund) {
   try {
-    const res = await fetch(fund.src, { headers: { "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(20000) });
+    const res = await open(fund.src);
     if (!res.ok) return `couldn't open (${res.status})`;
     const html = await res.text();
     if (hacked(html)) return "HACKED? The page is full of gambling or pill links";
@@ -35,7 +47,7 @@ async function check(fund) {
 async function link(url, what) {
   if (!url?.startsWith("http")) return "ok";
   try {
-    const res = await fetch(url, { headers: { "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(20000) });
+    const res = await open(url);
     if (!res.ok) return `${what} link failed (${res.status}): ${url}`;
     return hacked(await res.text()) ? `${what} page looks HACKED: ${url}` : "ok";
   } catch (e) {
@@ -55,7 +67,7 @@ async function link(url, what) {
   // The words behind each label. A page that won't open is reported, but only missing words count as a change.
   const pages = {};
   const read = (url) =>
-    (pages[url] ??= fetch(url, { headers: { "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(20000) })
+    (pages[url] ??= open(url)
       .then((res) => (res.ok ? res.text() : null))
       .catch(() => null));
   const claims = Object.entries(EVIDENCE).flatMap(([name, labels]) => Object.entries(labels).map(([label, [quote, url]]) => ({ name, label, quote, url })));
