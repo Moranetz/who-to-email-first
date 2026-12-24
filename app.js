@@ -73,6 +73,9 @@
 
   // ---------- The email ----------
 
+  // What to show for yourself depends on how far along you are.
+  const PROOF = { pre: "why you’re the one to build it", seed: "your best proof so far", a: "your revenue and how fast it’s growing" };
+
   // Funds that say what they want in a first email ask for these: what it is, who it's for, why now.
   function email(fund) {
     const r = state.round;
@@ -83,7 +86,7 @@
       subject: / for /i.test(building) ? capital(building) : `${capital(building)} for ${or(r.who, "who it's for")}`, // never "a tool for X for Y"
       body: [
         `Hi ${fund.name.replace(/^The /, "the ")} team,`,
-        `We're building ${building} for ${or(r.who, "who it's for")}. ${capital(or(r.proof, "your best proof so far"))}.`,
+        `We're building ${building} for ${or(r.who, "who it's for")}. ${capital(or(r.proof, PROOF[r.stage]))}.`,
         `It can work now because ${or(r.why, "what changed")}.`,
         `We're writing to you because ${or(state.reason[fund.name] || "", "why this fund")}.`,
         `We're raising ${r.round > 0 ? money(r.round) : "[your round]"} at ${lower(STAGES[r.stage])}${lead}${r.committed.trim() ? `, with ${r.committed.trim().replace(/\.+$/, "")} committed` : ""}. Can I send you the deck?`,
@@ -107,7 +110,7 @@
     const raising = ask.split(/, with .* committed\. Can|\. Can/)[0];
     return `<p class="subject">Subject: <span id="subject">${escape(subjectLine(fund))}</span></p>
       <p>${escape(hello)}</p>
-      <p>We're building ${blank("building", "your product")} for ${blank("who", "who it’s for")}. ${blank("proof", "Your best proof so far")}.</p>
+      <p>We're building ${blank("building", "your product")} for ${blank("who", "who it’s for")}. ${blank("proof", capital(PROOF[state.round.stage]))}.</p>
       <p>It can work now because ${blank("why", "what changed")}.</p>
       <p>We're writing to you because ${blank("reason", "why this fund", state.reason[fund.name])}.</p>
       <p>${escape(raising)}<span class="optional">, with ${blank("committed", "any amount")} committed</span>. Can I send you the deck?</p>
