@@ -498,6 +498,55 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     toast("List downloaded");
   });
+
+  /** Reads a CSV, including one a spreadsheet saved again with semicolons or tabs. */
+  function table(text) {
+    text = text.replace(/^\ufeff/, "");
+    const mark = [",", ";", "\t"].find((m) => new RegExp(`^"?Fund"?${m}`).test(text));
+    if (!mark) return [];
+    const rows = [[""]];
+    let quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i], row = rows.at(-1);
+      if (quoted && ch === '"' && text[i + 1] === '"') { row[row.length - 1] += '"'; i++; }
+      else if (ch === '"') quoted = !quoted;
+      else if (!quoted && ch === mark) row.push("");
+      else if (!quoted && ch === "\n") rows.push([""]);
+      else if (quoted || ch !== "\r") row[row.length - 1] += ch;
+    }
+    const [header, ...body] = rows;
+    return body.map((row) => Object.fromEntries(header.map((name, i) => [name, row[i] ?? ""])));
+  }
+  /** Adds the emails in a downloaded list to the ones here. It never removes one or takes a reply back. */
+  function restore(rows) {
+    const iso = (text) => { const time = Date.parse(/^\d{4}-\d\d-\d\d$/.test(text) ? `${text}T12:00` : text); return time ? new Date(time).toISOString() : ""; };
+    let changed = 0;
+    for (const row of rows) {
+      const fund = FUNDS.find((f) => f.name === row.Fund);
+      const status = Object.keys(STATUS).find((s) => STATUS[s] === row.Status);
+      if (!fund) continue;
+      if (row["Why them"] && !state.reason[fund.name]) state.reason[fund.name] = row["Why them"];
+      const on = iso(row["Emailed on"]), again = iso(row["Followed up on"]);
+      if (!status || !on) continue;
+      const here = state.sent[fund.name];
+      const next = { on, ...here, status: here && here.status !== "sent" ? here.status : status };
+      if (again && !next.again) next.again = again;
+      if (JSON.stringify(next) !== JSON.stringify(here)) { state.sent[fund.name] = next; changed++; }
+    }
+    return changed;
+  }
+  $("#open").addEventListener("click", () => $("#file").click());
+  $("#file").addEventListener("change", async ({ target }) => {
+    const [file] = target.files;
+    target.value = ""; // so the same file can be opened twice
+    if (!file) return;
+    const rows = table(await file.text());
+    const changed = restore(rows);
+    const kept = save();
+    if (changed) state.groups.mine = true;
+    drawResults();
+    toast(!rows.length ? "That file isn’t a list from this page." : !changed ? "Nothing new in that list." : !kept ? "Added, but your browser won’t save it." : `${changed} email${changed === 1 ? "" : "s"} added from your list`);
+  });
   addEventListener("resize", () => { fitBlanks(); drawRoundLine(); });
   addEventListener("hashchange", () => { load(); drawForm(); drawResults(); });
 

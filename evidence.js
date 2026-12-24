@@ -1801,8 +1801,8 @@ const EVIDENCE = {
  },
  "Oak HC/FT": {
   "fits": [
-   "Historically, healthcare and fintech have been the slowest to adopt",
-   "https://www.oakhcft.com/"
+   "We define fintech as the intersection of technology and money",
+   "https://www.oakhcft.com"
   ],
   "stages": [
    "from seed to growth",
@@ -1811,6 +1811,10 @@ const EVIDENCE = {
   "lead": [
    "Why We Led Latitude's $35 Million Series A",
    "https://oakhcft.com"
+  ],
+  "for_health": [
+   "The most consequential healthcare companies aren't building point solutions, they're restructuring how care is delivered, accessed, and paid for",
+   "https://www.oakhcft.com"
   ]
  },
  "S3 Ventures": {
