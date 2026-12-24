@@ -12,6 +12,8 @@
   // ---------- State: saved in this browser, and the round itself in the link ----------
 
   const DEFAULTS = { stage: "seed", field: "aiinfra", round: 3, place: "us", ai: true, name: "", building: "", who: "", proof: "", why: "" };
+  const STATUS = { sent: "Sent", replied: "Replied", passed: "Passed" };
+  const PATIENCE = 7; // days to wait before suggesting a follow-up
   const state = { round: { ...DEFAULTS }, sent: {}, open: null, groups: {} };
 
   function accept(input) {
@@ -27,7 +29,10 @@
     try {
       const saved = JSON.parse(localStorage.getItem(STORE)) || {};
       accept(saved.round || {});
-      for (const f of FUNDS) if (typeof saved.sent?.[f.name] === "string") state.sent[f.name] = saved.sent[f.name];
+      for (const f of FUNDS) {
+        const mail = saved.sent?.[f.name];
+        if (Object.hasOwn(STATUS, mail?.status) && Date.parse(mail.on)) state.sent[f.name] = { status: mail.status, on: mail.on };
+      }
     } catch { /* first visit, or storage is blocked */ }
     const link = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
     accept({ stage: link.stage, field: link.field, place: link.place, round: link.round, ai: link.ai });
@@ -77,7 +82,8 @@
   const isMail = (fund) => fund.to.startsWith("mailto:");
   function target(fund) {
     if (!isMail(fund)) return fund.to;
-    const { subject, body } = email(fund);
+    const first = email(fund);
+    const { subject, body } = isQuiet(state.sent[fund.name]) ? { subject: `Re: ${first.subject}`, body: followUp(fund) } : first;
     return `${fund.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
   /** The letter, with the founder's own words typed straight into it. */
@@ -92,6 +98,16 @@
       <p>${escape(ask)}</p>
       <p>${blank("name", "Your name")}</p>`;
   }
+  const shortDate = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const waited = (mail) => Math.floor((Date.now() - Date.parse(mail.on)) / 864e5);
+  const isQuiet = (mail) => mail?.status === "sent" && waited(mail) >= PATIENCE;
+
+  function followUp(fund) {
+    const r = state.round;
+    const building = r.building.trim().replace(/\.+$/, "") || "[your product]";
+    return `Hi ${fund.name.replace(/^The /, "the ")} team,\n\nI wrote on ${shortDate(state.sent[fund.name].on)} about ${building}. We're still raising${r.round > 0 ? ` ${money(r.round)} at ${lower(STAGES[r.stage])}` : ""}. Since then, [one thing that has moved].\n\nIs this one for you? A no is useful too.\n\n${r.name.trim() || "[your name]"}`;
+  }
+
   const subjectLine = (fund) => capital(email(fund).subject.replace(/[[\]]/g, ""));
 
   // ---------- Drawing ----------
@@ -107,7 +123,18 @@
     );
   }
 
+  /** What happened after the email went out. */
+  function progress(mail) {
+    const choice = (status, label) => `<button type="button" data-status="${status}" aria-pressed="${mail.status === status}">${label}</button>`;
+    return `<div class="progress">
+      <p>You emailed them on ${shortDate(mail.on)}.</p>
+      <div class="actions">${choice("replied", "They replied")}${choice("passed", "They passed")}<button type="button" data-status="">Not sent</button></div>
+    </div>`;
+  }
+
   function panel({ fund }) {
+    const mail = state.sent[fund.name];
+    const quiet = isQuiet(mail);
     const write = `<a id="target" href="${escape(target(fund))}" target="_blank" rel="noopener">${isMail(fund) ? "Open in email" : "Open their page"}</a>`;
     const copyButton = `<button type="button" data-copy>Copy</button>`;
     return `<div class="panel">
@@ -119,37 +146,38 @@
       </div>
       <div class="letter">
         ${isMail(fund) ? `<p class="to">To: ${escape(fund.to.slice(7))}</p>` : ""}
-        ${letter(fund)}
-        <div class="actions">${isMail(fund) ? write + copyButton : copyButton + write}
-          <button type="button" data-sent>${state.sent[fund.name] ? "Mark as not sent" : "Mark as sent"}</button>
+        ${quiet ? followUp(fund).split("\n\n").map((p) => `<p>${escape(p)}</p>`).join("") : letter(fund)}
+        <div class="actions">${quiet ? `<button type="button" data-follow>Copy follow-up</button>` + write : isMail(fund) ? write + copyButton : copyButton + write}
+          ${mail ? "" : `<button type="button" data-status="sent">Mark as sent</button>`}
         </div>
+        ${mail ? progress(mail) : ""}
       </div>
     </div>`;
   }
 
   function row(item) {
     const { fund, rules, lead } = item;
-    const sent = state.sent[fund.name];
+    const mail = state.sent[fund.name];
     const open = state.open === fund.name;
     const left = place(fund.min || LOW);
     const width = place(fund.max) - left;
-    const role = sent ? `Sent ${sent}` : lead ? "Could lead" : "";
+    const role = isQuiet(mail) ? `No reply in ${waited(mail)} days` : mail ? (mail.status === "sent" ? `Sent ${shortDate(mail.on)}` : STATUS[mail.status]) : lead ? "Could lead" : "";
     const questions = rules.filter((x) => x.result === "ask" || x.result === "far").map((x) => x.why);
     const edge = `${fund.min ? "" : " from-zero"}${fund.max > HIGH ? " beyond" : ""}`;
-    return `<div class="fund${lead ? " lead" : ""}${sent ? " sent" : ""}">
+    return `<div class="fund${lead ? " lead" : ""}${mail ? ` mail ${mail.status}` : ""}">
       <button type="button" class="cols" data-open="${escape(fund.name)}" aria-expanded="${open}">
         <span><span class="name">${escape(fund.name)}</span><span class="does">${escape(fund.does)}</span></span>
         <span class="terms">${capital(range(fund))}${role ? `<small>${role}</small>` : ""}</span>
         <span class="lane" aria-hidden="true"><span class="bar${edge}" style="left:${left}%;width:${width}%"></span>${state.round.round > 0 ? `<span class="round" style="left:${place(state.round.round)}%"></span>` : ""}</span>
       </button>
-      ${questions.length ? `<p class="note">${escape(questions.join(". "))}.</p>` : ""}
+      ${questions.length && !mail ? `<p class="note">${escape(questions.join(". "))}.</p>` : ""}
       ${open ? panel(item) : ""}
     </div>`;
   }
 
   function group(key, title, items, draw) {
     if (!items.length) return "";
-    const open = (state.groups[key] ?? (key === "maybe" && $("#results").dataset.empty === "true")) || (key !== "skip" && items.some((x) => x.fund.name === state.open));
+    const open = (state.groups[key] ?? (key === "mine" || key === "maybe" && $("#results").dataset.empty === "true")) || (key !== "skip" && items.some((x) => x.fund.name === state.open));
     return `<details data-group="${key}"${open ? " open" : ""}><summary>${title}</summary>${items.map(draw).join("")}</details>`;
   }
   const skipped = ({ fund, rules }) =>
@@ -157,29 +185,34 @@
 
   function sorted() {
     const list = rank(answers(), FUNDS);
-    const by = (v) => list.filter((x) => x.verdict === v);
-    return { list, fits: by("fit"), maybe: by("ask"), far: by("far"), skip: by("no") };
+    const by = (v) => list.filter((x) => x.verdict === v && !state.sent[x.fund.name]);
+    const order = (x) => (isQuiet(state.sent[x.fund.name]) ? 0 : { replied: 1, sent: 2, passed: 3 }[state.sent[x.fund.name].status]);
+    const mine = list.filter((x) => state.sent[x.fund.name]).sort((x, y) => order(x) - order(y));
+    return { list, mine, fits: by("fit"), maybe: by("ask"), far: by("far"), skip: by("no") };
   }
 
   function drawResults() {
-    const { fits, maybe, far, skip } = sorted();
-    const shown = [...fits, ...maybe, ...far];
+    const { fits, maybe, far, skip, mine } = sorted();
+    const shown = [...mine, ...fits, ...maybe, ...far];
     if (state.open && !shown.some((x) => x.fund.name === state.open)) state.open = null;
-    const sent = shown.filter((x) => state.sent[x.fund.name]).length;
+    const tally = Object.keys(STATUS).map((s) => [mine.filter((x) => state.sent[x.fund.name].status === s).length, s]);
+    const summary = tally.filter(([n]) => n).map(([n, s]) => `${n} ${s === "sent" ? "waiting" : s}`).join(", ");
     const first = shortlist(fits, TOP);
     const rest = fits.filter((x) => !first.includes(x));
     $("#results").dataset.empty = !first.length;
     $("#results").innerHTML =
       (first.length
         ? first.map(row).join("")
-        : `<p class="empty">${maybe.length || far.length ? "No clear fit, but some are worth checking." : "None of these funds fit this round. Try dragging the line."}</p>`) +
+        : `<p class="empty">${mine.length && !fits.length ? "No clear fits left to email. " : ""}${maybe.length || far.length ? "No clear fit, but some are worth checking." : "None of these funds fit this round. Try dragging the line."}</p>`) +
+      group("mine", `Your emails: ${summary}`, mine, row) +
       group("more", `${rest.length} more that fit`, rest, row) +
       group("maybe", `${maybe.length} maybe${maybe.length === 1 ? "" : "s"}, with something to check`, maybe, row) +
       group("far", `${far.length} long shot${far.length === 1 ? "" : "s"} that name other fields`, far, row) +
       group("skip", `${skip.length} to skip, and why`, skip, skipped);
     const leads = first.filter((x) => x.lead).length;
     const leadNote = !first.length ? "" : leads ? `${leads} could lead your round` : "None of these say they’d lead a round this size";
-    $("#sent").textContent = [leadNote, sent && `${sent} sent`].filter(Boolean).join(", ");
+    $("#next").textContent = mine.length ? "Email these next" : "Start with these";
+    $("#lead").textContent = leadNote;
     drawRoundLine();
   }
 
@@ -294,12 +327,17 @@
     } else if ("copy" in button.dataset) {
       const { subject, body } = email(fund);
       copy(`Subject: ${subject}\n\n${body}`, /\[/.test(subject + body) ? "Copied. Fill in the [brackets] before you send it." : "Email copied");
-    } else if ("sent" in button.dataset) {
-      if (state.sent[fund.name]) delete state.sent[fund.name];
-      else state.sent[fund.name] = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    } else if ("follow" in button.dataset) {
+      copy(followUp(fund), "Follow-up copied. Fill in what has moved.");
+    } else if ("status" in button.dataset) {
+      const { status } = button.dataset;
+      const mail = state.sent[fund.name];
+      if (!status) delete state.sent[fund.name];
+      else state.sent[fund.name] = { status: mail?.status === status ? "sent" : status, on: mail?.on || new Date().toISOString() };
+      if (!mail) { state.open = null; state.groups.mine = true; toast(`${fund.name} moved to your emails`); }
       save();
       drawResults();
-      results.querySelector("[data-sent]").focus({ preventScroll: true });
+      (mail && results.querySelector(status ? `[data-status="${status}"]` : `[data-open="${CSS.escape(fund.name)}"]`) || results.querySelector("[data-open]") || results.querySelector("summary"))?.focus({ preventScroll: true });
     }
   });
   results.addEventListener("input", ({ target: el }) => {
@@ -356,9 +394,9 @@
     const cell = (v) => `"${String(v).replace(/"/g, '""')}"`;
     const rows = sorted().list.map(({ fund, rules, verdict: v, lead }) => [
       fund.name, verdicts[v], v === "no" ? "" : lead ? "Could lead" : "Could join", range(fund), fund.does,
-      rules.filter((x) => x.result === v).map((x) => x.why).join(". "), fund.how, fund.to.replace("mailto:", ""), fund.src, state.sent[fund.name] || "",
+      rules.filter((x) => x.result === v).map((x) => x.why).join(". "), fund.how, fund.to.replace("mailto:", ""), fund.src, state.sent[fund.name] ? `${STATUS[state.sent[fund.name].status]}, emailed ${shortDate(state.sent[fund.name].on)}` : "",
     ]);
-    const header = ["Fund", "Match", "Role", "First check", "Backs", "Why", "How to reach them", "Contact", "Source", "Sent"];
+    const header = ["Fund", "Match", "Role", "First check", "Backs", "Why", "How to reach them", "Contact", "Source", "Your email"];
     const csv = "\ufeff" + [header, ...rows].map((r) => r.map(cell).join(",")).join("\r\n");
     const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: "funds-to-email.csv" });
     a.click();
