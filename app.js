@@ -35,7 +35,7 @@
         if (Object.hasOwn(STATUS, mail?.status) && Date.parse(mail.on)) state.sent[f.name] = { status: mail.status, on: mail.on };
         if (typeof saved.reason?.[f.name] === "string") state.reason[f.name] = saved.reason[f.name];
       }
-    } catch { /* first visit, or storage is blocked */ }
+    } catch { $("#hint").hidden = false; /* storage is blocked, so every visit is a first visit */ }
     const link = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
     accept({ stage: link.stage, field: link.field, place: link.place, round: link.round, ai: link.ai });
   }
@@ -43,10 +43,14 @@
     const { stage, field, round, place, ai } = state.round;
     return `#${new URLSearchParams({ round, stage, field, ai: ai ? 1 : 0, place })}`;
   }
+  /** False when the browser won't store anything, as in some private windows. */
   function save() {
     try {
       localStorage.setItem(STORE, JSON.stringify({ round: state.round, sent: state.sent, reason: state.reason }));
-    } catch { /* storage is blocked, so the page just won't remember */ }
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   // ---------- One logarithmic dollar scale for the axis, every bar and the round line ----------
@@ -379,7 +383,7 @@
       if (!status) delete state.sent[fund.name];
       else state.sent[fund.name] = { status: mail?.status === status ? "sent" : status, on: mail?.on || new Date().toISOString() };
       if (!mail) { state.open = null; state.groups.mine = true; toast(`${fund.name} moved to your emails`); }
-      save();
+      if (!save()) toast("Your browser won’t save this. Download the list before you close the page.");
       drawResults();
       if (mail) {
         (results.querySelector(status ? `[data-status="${status}"]` : `[data-open="${CSS.escape(fund.name)}"]`) || results.querySelector("summary"))?.focus({ preventScroll: true });
