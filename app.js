@@ -196,7 +196,10 @@
 
   function nothingFits(emailedAll, others) {
     if (emailedAll) return others ? "You’ve emailed every clear fit. Some others are worth checking." : "You’ve emailed every fund that fits.";
-    return others ? "No clear fit, but some are worth checking." : "None of these funds fit this round. Try dragging the line.";
+    if (!others) return "None of these funds fit this round. Try dragging the line.";
+    const { stage, place } = answers();
+    const where = { us: "the United States", other: "your region" }[place] ?? PLACES[place];
+    return `This list is thin for ${lower(STAGES[stage])} rounds like yours in ${where}, so look beyond it too.`;
   }
 
   function drawResults() {
@@ -221,7 +224,7 @@
     const leads = first.filter((x) => x.lead).length;
     const asked = mine.filter((x) => x.lead && x.verdict === "fit" && state.sent[x.fund.name].status !== "passed").length;
     const leadNote = !first.length ? "" : leads ? `${leads} could lead your round` : asked ? `${asked} you’ve emailed could lead` : "None of these say they’d lead a round this size";
-    $("#next").textContent = mine.length ? "Email these next" : "Start with these";
+    $("#next").textContent = !first.length ? "No clear fit here" : mine.length ? "Email these next" : "Start with these";
     $("#lead").textContent = leadNote;
     drawRoundLine();
   }
