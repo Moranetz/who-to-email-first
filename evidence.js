@@ -2372,6 +2372,94 @@ const EVIDENCE = {
    "It participates in rounds from €800k to €10M",
    "https://newfundcap.com/founders"
   ]
+ },
+ "Adara Ventures": {
+  "lead": [
+   "Long-term lead investor through multiple rounds",
+   "https://adara.vc/about"
+  ],
+  "fits": [
+   "New Data Frontiers, Trusted AI Infrastructure, Deep Domain Computation, Real-World Systems",
+   "https://adara.vc"
+  ],
+  "only": [
+   "Early-stage European deep-tech VC",
+   "https://adara.vc"
+  ],
+  "stages": [
+   "Seed to Growth",
+   "https://adara.vc"
+  ],
+  "geo": [
+   "Europe (75%) and Americas (25%)",
+   "https://adara.vc"
+  ]
+ },
+ "Swisscom Ventures": {
+  "fits": [
+   "Artificial Intelligence Deeptech Robotics Sustainability AgTech EdTech Enterprise Solutions Fintech Cybersecurity Cloud",
+   "https://ventures.swisscom.com/strategy/"
+  ],
+  "stages": [
+   "We target Seed to Series C rounds",
+   "https://ventures.swisscom.com/strategy/"
+  ],
+  "geo": [
+   "We are investing in Swiss and global technologies",
+   "https://ventures.swisscom.com/strategy/"
+  ]
+ },
+ "Kaya": {
+  "fits": [
+   "We support 60+ teams building at the frontier of digital, physical, and consumer economies",
+   "https://kaya.vc"
+  ],
+  "for_robotics": [
+   "technologies that go beyond software: energy, biology, materials and physical AI",
+   "https://kaya.vc/ethos"
+  ],
+  "stages": [
+   "Pre+Seed Round",
+   "https://kaya.vc"
+  ],
+  "geo": [
+   "We invest in ambitious & gritty founders from CEE",
+   "https://kaya.vc"
+  ]
+ },
+ "Vendep Capital": {
+  "lead": [
+   "We typically lead the round",
+   "https://vendep.com/pitch"
+  ],
+  "ai": [
+   "If you’re an AI-native B2B software founder raising funding, we’re all ears",
+   "https://vendep.com/pitch"
+  ],
+  "fits": [
+   "we only invest in B2B SaaS companies based in the Nordics or Baltics",
+   "https://vendep.com/pitch"
+  ],
+  "only": [
+   "we only invest in B2B SaaS companies",
+   "https://vendep.com/pitch"
+  ],
+  "wont": [
+   "If you’re building a consumer app, hardware product, or are outside our core region",
+   "https://vendep.com/pitch"
+  ],
+  "stages": [
+   "Most of our investments are in pre-seed and seed-stage companies",
+   "https://vendep.com/pitch"
+  ],
+  "geo": [
+   "based in the Nordics or Baltics",
+   "https://vendep.com/pitch"
+  ],
+  "fast": [
+   "We go through all submissions on a weekly basis and will get back to you no matter what",
+   "https://vendep.com/pitch"
+  ]
  }
 };
 if (typeof module !== "undefined") module.exports = { EVIDENCE };
