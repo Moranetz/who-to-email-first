@@ -152,6 +152,10 @@ footer h2 { color: var(--ink); font-weight: 600; margin-bottom: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media print {
-  .axis { position: static; } .tools, .drag, #toast, .actions { display: none; }
-  .fund, .skip { break-inside: avoid; }
+  :root { color-scheme: light; --bg: #f4f5f5; --sheet: #fff; --ink: #14181c; --mid: #596067; --line: #d3d7d9; --faint: #9aa1a6; --accent: #8c1218; --on-ink: #fff; }
+  .bar, .round, .round-mark, .tick::after, .axis * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } /* the bars are backgrounds, which browsers drop on paper */
+  .axis { position: static; }
+  .tools, .drag, .hint, #toast, .actions { display: none; }
+  .fund:not(:has(.panel)), .skip, .letter { break-inside: avoid; } /* an opened fund is too tall to keep whole */
+  .axis, h2, summary { break-after: avoid; }
 }
