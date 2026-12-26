@@ -42,8 +42,8 @@ assert(canLead({ ...base, round: 1 }, fund("Precursor Ventures")));
 const health = { ...base, stage: "seed", field: "health", round: 4 };
 assert.equal(alsoBacks(health, fund("Core Innovation Capital")), "Also backs health software");
 assert.equal(alsoBacks(health, fund("Oak HC/FT")), "");
-const order = rank(health, FUNDS).map((x) => x.fund.name);
-assert(order.indexOf("Oak HC/FT") < order.indexOf("Core Innovation Capital"));
+const healthOrder = rank(health, FUNDS).map((x) => x.fund.name);
+assert(healthOrder.indexOf("Oak HC/FT") < healthOrder.indexOf("Core Innovation Capital"));
 assert(!canLead({ ...base, round: 1.2 }, fund("Precursor Ventures")));
 assert.equal(range(fund("Precursor Ventures")), "up to $500K");
 
