@@ -6,7 +6,9 @@ It covers AI infrastructure, developer tools, enterprise software, fintech, heal
 
 ## Use it
 
-Download the folder and open `index.html`. There is nothing to install. What you type stays in your browser.
+**[Open the page](https://moranetz.github.io/who-to-email-first/)**. There is no sign-up, and what you type stays in your browser. It also works offline: download the folder and open `index.html`.
+
+![A $3M seed round for AI infrastructure, with the first funds to email and their check sizes](preview.png)
 
 Mark a fund as sent and the next one takes its place. After a week with no reply, the page writes a short follow-up.
 

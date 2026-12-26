@@ -21,7 +21,7 @@
  * home    where that part is, when geo is wider because founders from there can live anywhere.
  * native  the check in the fund's own currency. min and max are then rough dollar amounts for the scale.
  */
-const CHECKED = "2026-12-23";
+const CHECKED = "2026-12-26";
 const FUNDS=[
 {name:"Mango Capital",does:"Enterprise software and AI infrastructure",min:1,max:2,stages:["pre","seed"],fits:["aiinfra","enterprise","devtools"],wont:["consumer","hardware","robotics","smb","bio","crypto","commerce","health"],geo:"world",filed:"2025-12-09",newest:"Mango Capital 2025",mainly:"us",say:"typical initial check of $1-2M, generally between $10-20M post money valuation",src:"https://www.mangocap.com/llms.txt",how:"Email the partner. Focus on technical depth.",to:"mailto:robin@mangocap.com"},
 {name:"Baukunst",does:"Hardware, manufacturing and design-led products",min:.5,max:2,lead:1,stages:["pre"],fits:["hardware","robotics","aiinfra","enterprise","consumer","commerce","market"],wont:["bio","crypto","fintech","health"],any:1,geo:"us",filed:"2025-04-11",newest:"Baukunst Fund II",say:"Baukunst leads pre-seed investments at the frontiers of technology and design from a $100M venture fund.",src:"https://www.baukunst.co/llms.txt",how:"Send a short summary, your LinkedIn and a finished deck.",to:"mailto:pitch@baukunst.co"},

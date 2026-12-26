@@ -1,7 +1,7 @@
 /** Run with: node test.js */
 const assert = require("assert");
 const { FUNDS } = require("./funds.js");
-const { STAGES, FIELDS, OFFERED, PLACES, match, verdict, canLead, rank, range, shortlist, replyRange, readReplies } = require("./match.js");
+const { STAGES, FIELDS, OFFERED, PLACES, match, verdict, canLead, alsoBacks, rank, range, shortlist, replyRange, readReplies } = require("./match.js");
 
 const base = { stage: "seed", round: 3, place: "us", field: "aiinfra", ai: true };
 const fund = (name) => FUNDS.find((f) => f.name === name) || assert.fail(`no fund called ${name}`);
@@ -38,6 +38,12 @@ check({ field: "health" }, "RH Capital", "ask");
 assert(canLead(base, fund("Schematic Ventures")));
 assert(!canLead(base, fund("Mango Capital")));
 assert(canLead({ ...base, round: 1 }, fund("Precursor Ventures")));
+// A fund known for something else says it also backs the founder's field, and ranks below one known for it
+const health = { ...base, stage: "seed", field: "health", round: 4 };
+assert.equal(alsoBacks(health, fund("Core Innovation Capital")), "Also backs health software");
+assert.equal(alsoBacks(health, fund("Oak HC/FT")), "");
+const order = rank(health, FUNDS).map((x) => x.fund.name);
+assert(order.indexOf("Oak HC/FT") < order.indexOf("Core Innovation Capital"));
 assert(!canLead({ ...base, round: 1.2 }, fund("Precursor Ventures")));
 assert.equal(range(fund("Precursor Ventures")), "up to $500K");
 

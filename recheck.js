@@ -19,10 +19,29 @@ const key = (s) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[\s*|]+/g,
 const SPAM = /href="[^"]*(casino|gacor|togel|judi|slot-?(online|gacor|88)|viagra|cialis|sportsbet|toto\d*\.)[^"]*"/gi;
 const hacked = (html) => (html.match(SPAM) || []).length >= 3;
 
+const AT_ONCE = 24; // more than this and slow sites start timing out
+let free = AT_ONCE;
+const queue = [];
+const turn = () => (free > 0 ? void free-- : new Promise((go) => queue.push(go)));
+const done = () => (queue.length ? queue.shift()() : free++);
+
+/** Each address is opened once, however many quotes point at it. */
+const seen = {};
+const open = (url) =>
+  (seen[url] ??= (async () => {
+    await turn();
+    try {
+      const res = await fetchPage(url);
+      return { ok: res.ok, status: res.status, html: res.ok ? await res.text() : "" };
+    } finally {
+      done();
+    }
+  })());
+
 /** One more try when the connection drops or the server stumbles. A site that says no is not asked again. */
-async function open(url) {
-  const get = () => fetch(url, { headers: { "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(12000) });
-  const pause = () => new Promise((done) => setTimeout(done, 1500));
+async function fetchPage(url) {
+  const get = () => fetch(url, { headers: { "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(15000) });
+  const pause = () => new Promise((next) => setTimeout(next, 1500));
   try {
     const res = await get();
     if (res.status < 500) return res;
@@ -35,7 +54,7 @@ async function check(fund) {
   try {
     const res = await open(fund.src);
     if (!res.ok) return `couldn't open (${res.status})`;
-    const html = await res.text();
+    const html = res.html;
     if (hacked(html)) return "HACKED? The page is full of gambling or pill links";
     // Some quotes sit in the page's description tag, so test the raw source too.
     return [plain(html), html].some((t) => key(t).includes(key(fund.say))) ? "ok" : "CHANGED";
@@ -49,7 +68,7 @@ async function link(url, what) {
   try {
     const res = await open(url);
     if (!res.ok) return `${what} link failed (${res.status}): ${url}`;
-    return hacked(await res.text()) ? `${what} page looks HACKED: ${url}` : "ok";
+    return hacked(res.html) ? `${what} page looks HACKED: ${url}` : "ok";
   } catch (e) {
     return `${what} link failed (${e.cause?.code || e.name}): ${url}`;
   }
@@ -65,11 +84,7 @@ async function link(url, what) {
   if (!links.length) console.log("Every pitch and portfolio link opens.");
 
   // The words behind each label. A page that won't open is reported, but only missing words count as a change.
-  const pages = {};
-  const read = (url) =>
-    (pages[url] ??= open(url)
-      .then((res) => (res.ok ? res.text() : null))
-      .catch(() => null));
+  const read = (url) => open(url).then((res) => (res.ok ? res.html : null), () => null);
   const claims = Object.entries(EVIDENCE).flatMap(([name, labels]) => Object.entries(labels).map(([label, [quote, url]]) => ({ name, label, quote, url })));
   let gone = 0, closed = 0;
   await Promise.all(claims.map(async ({ name, label, quote, url }) => {

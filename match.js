@@ -52,6 +52,15 @@ function fieldRule(c, f) {
   if (f.only) return no(`Their focus isn’t ${field}`);
   return f.fits ? far(`They name other fields, not ${field}`) : ask("Look at their portfolio, because their site names no fields");
 }
+/** Words that show a fund's one-line summary already covers the founder's field. */
+const MENTIONS = {
+  aiinfra: /\bAI\b|infrastructure|deep tech/i, devtools: /developer|infrastructure|software|deep tech/i, enterprise: /enterprise|software|business|B2B|SaaS/i,
+  fintech: /fintech|financ|wealth|payments/i, health: /health|care|medic|bio|life science/i, consumer: /consumer/i,
+  hardware: /hardware|deep tech|physical|chips|frontier/i, robotics: /robot|industr|manufactur|physical|hardware|deep tech|frontier/i,
+};
+/** They back the founder's field, but their summary is about something else, so the page says so. */
+const alsoBacks = (c, f) =>
+  f.fits?.includes(c.field) && !f.any && MENTIONS[c.field] && !MENTIONS[c.field].test(f.does) ? `Also backs ${lower(FIELDS[c.field])}` : "";
 const AREA_NAME = { us: "the US", ca: "Canada", eu: "Europe", latam: "Latin America", other: "a few other countries" };
 const listed = (names) => (names.length < 2 ? names.join() : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
 function placeRule(c, f) {
@@ -95,6 +104,7 @@ function rank(c, funds) {
     ({ fit: 0, ask: 100, far: 200, no: 1000 })[v] +
     rules.filter((r) => r.result === "ask").length * 10 +
     (fund.mainly && fund.mainly !== c.place ? 5 : 0) + // they do invest here, less often
+    (alsoBacks(c, fund) ? 2 : 0) + // it's one of their fields, but not what they lead with
     (fund.home && fund.home !== c.place ? 30 : 0) - // few founders elsewhere are from there, so it goes to the end of its group
     (fund.fits?.includes(c.field) ? 6 + 4 / fund.fits.length : 0) - // a fund that names two fields means it more than one that names eight
     (isFresh(fund) ? 2 : 0) -
@@ -146,4 +156,4 @@ function readReplies(answered, emails) {
 }
 
 if (typeof module !== "undefined")
-  module.exports = { STAGES, FIELDS, OFFERED, shortlist, PLACES, money, range, lower, match, verdict, canLead, rank, replyRange, readReplies };
+  module.exports = { STAGES, FIELDS, OFFERED, shortlist, PLACES, money, range, lower, match, verdict, canLead, alsoBacks, rank, replyRange, readReplies };

@@ -213,7 +213,7 @@
     const edge = `${fund.min ? "" : " from-zero"}${fund.max > HIGH ? " beyond" : ""}`;
     return `<div class="fund${lead ? " lead" : ""}${mail ? ` mail ${mail.status}` : ""}">
       <button type="button" class="cols" data-open="${escape(fund.name)}" aria-expanded="${open}">
-        <span><span class="name">${escape(fund.name)}</span><span class="does">${escape(fund.does)}</span></span>
+        <span><span class="name">${escape(fund.name)}</span><span class="does">${escape(fund.does)}${alsoBacks(state.round, fund) ? `. ${alsoBacks(state.round, fund)}` : ""}</span></span>
         <span class="terms">${capital(range(fund))}${role ? `<small>${role}</small>` : ""}</span>
         <span class="lane" aria-hidden="true"><span class="bar${edge}" style="left:${left}%;width:${width}%"></span>${state.round.round > 0 ? `<span class="round" style="left:${place(state.round.round)}%"></span>` : ""}</span>
       </button>
@@ -569,7 +569,7 @@
   const monthsOld = Math.floor((Date.now() - Date.parse(`${CHECKED}T12:00`)) / (30 * 864e5));
   const age = monthsOld < 1 ? "" : `, ${monthsOld}\u00a0month${monthsOld === 1 ? "" : "s"}\u00a0ago. Terms may have changed.`;
   $("#scope").textContent = `${FUNDS.length} early-stage funds, checked ${longDate}${age}`;
-  $("#source").textContent = `Each fund’s own website, read on ${longDate}. The quotes are word for word. The one-line summaries and the matching are ours, so check the fund’s site before you write.`;
+  $("#source").textContent = `Each fund’s own website, read on ${longDate}. The quotes are word for word. The one-line summaries and the matching are mine, so check the fund’s site before you write.`;
   $("#ticks").innerHTML = TICKS.map((t) => `<span class="tick${MINOR.has(t) ? " minor" : ""}" style="left:${place(t)}%">${money(t)}</span>`).join("");
   drawForm();
   drawResults();
