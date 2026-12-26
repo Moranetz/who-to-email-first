@@ -222,10 +222,10 @@
     </div>`;
   }
 
-  function group(key, title, items, draw) {
+  function group(key, title, items, draw, note = "") {
     if (!items.length) return "";
     const open = (state.groups[key] ?? (key === "mine" || ["maybe", "abroad"].includes(key) && $("#results").dataset.empty === "true")) || (key !== "skip" && items.some((x) => x.fund.name === state.open));
-    return `<details data-group="${key}"${open ? " open" : ""}><summary>${title}</summary>${items.map(draw).join("")}</details>`;
+    return `<details data-group="${key}"${open ? " open" : ""}><summary>${title}</summary>${note && `<p class="note">${note}</p>`}${items.map(draw).join("")}</details>`;
   }
   const skipped = ({ fund, rules }) =>
     `<div class="skip"><span class="name">${escape(fund.name)}</span><span>${escape(rules.filter((x) => x.result === "no").map((x) => x.why).join(". "))}.</span></div>`;
@@ -257,6 +257,9 @@
     const tally = Object.keys(STATUS).map((s) => [mine.filter((x) => state.sent[x.fund.name].status === s).length, s]);
     const due = mine.filter((x) => isQuiet(state.sent[x.fund.name])).length;
     const summary = [[due, "to follow up"], ...tally.map(([n, s]) => (s === "sent" ? [n - due, "waiting"] : [n, s]))].filter(([n]) => n).map(([n, s]) => `${n} ${s}`).join(", ");
+    // An email counts once it's answered or has had a week to be. A pass is an answer too.
+    const settled = mine.map((x) => state.sent[x.fund.name]).filter((mail) => mail.status !== "sent" || waited(mail) >= PATIENCE);
+    const learned = readReplies(settled.filter((mail) => mail.status !== "sent").length, settled.length);
     const first = shortlist(fits, TOP);
     const rest = fits.filter((x) => !first.includes(x));
     $("#results").dataset.empty = !first.length;
@@ -264,7 +267,7 @@
       (first.length
         ? first.map(row).join("")
         : `<p class="empty">${nothingFits(mine.some((x) => x.verdict === "fit"), maybe.length + abroad.length + far.length > 0)}</p>`) +
-      group("mine", `Your emails: ${summary}`, mine, row) +
+      group("mine", `Your emails: ${summary}`, mine, row, learned) +
       group("more", `${rest.length} more that fit${rest.length === 1 ? "s" : ""}`, rest, row) +
       group("maybe", `${maybe.length} maybe${maybe.length === 1 ? "" : "s"}, with something to check`, maybe, row) +
       group("abroad", `${abroad.length} that ${abroad.length === 1 ? "doesn’t" : "don’t"} say if ${abroad.length === 1 ? "it invests" : "they invest"} outside the US`, abroad, row) +

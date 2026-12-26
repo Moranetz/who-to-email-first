@@ -110,5 +110,40 @@ function rank(c, funds) {
     .sort((a, b) => score(a) - score(b) || share(b) - share(a) || a.fund.name.localeCompare(b.fund.name));
 }
 
+/** The lowest and highest true reply rate that could easily give this many answers (exact 95% interval). */
+function replyRange(answered, emails) {
+  const atMost = (k, p) => { // chance of k answers or fewer
+    let term = (1 - p) ** emails, sum = term;
+    for (let i = 1; i <= k; i++) sum += term *= ((emails - i + 1) / i) * (p / (1 - p));
+    return sum;
+  };
+  const solve = (tooLow) => {
+    let low = 0, high = 1;
+    for (let i = 0; i < 50; i++) { const mid = (low + high) / 2; if (tooLow(mid)) low = mid; else high = mid; }
+    return low;
+  };
+  return [
+    answered === 0 ? 0 : solve((p) => 1 - atMost(answered - 1, p) < 0.025),
+    answered === emails ? 1 : solve((p) => atMost(answered, p) > 0.025),
+  ];
+}
+
+/** What the answers so far can tell a founder about the email itself. Says nothing before five. */
+function readReplies(answered, emails) {
+  if (emails < 5) return "";
+  const percent = (p) => `${Math.round(p * 100)}%`;
+  if (answered === 0) {
+    const luck = 0.9 ** emails; // silence from everyone, if one in ten would normally answer
+    return luck >= 0.05
+      ? `No answers from ${emails} emails yet. Even if one in ten funds would answer you, that happens ${percent(luck)} of the time, so it’s too early to blame the email.`
+      : `No answers from ${emails} emails. If one in ten funds would answer you, that happens only ${percent(luck)} of the time. Change the email, or ask for introductions.`;
+  }
+  const [low, high] = replyRange(answered, emails);
+  const between = `${percent(low)} to ${percent(high)}`;
+  return high - low > 0.2
+    ? `${answered} of ${emails} answered. With this few, the real rate could be anywhere from ${between}, so don’t judge a new version of the email on a handful of sends.`
+    : `${answered} of ${emails} answered. The real rate is probably ${between}.`;
+}
+
 if (typeof module !== "undefined")
-  module.exports = { STAGES, FIELDS, OFFERED, shortlist, PLACES, money, range, lower, match, verdict, canLead, rank };
+  module.exports = { STAGES, FIELDS, OFFERED, shortlist, PLACES, money, range, lower, match, verdict, canLead, rank, replyRange, readReplies };

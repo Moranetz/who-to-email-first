@@ -10,6 +10,8 @@ Download the folder and open `index.html`. There is nothing to install. What you
 
 Mark a fund as sent and the next one takes its place. After a week with no reply, the page writes a short follow-up.
 
+Once five emails have been answered or have waited a week, it also says what the replies mean. Ten emails with no answers can be plain luck: if one in ten funds would answer you, that still happens 35% of the time. One in ten is a round number for the sum, since I have no data on how often these funds reply.
+
 Your sent emails live in one browser. To move them, use "Download the list" there and "Open a saved list" on the other device.
 
 ## Fix a fund

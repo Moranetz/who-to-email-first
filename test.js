@@ -1,7 +1,7 @@
 /** Run with: node test.js */
 const assert = require("assert");
 const { FUNDS } = require("./funds.js");
-const { STAGES, FIELDS, OFFERED, PLACES, match, verdict, canLead, rank, range, shortlist } = require("./match.js");
+const { STAGES, FIELDS, OFFERED, PLACES, match, verdict, canLead, rank, range, shortlist, replyRange, readReplies } = require("./match.js");
 
 const base = { stage: "seed", round: 3, place: "us", field: "aiinfra", ai: true };
 const fund = (name) => FUNDS.find((f) => f.name === name) || assert.fail(`no fund called ${name}`);
@@ -111,6 +111,22 @@ for (const f of FUNDS.filter((f) => f.mainly)) {
 for (const [name, said] of Object.entries(require("./evidence.js").EVIDENCE))
   for (const [label, [quote]] of Object.entries(said)) if (/^(fits|for_)/.test(label))
     assert(!/([A-Z][\w/-]*[a-z][\w/-]* (& )?){5}[A-Z]/.test(quote), `${name}, ${label}: labels run together: ${quote}`);
+
+// Replies: checked against published exact intervals (3 of 10, 0 of 10) and plain arithmetic
+const near = (got, want) => got.forEach((x, i) => assert(Math.abs(x - want[i]) < 0.0005, `${got} is not ${want}`));
+near(replyRange(3, 10), [0.0667, 0.6525]);
+near(replyRange(0, 10), [0, 0.3085]);
+near(replyRange(10, 10), [0.6915, 1]);
+assert.equal(readReplies(0, 4), "");
+assert.match(readReplies(0, 10), /35% of the time.*too early/);
+assert.match(readReplies(0, 28), /too early/);
+assert.match(readReplies(0, 29), /Change the email/);
+assert.match(readReplies(10, 100), /probably 5% to 18%/);
+assert.match(readReplies(2, 12), /2 of 12 answered.*2% to 48%/);
+for (let n = 5; n <= 146; n++) for (let k = 0; k <= n; k++) {
+  const [low, high] = replyRange(k, n);
+  assert(low <= k / n && k / n <= high && !/NaN/.test(readReplies(k, n)), `${k} of ${n}`);
+}
 
 console.log("\nCoverage for a $3M US seed round. * = offered on the page");
 for (const field in FIELDS) {

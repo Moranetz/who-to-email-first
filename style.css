@@ -164,3 +164,4 @@ footer h2 { color: var(--ink); font-weight: 600; margin-bottom: 8px; }
   .fund:not(:has(.panel)), .skip, .letter { break-inside: avoid; } /* an opened fund is too tall to keep whole */
   .axis, h2, summary { break-after: avoid; }
 }
+.note { max-width: 640px; margin: 4px 0 16px; color: var(--mid); }
