@@ -42,6 +42,10 @@ node recheck.js   # opens every fund's site and reports any quote, label or pitc
 
 The quotes are word for word. Which fields a fund backs, and whether it could lead, are a reading of its site, so some will be wrong.
 
+## Before you're raising
+
+[How nine software companies sell](https://github.com/Moranetz/gtm-teardowns) is for working out who might buy. [Before you charge anyone](https://github.com/Moranetz/poseprompter-stripe-teardown) checks your payment code for mistakes I made in mine.
+
 ## License
 
 The code is MIT. Quotes belong to the funds that wrote them.
