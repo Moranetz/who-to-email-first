@@ -1,8 +1,14 @@
 # Who should I email first?
 
-A founder raising $3M at seed for AI infrastructure opens this page and gets five funds to write to, each with its check size, a line from its own website and a letter to finish. The funds that would turn them down are listed too, with the reason.
+Silence from investors says less than founders think it does.
 
-It covers AI infrastructure, developer tools, enterprise software, fintech, health software, consumer apps, hardware and robotics. The list is 146 early-stage funds that state their check size in public, so plenty of good ones are missing. Most are in the United States. Canada, Europe and Latin America have fewer.
+Suppose one fund in ten would answer you. Send ten emails and there's still a 35% chance nobody does. A founder who rewrites the whole pitch after that may be fixing something that wasn't broken. So this page keeps count, and it won't tell you what the replies mean until five of them have come back or gone a week without an answer.
+
+Before that, it helps you choose. You enter what you're raising, and it picks five funds from 146 that publish their check size. Each comes with a line copied from its own website and a letter to finish. The funds that look wrong for you are listed too, with the reason, because a week spent waiting on them is a week lost.
+
+The one-in-ten figure is a round number for the sum, since I have no data on how often these funds reply. The labels are my reading of each site. A fund that has stopped investing will still look open here.
+
+It covers AI infrastructure, developer tools, enterprise software, fintech, health software, consumer apps, hardware and robotics. Plenty of good funds are missing, because many don't state a check size. Most of these are in the United States. Canada, Europe and Latin America have fewer.
 
 ## Use it
 
@@ -11,8 +17,6 @@ It covers AI infrastructure, developer tools, enterprise software, fintech, heal
 ![A $3M seed round for AI infrastructure, with the first funds to email and their check sizes](preview.png)
 
 Mark a fund as sent and the next one takes its place. After a week with no reply, the page writes a short follow-up.
-
-Once five emails have been answered or have waited a week, it also says what the replies mean. Ten emails with no answers can be plain luck: if one in ten funds would answer you, that still happens 35% of the time. One in ten is a round number for the sum, since I have no data on how often these funds reply.
 
 Your sent emails live in one browser. To move them, use "Download the list" there and "Open a saved list" on the other device.
 
@@ -36,7 +40,7 @@ node recheck.js   # opens every fund's site and reports any quote, label or pitc
 
 ## What it gets wrong
 
-The quotes are word for word. Which fields a fund backs, and whether it could lead, are a reading of its site, so some will be wrong. The page can't see whether a fund is still writing checks this month.
+The quotes are word for word. Which fields a fund backs, and whether it could lead, are a reading of its site, so some will be wrong.
 
 ## License
 
