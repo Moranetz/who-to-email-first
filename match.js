@@ -111,7 +111,15 @@ const newestFund = (f) =>
 /** That fund is under two years old. */
 const isFresh = (f) => Boolean(newestFund(f)) && Date.now() - Date.parse(newestFund(f).date) < 2 * 365 * 864e5;
 
-/** Best first: fewest open questions, then named field, able to lead, a check that fills more of the round, focus on the field, a fund raised lately, quick to answer. */
+/** The fund focuses on the founder's part of the world, outside the US. Saying "we invest anywhere" doesn't count. */
+const isLocal = (c, f) => {
+  if (c.place === "us" || !f.geo) return false;
+  if (f.mainly) return f.mainly === c.place;
+  const areas = Array.isArray(f.geo) ? f.geo : AREA[f.geo];
+  return areas.includes(c.place) && !areas.includes("us");
+};
+
+/** Best first: fewest open questions, then named field, focus on the founder's region, able to lead, a check that fills more of the round, focus on the field, a fund raised lately, quick to answer. */
 /** `quiet` says which funds have no recent new investment. They go after the others that fit, because a founder's first emails are the ones that cost most. */
 function rank(c, funds, quiet = () => false) {
   const score = ({ fund, rules, verdict: v }) =>
@@ -122,6 +130,7 @@ function rank(c, funds, quiet = () => false) {
     (alsoBacks(c, fund) ? 2 : 0) + // it's one of their fields, but not what they lead with
     (fund.home && fund.home !== c.place ? 30 : 0) - // few founders elsewhere are from there, so it goes to the end of its group
     (fund.fits?.includes(c.field) ? 6 + 4 / fund.fits.length : 0) - // a fund that names two fields means it more than one that names eight
+    (isLocal(c, fund) ? 6 : 0) - // about as much as naming the field
     (isFresh(fund) ? 2 : 0) -
     (canLead(c, fund) ? 4 : 0) -
     (c.round > 0 && !c.led ? 6 * Math.min(1, fund.max / c.round) : 0) -
@@ -209,4 +218,4 @@ function readDates(texts, now = Date.now()) {
 }
 
 if (typeof module !== "undefined")
-  module.exports = { STAGES, FIELDS, OFFERED, shortlist, PLACES, money, range, lower, match, verdict, canLead, alsoBacks, newestFund, rank, replyRange, settled, readReplies, readDates };
+  module.exports = { STAGES, FIELDS, OFFERED, shortlist, PLACES, money, range, lower, match, verdict, canLead, alsoBacks, newestFund, rank, isLocal, replyRange, settled, readReplies, readDates };

@@ -3,7 +3,7 @@ const assert = require("assert");
 const { FUNDS } = require("./funds.js");
 const { EVIDENCE } = require("./evidence.js");
 const { SEEN, SEEN_ON, notSeen } = require("./seen.js");
-const { STAGES, FIELDS, OFFERED, PLACES, match, verdict, canLead, alsoBacks, newestFund, rank, range, shortlist, replyRange, settled, readReplies, readDates } = require("./match.js");
+const { STAGES, FIELDS, OFFERED, PLACES, match, verdict, canLead, alsoBacks, newestFund, rank, isLocal, range, shortlist, replyRange, settled, readReplies, readDates } = require("./match.js");
 
 const base = { stage: "seed", round: 3, place: "us", field: "aiinfra", ai: true };
 const fund = (name) => FUNDS.find((f) => f.name === name) || assert.fail(`no fund called ${name}`);
@@ -135,6 +135,14 @@ for (const field of OFFERED)
         const busy = fits.filter((x) => !notSeen(x.fund)).length;
         assert.equal(shortlist(fits).filter((x) => notSeen(x.fund)).length, Math.max(0, Math.min(5, fits.length) - busy), `${field} ${stage} ${place} ${round}`);
       }
+
+// Between two funds that match equally, the one focused on the founder's region comes first
+for (const place of ["ca", "eu", "latam"]) {
+  const one = { ...fund("Mango Capital"), mainly: undefined };
+  const pair = [{ ...one, name: "A", geo: "world" }, { ...one, name: "B", geo: place }];
+  assert.equal(rank({ ...base, stage: "seed", place }, pair)[0].fund.name, "B", place);
+  assert(!isLocal({ place: "us" }, pair[1]) && !isLocal({ place }, pair[0]));
+}
 
 // With a lead in place, nobody is pitched as one, and a check too big for what's left becomes a question
 for (const field of OFFERED) {
