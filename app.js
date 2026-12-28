@@ -36,9 +36,13 @@
       if (mail.intro === true) kept.intro = true;
       if (typeof mail.letter === "string") kept.letter = mail.letter.slice(0, 5000);
       if (+mail.round > 0 && Object.hasOwn(STAGES, mail.stage)) Object.assign(kept, { round: +mail.round, stage: mail.stage });
-      into.sent[name] = kept;
+      const now = FUNDS.find((f) => f.was === name)?.name ?? name; // saved before the fund changed its name
+      if (now === name || !saved.sent[now]) into.sent[now] = kept;
     }
-    for (const f of FUNDS) if (typeof saved.reason?.[f.name] === "string") into.reason[f.name] = saved.reason[f.name];
+    for (const f of FUNDS) {
+      const reason = saved.reason?.[f.name] ?? saved.reason?.[f.was];
+      if (typeof reason === "string") into.reason[f.name] = reason;
+    }
   }
   const plan = () => Object.fromEntries(PLAN.map((key) => [key, state.round[key]]));
   function load() {
@@ -196,19 +200,35 @@
 
   // ---------- Drawing ----------
 
-  /** What they say they back, what they say about leading, and the newest fund they told the SEC they were raising. */
+  /** "2026", "October 2026", or the month of a full date. */
+  const when = (date) => (date.length === 4 ? date : new Date(`${date.slice(0, 7)}-15T12:00`).toLocaleDateString("en-US", { month: "long", year: "numeric" }));
+  /** The newest sign found that they're still investing. Never says a fund has stopped, because a search can miss things. */
+  function lastSeen(fund) {
+    const { kind, what, date, src } = SEEN[fund.name];
+    const link = (text) => `<a href="${escape(src)}" target="_blank" rel="noopener">${text}</a>`;
+    const words = {
+      deal: () => `Latest investment found: ${escape(what)}, ${link(when(date))}.`,
+      sign: () => `Latest sign of activity: ${escape(what)}, ${link(when(date))}.`,
+      open: () => `They were ${link("taking applications")} in ${when(SEEN_ON)}.`,
+      none: () => `${link(escape(what))} Ask if they’re still investing before you write the letter.`,
+    };
+    return `<p class="fact">${words[kind]()}</p>`;
+  }
+
+  /** What they say they back, what they say about leading, when they were last seen investing, and their newest fund. */
   function more(fund) {
     const words = canLead(answers(), fund) && EVIDENCE[fund.name]?.lead?.[0];
     const said = EVIDENCE[fund.name] ?? {};
     const own = fund.fits?.includes(state.round.field) && said[`for_${state.round.field}`]; // their words on this founder's field, when the main quote is about others
     const backs = (own || said.fits || said.any || said.seek)?.[0];
-    const month = fund.filed && new Date(`${fund.filed}T12:00`).toLocaleDateString("en-US", { month: "long", year: "numeric" });
-    const search = `https://www.sec.gov/edgar/search/#/q=${encodeURIComponent(`"${fund.newest}"`)}&forms=D`;
+    const newest = newestFund(fund);
+    const search = newest?.src || `https://www.sec.gov/edgar/search/#/q=${encodeURIComponent(`"${newest?.name}"`)}&forms=D`;
     return (
       (backs && !fund.say.includes(backs) ? `<p class="fact">${said.fits || said.any ? "What they back" : "What they look for"}: “${escape(backs.replaceAll(" | ", ", "))}”</p>` : "") +
       (fund.mainly && fund.mainly !== state.round.place && said.geo ? `<p class="fact">Where they invest: “${escape(said.geo[0])}”</p>` : "") +
       (words && !fund.say.includes(words) ? `<p class="fact">On leading: “${escape(words)}”</p>` : "") +
-      (month ? `<p class="fact">Newest fund we found: ${escape(fund.newest)}, <a href="${escape(search)}" target="_blank" rel="noopener">filed with the SEC</a> in ${month}.</p>` : "")
+      lastSeen(fund) +
+      (newest ? `<p class="fact">Newest fund found: ${escape(newest.name)}, <a href="${escape(search)}" target="_blank" rel="noopener">${newest.told === "filed" ? "filed with the SEC" : "announced"}</a> in ${when(newest.date)}.</p>` : "")
     );
   }
 
@@ -283,7 +303,7 @@
   }
   const roleOf = (mail) =>
     isQuiet(mail) ? `No reply in ${waited(mail)} days` : mail.status === "asked" ? `Asked ${shortDate(mail.on)}` : mail.status !== "sent" ? STATUS[mail.status] : mail.again ? `Followed up ${shortDate(mail.again)}` : `Sent ${shortDate(mail.on)}`;
-  const listedFund = (name) => FUNDS.find((f) => f.name.toLowerCase() === name.trim().toLowerCase());
+  const listedFund = (name) => FUNDS.find((f) => [f.name, f.was].some((n) => n?.toLowerCase() === name.trim().toLowerCase()));
   const fundFor = (name) => FUNDS.find((f) => f.name === name) || (state.sent[name] && { name, own: true });
   const added = () => Object.keys(state.sent).filter((name) => !FUNDS.some((f) => f.name === name));
 
@@ -651,10 +671,10 @@
     const history = (mail) => [STATUS[mail?.status] || "", day(mail?.on), day(mail?.again), mail?.intro ? "Yes" : "", mail?.round || "", mail?.round ? STAGES[mail.stage] : ""];
     const rows = sorted().list.map(({ fund, rules, verdict: v, lead }) => [
       fund.name, verdicts[v], v === "no" ? "" : lead ? "Could lead" : "Could join", range(fund), fund.does,
-      rules.filter((x) => x.result === v).map((x) => x.why).join(". "), fund.how, fund.to.replace("mailto:", ""), fund.src, fund.filed || "",
+      rules.filter((x) => x.result === v).map((x) => x.why).join(". "), fund.how, fund.to.replace("mailto:", ""), fund.src, fund.filed || "", SEEN[fund.name].what, SEEN[fund.name].date, SEEN[fund.name].src,
       ...history(state.sent[fund.name]), state.reason[fund.name] || "",
-    ]).concat(added().map((name) => [name, "Added by you", ...Array(8).fill(""), ...history(state.sent[name]), ""]));
-    const header = ["Fund", "Match", "Role", "First check", "Backs", "Why", "How to reach them", "Contact", "Source", "Newest SEC filing", "Status", "Emailed on", "Followed up on", "By introduction", "Round they were told, in millions", "Stage they were told", "Why them"];
+    ]).concat(added().map((name) => [name, "Added by you", ...Array(11).fill(""), ...history(state.sent[name]), ""]));
+    const header = ["Fund", "Match", "Role", "First check", "Backs", "Why", "How to reach them", "Contact", "Source", "Newest SEC filing", "Latest sign found", "When", "Where", "Status", "Emailed on", "Followed up on", "By introduction", "Round they were told, in millions", "Stage they were told", "Why them"];
     const csv = "\ufeff" + [header, ...rows].map((r) => r.map(cell).join(",")).join("\r\n");
     download(csv, "text/csv", "funds-to-email.csv");
     toast("List downloaded");

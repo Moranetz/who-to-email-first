@@ -259,6 +259,10 @@ const EVIDENCE = {
   "fits": [
    "AI | SaaS | Digital Health | Consumer Internet | FinTech | Infrastructure | PropTech | Gaming",
    "https://www.javelinvp.com/companies"
+  ],
+  "for_aiinfra": [
+   "AI Infrastructure",
+   "https://www.javelinvp.com"
   ]
  },
  "NextGen Venture Partners": {
@@ -313,6 +317,10 @@ const EVIDENCE = {
   "seek": [
    "We invest in exceptional teams we’re excited to work with over decades",
    "https://www.btv.vc"
+  ],
+  "fits": [
+   "early-stage, fintech-focused fund",
+   "https://better-tomorrow-ventures.ghost.io/what-were-thinking-about-excerpt-from-btv-lp-update/"
   ]
  },
  "Weekend Fund": {
@@ -487,7 +495,7 @@ const EVIDENCE = {
    "https://www.canonical.cc/faqs"
   ]
  },
- "Preston-Werner Ventures": {
+ "PWV": {
   "stages": [
    "Pre-Seed through Series A",
    "https://pwv.com/about/"
@@ -541,6 +549,14 @@ const EVIDENCE = {
   "wont": [
    "We do not invest in companies building consumer products/services, nor do we invest in anything related to cryptocurrency",
    "https://www.vvus.com/faq/"
+  ],
+  "for_aiinfra": [
+   "founders building infrastructure and SaaS companies",
+   "https://www.vvus.com"
+  ],
+  "for_devtools": [
+   "founders building infrastructure and SaaS companies",
+   "https://www.vvus.com"
   ]
  },
  "S28 Capital": {
@@ -1019,10 +1035,10 @@ const EVIDENCE = {
    "https://www.investindata.ai"
   ]
  },
- "The Todd & Rahul Angel Fund": {
+ "Todd & Rahul Capital": {
   "stages": [
    "Pre-seed through Series A",
-   "https://www.toddandrahulangelfund.com"
+   "https://www.toddandrahulcapital.com/"
   ]
  },
  "The General Partnership": {
@@ -1137,30 +1153,30 @@ const EVIDENCE = {
    "https://www.gritventures.com/about"
   ]
  },
- "RH Capital": {
+ "Foreground Capital": {
   "stages": [
-   "Our sweet spot is Seed to Series A rounds",
-   "https://rhcapital.vc/faqs/"
+   "Our sweet spot is Seed and Series A",
+   "https://foreground.vc/contact/"
   ],
   "lead": [
-   "We can lead",
-   "https://rhcapital.vc/faqs/"
+   "excited to lead or co-lead Seed and Series A rounds",
+   "https://foreground.vc/contact/"
   ],
   "fits": [
-   "life sciences (devices, diagnostics, therapeutics), digital health, health services, and consumer health",
-   "https://rhcapital.vc/faqs/"
+   "biopharma, devices, diagnostics, digital health, tech-enabled services, and consumer health",
+   "https://foreground.vc/contact/"
   ],
   "only": [
-   "investing in early-stage women’s health start-ups",
-   "https://rhcapital.vc/faqs/"
+   "one of the world’s largest dedicated women’s health portfolio",
+   "https://foreground.vc/contact/"
   ],
   "geo": [
-   "we do require a near-term focus on the US market",
-   "https://rhcapital.vc/faqs/"
+   "we do require a near-term focus on the U.S. market",
+   "https://foreground.vc/contact/"
   ],
   "niche": [
-   "investing in early-stage women’s health start-ups",
-   "https://rhcapital.vc/faqs/"
+   "one of the world’s largest dedicated women’s health portfolio",
+   "https://foreground.vc/contact/"
   ]
  },
  "Refactor": {
@@ -1256,12 +1272,16 @@ const EVIDENCE = {
    "FinTech, payments, small biz formation, e-comm enablement and data, privacy, identity and fraud mitigation",
    "https://www.manresaventures.com"
   ],
-  "only": [
-   "focused on fintech, payments, e-commerce software and adjacent technologies",
-   "https://www.manresaventures.com"
-  ],
   "geo": [
    "we will only invest in products targeted at the US market",
+   "https://www.manresaventures.com"
+  ],
+  "for_enterprise": [
+   "We love consumer applications, enterprise software and new financial infrastructure",
+   "https://www.manresaventures.com"
+  ],
+  "for_consumer": [
+   "We love consumer applications, enterprise software and new financial infrastructure",
    "https://www.manresaventures.com"
   ]
  },
@@ -1635,6 +1655,10 @@ const EVIDENCE = {
   "for_health": [
    "Human Capital, including HR, EdTech, and HealthTech",
    "https://hi.vc/faq"
+  ],
+  "abroad": [
+   "we back companies from Latin American countries and the rest of the world",
+   "https://hi.vc/faq"
   ]
  },
  "IQ Capital": {
@@ -1997,6 +2021,10 @@ const EVIDENCE = {
   "any": [
    "across all regions, and in (almost) all sectors",
    "https://av.vc/faq"
+  ],
+  "needsLead": [
+   "AV engages after a lead VC is secured",
+   "https://www.av.vc/for-founders"
   ]
  },
  "Dynamo Ventures": {
@@ -2009,8 +2037,8 @@ const EVIDENCE = {
    "https://dynamo.vc/about"
   ],
   "stages": [
-   "We invest at inception and pre-seed",
-   "https://dynamo.vc/about"
+   "A global portfolio built from inception through seed",
+   "https://dynamo.vc/portfolio"
   ],
   "geo": [
    "open to exceptional founders anywhere in the world",
@@ -2161,6 +2189,14 @@ const EVIDENCE = {
   "geo": [
    "Geography Canada & US",
    "https://mistral.vc"
+  ],
+  "wont": [
+   "Early-stage capital for AI-native B2B founders",
+   "https://mistral.vc"
+  ],
+  "ai": [
+   "Early-stage capital for AI-native B2B founders",
+   "https://mistral.vc"
   ]
  },
  "Portage": {
@@ -2199,6 +2235,14 @@ const EVIDENCE = {
   "geo": [
    "the first investor in overlooked Canadian companies",
    "https://rhinovc.com"
+  ],
+  "stages": [
+   "typically first investing at pre-seed to Series A",
+   "https://rhinovc.com/assets/index-IeZM1d67.js"
+  ],
+  "any": [
+   "Sector-agnostic investors",
+   "https://rhinovc.com/assets/index-IeZM1d67.js"
   ]
  },
  "Staircase Ventures": {

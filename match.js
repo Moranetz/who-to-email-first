@@ -43,6 +43,7 @@ function roundRule(c, fund) {
   if (!(c.round > 0)) return ask("Add your round size");
   if (f.min > c.round) return no(`Their smallest check${f.native ? "" : `, ${money(f.min)},`} is more than your round`);
   if (f.cap && c.round > f.cap) return no(`They join rounds of ${money(f.cap)} or less`);
+  if (f.needsLead && !c.led) return ask("They only join once you have a lead");
   if (f.max < c.round * TOO_SMALL) return no(`Their biggest check${f.native ? "" : `, ${money(f.max)},`} is tiny next to your round`);
   if (c.led && f.min > c.round / 2) return ask("Your lead may not leave room for their smallest check");
   if (f.min > c.round * MOST_OF_ROUND) return ask("Even their smallest check is most of your round");
@@ -52,6 +53,7 @@ function fieldRule(c, f) {
   const field = lower(FIELDS[c.field]);
   if (f.wont?.includes(c.field)) return no(`They don’t back ${field}`);
   if (f.ai && !c.ai) return no("They only back AI products");
+  if (f.aiOr && !c.ai && f.fits?.includes(c.field)) return ask(`Without AI at the core, they only back ${f.aiOr}`);
   if (f.niche && f.fits?.includes(c.field)) return ask(`Only if it’s for ${f.niche}`);
   if (f.fits?.includes(c.field)) return fit(`They back ${field}`);
   if (f.any) return fit("They’re open to most fields");
@@ -103,8 +105,11 @@ function shortlist(fits, size = 5, leads = 2) {
   return top;
 }
 
-/** Their newest SEC filing is under two years old. */
-const isFresh = (f) => Boolean(f.filed) && Date.now() - Date.parse(f.filed) < 2 * 365 * 864e5;
+/** The later of the newest fund they filed with the SEC and the newest they announced. Funds outside the US often never file. */
+const newestFund = (f) =>
+  f.raised && !(f.filed > f.raised.date) ? { ...f.raised, told: "announced" } : f.filed ? { name: f.newest, date: f.filed, told: "filed" } : null;
+/** That fund is under two years old. */
+const isFresh = (f) => Boolean(newestFund(f)) && Date.now() - Date.parse(newestFund(f).date) < 2 * 365 * 864e5;
 
 /** Best first: fewest open questions, then named field, able to lead, a check that fills more of the round, focus on the field, a fund raised lately, quick to answer. */
 function rank(c, funds) {
@@ -165,7 +170,7 @@ function readReplies(answered, emails, passed = 0) {
       : `No answers from ${emails} emails, so the real rate is probably under ${Math.ceil(replyRange(0, emails)[1] * 100)}%. That can be the email, the funds you picked or how rarely cold email works, and a count can’t tell you which. Ask for introductions next.`;
   }
   if (answered >= 3 && passed === answered && answered / emails >= 0.3)
-    return `${answered} of ${emails} answered, and every answer was a no. They are reading it, so look at the round, the proof and which funds you pick before you rewrite the email.`;
+    return `${answered} of ${emails} answered, and every answer was a no. So silence isn’t the problem. Before you rewrite the email, look at the round, the proof and which funds you pick.`;
   const count = `${answered} of ${emails} answered${passed ? `, and ${passed === answered ? (passed === 1 ? "it was a no" : "every answer was a no") : `${passed} said no`}` : ""}`;
   const [low, high] = replyRange(answered, emails);
   const between = `${percent(low)} to ${percent(high)}`;
@@ -202,4 +207,4 @@ function readDates(texts, now = Date.now()) {
 }
 
 if (typeof module !== "undefined")
-  module.exports = { STAGES, FIELDS, OFFERED, shortlist, PLACES, money, range, lower, match, verdict, canLead, alsoBacks, rank, replyRange, settled, readReplies, readDates };
+  module.exports = { STAGES, FIELDS, OFFERED, shortlist, PLACES, money, range, lower, match, verdict, canLead, alsoBacks, newestFund, rank, replyRange, settled, readReplies, readDates };

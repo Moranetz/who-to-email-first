@@ -1,7 +1,9 @@
 /** Run with: node test.js */
 const assert = require("assert");
 const { FUNDS } = require("./funds.js");
-const { STAGES, FIELDS, OFFERED, PLACES, match, verdict, canLead, alsoBacks, rank, range, shortlist, replyRange, settled, readReplies, readDates } = require("./match.js");
+const { EVIDENCE } = require("./evidence.js");
+const { SEEN, SEEN_ON } = require("./seen.js");
+const { STAGES, FIELDS, OFFERED, PLACES, match, verdict, canLead, alsoBacks, newestFund, rank, range, shortlist, replyRange, settled, readReplies, readDates } = require("./match.js");
 
 const base = { stage: "seed", round: 3, place: "us", field: "aiinfra", ai: true };
 const fund = (name) => FUNDS.find((f) => f.name === name) || assert.fail(`no fund called ${name}`);
@@ -28,13 +30,32 @@ check({ place: "ca" }, "Two Small Fish", "fit");
 check({ place: "us" }, "Two Small Fish", "fit");
 check({ place: "eu" }, "Golden Ventures", "no");
 check({ place: "eu", field: "hardware", ai: false }, "IQ Capital", "fit");
+// Labels corrected on 2026-12-28, each from the fund's own page
+check({ field: "fintech", ai: false }, "Better Tomorrow Ventures", "fit");
+assert.equal(rank({ ...base, field: "fintech", ai: false }, FUNDS)[0].verdict, "fit");
+check({ field: "robotics", round: 5 }, "Dynamo Ventures", "fit");
+for (const field of ["aiinfra", "devtools"]) check({ field }, "Vertex Ventures US", "fit");
+check({}, "Javelin Venture Partners", "fit");
+check({ field: "enterprise" }, "Alumni Ventures", "ask"); // no lead yet
+check({ field: "enterprise", led: true }, "Alumni Ventures", "fit");
+check({ field: "enterprise", place: "ca", ai: false }, "Mistral Venture Partners", "no");
+check({ field: "enterprise", ai: false }, "Jump Capital", "ask");
+check({ field: "enterprise", ai: false }, "InvestInData", "ask");
+check({ field: "fintech", place: "ca", ai: false }, "Manresa Ventures", "ask");
+check({ field: "enterprise", place: "ca", ai: false }, "Rhino", "fit");
+check({ place: "us" }, "IQ Capital", "fit");
+check({ place: "us" }, "SMOK Ventures", "ask"); // founders from there can live anywhere
+check({ field: "fintech", ai: false }, "Hi Ventures", "ask");
+for (const name of ["Valley Capital Partners", "Heavybit"]) assert(!canLead({ ...base, stage: "a", round: 10 }, fund(name)), name);
+assert.equal(range({ ...fund("Swisscom Ventures"), min: 1, max: 2 }), "$1M to $2M");
+assert.deepEqual(fund("Swisscom Ventures").checks.seed, [1, 2]);
 check({ place: "us" }, "Serena", "fit");
 check({ place: "ca" }, "Serena", "ask");
 check({ place: "ca" }, "Golden Ventures", "fit");
 check({ place: "eu", stage: "pre" }, "Credo Ventures", "ask"); // only part of Europe
 check({ round: 0 }, "Mango Capital", "ask");
 check({ field: "robotics" }, "Autotech Ventures", "ask");
-check({ field: "health" }, "RH Capital", "ask");
+check({ field: "health" }, "Foreground Capital", "ask");
 assert(canLead(base, fund("Schematic Ventures")));
 assert(!canLead(base, fund("Mango Capital")));
 assert(canLead({ ...base, round: 1 }, fund("Precursor Ventures")));
@@ -60,6 +81,26 @@ for (const f of FUNDS) {
   for (const x of [...(f.fits || []), ...(f.wont || [])]) assert(FIELDS[x], `${f.name}: ${x}`);
   for (const x of f.fits || []) assert(!f.wont?.includes(x), `${f.name} both backs and rules out ${x}`);
 }
+
+// When each fund was last seen investing, and its newest fund
+const today = new Date().toISOString().slice(0, 10);
+assert.deepEqual(Object.keys(SEEN).sort(), FUNDS.map((f) => f.name).sort());
+assert(Object.keys(EVIDENCE).every((name) => FUNDS.some((f) => f.name === name)), "evidence for a fund that isn't listed");
+assert(Date.parse(SEEN_ON));
+for (const [name, { kind, what, date, src }] of Object.entries(SEEN)) {
+  assert(["deal", "sign", "open", "none"].includes(kind) && src.startsWith("https:"), name);
+  assert(["open", "none"].includes(kind) ? !date : /^\d{4}(-\d\d){0,2}$/.test(date) && date <= today, `${name}: ${date}`);
+  assert(kind === "open" || what.length > 5 && what.length < 90, `${name}: ${what}`);
+  assert(kind === "none" ? what.endsWith(".") : !/[.;]$/.test(what), `${name}: ${what}`);
+}
+for (const f of FUNDS) {
+  assert.equal(Boolean(f.filed), Boolean(f.newest), f.name);
+  if (f.raised) assert(f.raised.name && f.raised.date <= today && f.raised.src.startsWith("https:"), f.name);
+  if (f.was) assert(!FUNDS.some((g) => g.name === f.was), `${f.was} is listed twice`);
+}
+assert.equal(newestFund({ filed: "2022-01-07", newest: "IV", raised: { name: "V", date: "2025-02-04" } }).name, "V");
+assert.equal(newestFund({ filed: "2026-08-01", newest: "VI", raised: { name: "V", date: "2025-02-04" } }).name, "VI");
+assert.equal(newestFund({}), null);
 
 // Every founder gets a sorted list, and never a "no" above a "yes"
 const rounds = { pre: [0.5, 1, 2], seed: [2, 3, 5], a: [10, 15] };
@@ -152,7 +193,7 @@ assert.equal(readReplies(0, 4), "");
 assert.match(readReplies(0, 10), /35% of the time.*too early/);
 assert.match(readReplies(0, 28), /too early/);
 assert.match(readReplies(0, 29), /probably under 12%.*can’t tell you which/);
-assert.match(readReplies(12, 12, 12), /every answer was a no.*reading it/);
+assert.match(readReplies(12, 12, 12), /every answer was a no.*silence isn’t the problem/);
 assert.match(readReplies(5, 12, 3), /5 of 12 answered, and 3 said no\./);
 assert.match(readReplies(1, 40), /under 1% to 13%/);
 near(replyRange(145, 146), [0.9624, 0.9998]);

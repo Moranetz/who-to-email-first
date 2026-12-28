@@ -4,9 +4,9 @@ Silence from investors says less than founders think it does.
 
 Suppose one fund in ten would answer you. Send ten emails and there's still a 35% chance nobody does. A founder who rewrites the whole pitch after that may be fixing something that wasn't broken. So this page keeps count, and it won't tell you what the replies mean until five emails are at least a week old. Quick answers arrive before silence can be counted, so a rate worked out sooner looks better than it is.
 
-Before that, it helps you choose. You enter what you're raising, and it picks five funds from 146 that publish their check size. Each comes with a line copied from its own website and a letter to finish. The funds that look wrong for you are listed too, with the reason, because a week spent waiting on them is a week lost.
+Before that, it helps you choose. You enter what you're raising, and it picks five funds from 146 that publish their check size. Lists often disagree on that number. In December 2026, [Mercury's list](https://mercury.com/investor-database/andrew-mcloughlin) gave $750K to $2M for a partner at Uncork Capital, while [the fund's own site](https://uncorkcapital.com/approach) said about $3M to $5M. Each of the five comes with a line copied from its own website and a letter to finish. The funds that look wrong for you are listed too, with the reason, because a week spent waiting on them is a week lost.
 
-The one-in-ten figure is a round number for the sum, since I have no data on how often these funds reply. The labels are my reading of each site. A fund that has stopped investing will still look open here.
+The one-in-ten figure is a round number for the sum, since I have no data on how often these funds reply. The labels are my reading of each site. Each fund shows the latest investment or new fund found for it, with a date and a link. For four of the 146, no recent new investment turned up, and the page says to ask. None of this moves a fund up or down, because a search can miss a deal.
 
 It covers AI infrastructure, developer tools, enterprise software, fintech, health software, consumer apps, hardware and robotics. Plenty of good funds are missing, because many don't state a check size. Most of these are in the United States. Canada, Europe and Latin America have fewer.
 
@@ -35,12 +35,13 @@ node recheck.js   # opens every fund's site and reports any quote, label or pitc
 |---|---|
 | `funds.js` | The funds. Each has a line copied from its own website |
 | `evidence.js` | The words on each site behind the labels: stage, fields, leading and location |
+| `seen.js` | When each fund was last seen investing, with the source |
 | `match.js` | The matching rules and the order |
 | `app.js`, `style.css` | The page |
 
 ## What it gets wrong
 
-The quotes are word for word. Which fields a fund backs, and whether it could lead, are a reading of its site, so some will be wrong.
+The quotes are word for word. Which fields a fund backs, and whether it could lead, are a reading of its site, so some will be wrong. The last-seen dates go stale fastest. They come from fund sites, news and SEC filings, and `recheck.js` doesn't check them.
 
 ## Before you're raising
 

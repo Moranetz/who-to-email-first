@@ -1,11 +1,11 @@
 /**
  * Opens every fund's page and tests that the line we quote is still on it, and that the link for pitching still opens.
- * Run with: node recheck.js        Exits 1 if anything changed.
+ * Run with: node recheck.js        Exits 1 if words or links are gone. A site that blocks the check is counted apart.
  */
 const { FUNDS } = require("./funds.js");
 const { EVIDENCE } = require("./evidence.js");
 
-const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", rsquo: "’" };
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", rsquo: "’", euro: "€", pound: "£" };
 const plain = (html) =>
   html
     .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
@@ -32,7 +32,10 @@ const open = (url) =>
     await turn();
     try {
       const res = await fetchPage(url);
-      return { ok: res.ok, status: res.status, html: res.ok ? await res.text() : "" };
+      const html = res.ok ? await res.text() : "";
+      // Some sites answer a script with an empty page or a "checking your browser" one. That says nothing about the quote.
+      const blocked = [202, 401, 403, 429].includes(res.status) || (res.ok && html.length < 500);
+      return { ok: res.ok && !blocked, blocked, status: res.status, html };
     } finally {
       done();
     }
@@ -67,6 +70,7 @@ async function link(url, what) {
   if (!url?.startsWith("http")) return "ok";
   try {
     const res = await open(url);
+    if (res.blocked) return "ok"; // it answered, so a person can probably open it
     if (!res.ok) return `${what} link failed (${res.status}): ${url}`;
     return hacked(res.html) ? `${what} page looks HACKED: ${url}` : "ok";
   } catch (e) {
@@ -77,8 +81,9 @@ async function link(url, what) {
 (async () => {
   const results = await Promise.all(FUNDS.map(async (f) => [f, await check(f)]));
   const bad = results.filter(([, r]) => r !== "ok");
+  const changed = bad.filter(([, r]) => !r.startsWith("couldn't"));
   for (const [f, r] of bad) console.log(`${f.name}: ${r}\n  ${f.src}\n  "${f.say}"`);
-  console.log(`${results.length - bad.length} of ${results.length} quotes are still on the fund's page.`);
+  console.log(`${results.length - bad.length} of ${results.length} quotes are still on the fund's page. ${changed.length} changed, and ${bad.length - changed.length} couldn't be checked.`);
   const links = (await Promise.all(FUNDS.flatMap((f) => [[f, f.to, "pitch"], [f, f.backed, "portfolio"]]).map(async ([f, url, what]) => [f, await link(url, what)]))).filter(([, r]) => r !== "ok");
   for (const [f, r] of links) console.log(`${f.name}: ${r}`);
   if (!links.length) console.log("Every pitch and portfolio link opens.");
@@ -95,5 +100,5 @@ async function link(url, what) {
     console.log(`${name}, ${label}: these words are gone from ${url}\n  "${quote}"`);
   }));
   console.log(`${claims.length - gone - closed} of ${claims.length} label quotes are still there${closed ? `, ${closed} on pages that didn't open` : ""}.`);
-  process.exitCode = bad.length || links.length || gone ? 1 : 0;
+  process.exitCode = changed.length || links.length || gone ? 1 : 0;
 })();
