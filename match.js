@@ -96,7 +96,7 @@ const canLead = (c, f) =>
  */
 function shortlist(fits, size = 5, leads = 2) {
   const top = fits.slice(0, size);
-  const extra = fits.slice(size).filter((x) => x.lead);
+  const extra = fits.slice(size).filter((x) => x.lead && !x.quiet);
   while (extra.length && top.filter((x) => x.lead).length < leads) {
     const last = top.findLastIndex((x) => !x.lead);
     top.splice(last, 1);
@@ -112,11 +112,13 @@ const newestFund = (f) =>
 const isFresh = (f) => Boolean(newestFund(f)) && Date.now() - Date.parse(newestFund(f).date) < 2 * 365 * 864e5;
 
 /** Best first: fewest open questions, then named field, able to lead, a check that fills more of the round, focus on the field, a fund raised lately, quick to answer. */
-function rank(c, funds) {
+/** `quiet` says which funds have no recent new investment. They go after the others that fit, because a founder's first emails are the ones that cost most. */
+function rank(c, funds, quiet = () => false) {
   const score = ({ fund, rules, verdict: v }) =>
     ({ fit: 0, ask: 100, far: 200, no: 1000 })[v] +
     rules.filter((r) => r.result === "ask").length * 10 +
     (fund.mainly && fund.mainly !== c.place ? 5 : 0) + // they do invest here, less often
+    (quiet(fund) ? 30 : 0) +
     (alsoBacks(c, fund) ? 2 : 0) + // it's one of their fields, but not what they lead with
     (fund.home && fund.home !== c.place ? 30 : 0) - // few founders elsewhere are from there, so it goes to the end of its group
     (fund.fits?.includes(c.field) ? 6 + 4 / fund.fits.length : 0) - // a fund that names two fields means it more than one that names eight
@@ -129,7 +131,7 @@ function rank(c, funds) {
     .map((one) => {
       const fund = atStage(c, one);
       const rules = match(c, fund);
-      return { fund, rules, verdict: verdict(rules), lead: canLead(c, fund) };
+      return { fund, rules, verdict: verdict(rules), lead: canLead(c, fund), quiet: quiet(fund) };
     })
     .sort((a, b) => score(a) - score(b) || share(b) - share(a) || a.fund.name.localeCompare(b.fund.name));
 }

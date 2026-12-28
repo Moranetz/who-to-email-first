@@ -2,7 +2,7 @@
 const assert = require("assert");
 const { FUNDS } = require("./funds.js");
 const { EVIDENCE } = require("./evidence.js");
-const { SEEN, SEEN_ON } = require("./seen.js");
+const { SEEN, SEEN_ON, notSeen } = require("./seen.js");
 const { STAGES, FIELDS, OFFERED, PLACES, match, verdict, canLead, alsoBacks, newestFund, rank, range, shortlist, replyRange, settled, readReplies, readDates } = require("./match.js");
 
 const base = { stage: "seed", round: 3, place: "us", field: "aiinfra", ai: true };
@@ -125,6 +125,16 @@ for (const field of OFFERED)
       assert.equal(new Set(top).size, Math.min(5, fits.length));
       assert(leads(top) >= Math.min(2, leads(fits)), `${field} ${stage} ${round}`);
     }
+
+// A fund with no recent new investment is never one of the first five when five others fit
+for (const field of OFFERED)
+  for (const stage in STAGES)
+    for (const place in PLACES)
+      for (const round of rounds[stage]) {
+        const fits = rank({ stage, field, round, place, ai: true }, FUNDS, notSeen).filter((x) => x.verdict === "fit");
+        const busy = fits.filter((x) => !notSeen(x.fund)).length;
+        assert.equal(shortlist(fits).filter((x) => notSeen(x.fund)).length, Math.max(0, Math.min(5, fits.length) - busy), `${field} ${stage} ${place} ${round}`);
+      }
 
 // With a lead in place, nobody is pitched as one, and a check too big for what's left becomes a question
 for (const field of OFFERED) {

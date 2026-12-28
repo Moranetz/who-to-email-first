@@ -356,7 +356,7 @@
   const unsaid = (x) => x.rules.some((rule) => rule.unsaid);
 
   function sorted() {
-    const list = rank(answers(), FUNDS);
+    const list = rank(answers(), FUNDS, notSeen);
     const by = (v) => list.filter((x) => x.verdict === v && !state.sent[x.fund.name]);
     const order = (x) => (isQuiet(state.sent[x.fund.name]) ? 0 : { replied: 1, sent: 2, asked: 3, passed: 4 }[state.sent[x.fund.name].status]);
     const mine = list.filter((x) => state.sent[x.fund.name])

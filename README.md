@@ -4,7 +4,7 @@ You enter what you're raising, and it picks five funds from 146 that publish the
 
 Suppose one fund in ten would answer you. Send ten emails and there's still a 35% chance nobody does. A founder who rewrites the whole pitch after that may be fixing something that wasn't broken. So this page keeps count, and it won't tell you what the replies mean until five emails are at least a week old. Quick answers arrive before silence can be counted, so a rate worked out sooner looks better than it is.
 
-The one-in-ten figure is a round number for the sum, since I have no data on how often these funds reply. The labels are my reading of each site. Each fund shows the latest investment or new fund found for it, with a date and a link. For four of the 146, no recent new investment turned up, and the page says to ask. None of this moves a fund up or down, because a search can miss a deal.
+The one-in-ten figure is a round number for the sum, since I have no data on how often these funds reply. The labels are my reading of each site. Each fund shows the latest investment or new fund found for it, with a date and a link. For four of the 146, no recent new investment turned up, and the page says to ask. Those four go after the others that fit you. The dates don't move anything else, because a search can miss a deal.
 
 It covers AI infrastructure, developer tools, enterprise software, fintech, health software, consumer apps, hardware and robotics. Plenty of good funds are missing, because many don't state a check size. Most of these are in the United States. Canada, Europe and Latin America have fewer.
 

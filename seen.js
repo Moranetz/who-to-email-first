@@ -7,7 +7,8 @@
  *       none   no recent new investment found. That isn't proof they stopped, so the card says to ask.
  * date  the day, month or year it was announced. The money often moved earlier.
  *
- * These go out of date fastest of anything here, so they never change the order.
+ * These go out of date fastest of anything here. The dates never change the order, but `none` puts a fund
+ * after the others that fit.
  */
 const SEEN_ON = "2026-12-28";
 const SEEN = {
@@ -158,4 +159,5 @@ const SEEN = {
  "Speedinvest": {"kind": "deal", "what": "joined Spiko’s $90M Series B, a later check than its usual first one", "date": "2026-10-06", "src": "https://www.speedinvest.com/knowledge/treasury-is-finally-becoming-software-why-we-invested-in-spiko"},
  "b2venture": {"kind": "deal", "what": "led Olivaw’s seed", "date": "2026-12-03", "src": "https://www.b2venture.vc/stories/why-we-invested-in-olivaw"},
 };
-if (typeof module !== "undefined") module.exports = { SEEN, SEEN_ON };
+const notSeen = (f) => SEEN[f.name]?.kind === "none";
+if (typeof module !== "undefined") module.exports = { SEEN, SEEN_ON, notSeen };
