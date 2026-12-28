@@ -33,7 +33,13 @@ function stageRule(c, f) {
   if (f.stages.includes(c.stage)) return fit(`They invest at ${lower(STAGES[c.stage])}`);
   return no(`They only list ${f.stages.map((s) => lower(STAGES[s])).join(" and ")}`);
 }
-function roundRule(c, f) {
+/** The fund with its check for this founder's stage, when its site gives one per stage. */
+const atStage = (c, f) => {
+  const check = f.checks?.[c.stage];
+  return check ? { ...f, min: check[0], max: check[1] } : f;
+};
+function roundRule(c, fund) {
+  const f = atStage(c, fund);
   if (!(c.round > 0)) return ask("Add your round size");
   if (f.min > c.round) return no(`Their smallest check${f.native ? "" : `, ${money(f.min)},`} is more than your round`);
   if (f.cap && c.round > f.cap) return no(`They join rounds of ${money(f.cap)} or less`);
@@ -65,6 +71,7 @@ const AREA_NAME = { us: "the US", ca: "Canada", eu: "Europe", latam: "Latin Amer
 const listed = (names) => (names.length < 2 ? names.join() : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
 function placeRule(c, f) {
   const areas = Array.isArray(f.geo) ? f.geo : AREA[f.geo];
+  if (f.asks?.[c.place]) return ask(f.asks[c.place]);
   if (f.abroad && c.place !== "us") return ask(f.abroad); // their own condition for founders outside the US
   if (!f.geo) return c.place === "us" ? fit("You’re both in the US") : { ...ask("They don’t say if they invest outside the US"), unsaid: true };
   if (areas.includes(c.place)) {
@@ -78,7 +85,8 @@ function placeRule(c, f) {
 
 const match = (c, f) => [stageRule(c, f), roundRule(c, f), fieldRule(c, f), placeRule(c, f)];
 const verdict = (rules) => ["no", "far", "ask"].find((v) => rules.some((r) => r.result === v)) || "fit";
-const canLead = (c, f) => !c.led && Boolean(f.lead) && !(c.round > f.leadCap) && f.max >= c.round * LEAD_SHARE;
+const canLead = (c, f) =>
+  !c.led && Boolean(f.lead) && (!f.leads || f.leads.includes(c.stage)) && !(c.round > f.leadCap) && atStage(c, f).max >= c.round * LEAD_SHARE;
 
 /**
  * The short list. A round needs a lead, so if funds that could lead fit but rank lower,
@@ -113,7 +121,8 @@ function rank(c, funds) {
     (fund.fast ? 2 : 0);
   const share = (x) => (c.led ? 0 : Math.min(x.fund.max, c.round || 0)); // with a lead in place, filling the round matters less
   return funds
-    .map((fund) => {
+    .map((one) => {
+      const fund = atStage(c, one);
       const rules = match(c, fund);
       return { fund, rules, verdict: verdict(rules), lead: canLead(c, fund) };
     })
@@ -155,5 +164,32 @@ function readReplies(answered, emails) {
     : `${answered} of ${emails} answered. The real rate is probably ${between}.`;
 }
 
+/**
+ * Reads the dates in a list a spreadsheet may have rewritten, as ISO days. 03/04/2026 can mean two days,
+ * so the order comes from the rest of the list: a number over 12, or a day that hasn't happened yet.
+ * A date it can't settle comes back empty.
+ */
+function readDates(texts, now = Date.now()) {
+  const short = /^(\d{1,2})([./-])(\d{1,2})\2(\d{4}|\d\d)$/;
+  const iso = (y, m, d) => {
+    const at = new Date(+y < 100 ? 2000 + +y : +y, m - 1, d, 12);
+    return at.getMonth() === m - 1 && at.getDate() === +d ? at.toISOString() : "";
+  };
+  const read = (text, order) => {
+    const whole = text.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+    if (whole) return iso(whole[1], whole[2], whole[3]);
+    const part = text.match(short);
+    if (!part) { const time = Date.parse(text); return time ? new Date(time).toISOString() : ""; }
+    const [, a, mark, b, y] = part;
+    if (mark === "." || order === "day") return iso(y, b, a);
+    return order === "month" ? iso(y, a, b) : "";
+  };
+  const clean = texts.map((t) => (t ?? "").trim());
+  const open = clean.filter((t) => short.test(t) && !t.includes("."));
+  const works = (order) => open.every((t) => { const day = read(t, order); return day && Date.parse(day) < now + 864e5; });
+  const orders = ["day", "month"].filter(works);
+  return clean.map((t) => (t ? read(t, orders.length === 1 ? orders[0] : "") : ""));
+}
+
 if (typeof module !== "undefined")
-  module.exports = { STAGES, FIELDS, OFFERED, shortlist, PLACES, money, range, lower, match, verdict, canLead, alsoBacks, rank, replyRange, readReplies };
+  module.exports = { STAGES, FIELDS, OFFERED, shortlist, PLACES, money, range, lower, match, verdict, canLead, alsoBacks, rank, replyRange, readReplies, readDates };

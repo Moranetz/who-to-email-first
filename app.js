@@ -532,21 +532,22 @@
   }
   /** Adds the emails in a downloaded list to the ones here. It never removes one or takes a reply back. */
   function restore(rows) {
-    const iso = (text) => { const time = Date.parse(/^\d{4}-\d\d-\d\d$/.test(text) ? `${text}T12:00` : text); return time ? new Date(time).toISOString() : ""; };
-    let changed = 0;
-    for (const row of rows) {
+    const dates = readDates(rows.flatMap((row) => [row["Emailed on"], row["Followed up on"]]));
+    let changed = 0, unread = 0;
+    for (const [i, row] of rows.entries()) {
       const fund = FUNDS.find((f) => f.name === row.Fund);
       const status = Object.keys(STATUS).find((s) => STATUS[s] === row.Status);
       if (!fund) continue;
       if (row["Why them"] && !state.reason[fund.name]) state.reason[fund.name] = row["Why them"];
-      const on = iso(row["Emailed on"]), again = iso(row["Followed up on"]);
+      const on = dates[2 * i], again = dates[2 * i + 1];
+      if (status && !on) unread++;
       if (!status || !on) continue;
       const here = state.sent[fund.name];
       const next = { on, ...here, status: here && here.status !== "sent" ? here.status : status };
       if (again && !next.again) next.again = again;
       if (JSON.stringify(next) !== JSON.stringify(here)) { state.sent[fund.name] = next; changed++; }
     }
-    return changed;
+    return { changed, unread };
   }
   $("#open").addEventListener("click", () => $("#file").click());
   $("#file").addEventListener("change", async ({ target }) => {
@@ -554,10 +555,11 @@
     target.value = ""; // so the same file can be opened twice
     if (!file) return;
     const rows = table(await file.text());
-    const changed = restore(rows);
+    const { changed, unread } = restore(rows);
     const kept = save();
     if (changed) state.groups.mine = true;
     drawResults();
+    if (unread) return toast(`${changed ? `${changed} added. ` : ""}${unread} date${unread === 1 ? "" : "s"} could be read two ways, so I left ${unread === 1 ? "it" : "them"} out. Write ${unread === 1 ? "it" : "them"} as ${new Date().getFullYear()}-01-31 and open the list again.`);
     toast(!rows.length ? "That file isn’t a list from this page." : !changed ? "Nothing new in that list." : !kept ? "Added, but your browser won’t save it." : `${changed} email${changed === 1 ? "" : "s"} added from your list`);
   });
   addEventListener("resize", () => { fitBlanks(); drawRoundLine(); });

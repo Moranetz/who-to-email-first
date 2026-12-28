@@ -1,7 +1,7 @@
 /** Run with: node test.js */
 const assert = require("assert");
 const { FUNDS } = require("./funds.js");
-const { STAGES, FIELDS, OFFERED, PLACES, match, verdict, canLead, alsoBacks, rank, range, shortlist, replyRange, readReplies } = require("./match.js");
+const { STAGES, FIELDS, OFFERED, PLACES, match, verdict, canLead, alsoBacks, rank, range, shortlist, replyRange, readReplies, readDates } = require("./match.js");
 
 const base = { stage: "seed", round: 3, place: "us", field: "aiinfra", ai: true };
 const fund = (name) => FUNDS.find((f) => f.name === name) || assert.fail(`no fund called ${name}`);
@@ -117,6 +117,28 @@ for (const f of FUNDS.filter((f) => f.mainly)) {
 for (const [name, said] of Object.entries(require("./evidence.js").EVIDENCE))
   for (const [label, [quote]] of Object.entries(said)) if (/^(fits|for_)/.test(label))
     assert(!/([A-Z][\w/-]*[a-z][\w/-]* (& )?){5}[A-Z]/.test(quote), `${name}, ${label}: labels run together: ${quote}`);
+
+// Funds whose terms change with the stage, or that name one country outside their area
+check({ field: "fintech", round: 1.5 }, "Infinity Ventures", "no");
+check({ field: "fintech", round: 4 }, "Infinity Ventures", "fit");
+for (const [name, round] of [["Champion Hill Ventures", 1], ["Necessary Ventures", 2]]) {
+  assert(canLead({ ...base, stage: "pre", round }, fund(name)), `${name} leads pre-seed`);
+  assert(!canLead({ ...base, stage: "seed", round }, fund(name)), `${name} only joins at seed`);
+}
+assert.equal(rank({ ...base, stage: "a", round: 10, field: "enterprise" }, [fund("Vertical Venture Partners")])[0].fund.min, 3);
+for (const name of ["Valley Capital Partners", "R-Squared Ventures"]) check({ place: "other", round: name[0] === "V" ? 6 : 3 }, name, "ask");
+check({ place: "eu" }, "R-Squared Ventures", "no");
+check({ stage: "pre", round: 2, place: "eu", field: "hardware", ai: false }, "Baukunst", "fit");
+
+// Dates in a list a spreadsheet saved again
+const days = (texts) => readDates(texts, Date.parse("2026-12-28T12:00")).map((d) => d.slice(0, 10));
+assert.deepEqual(days(["2026-03-04", "", undefined]), ["2026-03-04", "", ""]);
+assert.deepEqual(days(["03/04/2026", "25/04/2026"]), ["2026-04-03", "2026-04-25"]); // day first
+assert.deepEqual(days(["03/04/2026", "4/25/26"]), ["2026-03-04", "2026-04-25"]); // month first
+assert.deepEqual(days(["12/01/2027", "03/04/2026"]), ["", ""]); // neither order has happened yet
+assert.deepEqual(days(["01/12/2026", "03/04/2026"]), ["", ""]); // could be either, so it doesn't guess
+assert.deepEqual(days(["25/04/2026", "4/25/2026"]), ["", ""]); // the list disagrees with itself
+assert.deepEqual(days(["04.03.2026"]), ["2026-03-04"]);
 
 // Replies: checked against published exact intervals (3 of 10, 0 of 10) and plain arithmetic
 const near = (got, want) => got.forEach((x, i) => assert(Math.abs(x - want[i]) < 0.0005, `${got} is not ${want}`));
