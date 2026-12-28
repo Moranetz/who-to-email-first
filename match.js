@@ -131,6 +131,7 @@ function rank(c, funds) {
 
 /** The lowest and highest true reply rate that could easily give this many answers (exact 95% interval). */
 function replyRange(answered, emails) {
+  if (answered * 2 > emails) return replyRange(emails - answered, emails).map((p) => 1 - p).reverse(); // the same sum from the other end, where it rounds less
   const atMost = (k, p) => { // chance of k answers or fewer
     let term = (1 - p) ** emails, sum = term;
     for (let i = 1; i <= k; i++) sum += term *= ((emails - i + 1) / i) * (p / (1 - p));
@@ -147,21 +148,30 @@ function replyRange(answered, emails) {
   ];
 }
 
+/**
+ * The emails old enough to count. Every one waits the same week, answered or not: quick replies would
+ * otherwise count at once and silence only later, which makes the rate look too high. An introduction isn't a cold email.
+ */
+const settled = (mails, days = 7, now = Date.now()) => mails.filter((m) => !m.intro && now - Date.parse(m.on) >= days * 864e5);
+
 /** What the answers so far can tell a founder about the email itself. Says nothing before five. */
-function readReplies(answered, emails) {
+function readReplies(answered, emails, passed = 0) {
   if (emails < 5) return "";
-  const percent = (p) => `${Math.round(p * 100)}%`;
+  const percent = (p) => (p > 0 && p < 0.005 ? "under 1%" : `${Math.round(p * 100)}%`);
   if (answered === 0) {
     const luck = 0.9 ** emails; // silence from everyone, if one in ten would normally answer
     return luck >= 0.05
       ? `No answers from ${emails} emails yet. Even if one in ten funds would answer you, that happens ${percent(luck)} of the time, so it’s too early to blame the email.`
-      : `No answers from ${emails} emails. If one in ten funds would answer you, that happens only ${percent(luck)} of the time. Change the email, or ask for introductions.`;
+      : `No answers from ${emails} emails, so the real rate is probably under ${Math.ceil(replyRange(0, emails)[1] * 100)}%. That can be the email, the funds you picked or how rarely cold email works, and a count can’t tell you which. Ask for introductions next.`;
   }
+  if (answered >= 3 && passed === answered && answered / emails >= 0.3)
+    return `${answered} of ${emails} answered, and every answer was a no. They are reading it, so look at the round, the proof and which funds you pick before you rewrite the email.`;
+  const count = `${answered} of ${emails} answered${passed ? `, and ${passed === answered ? (passed === 1 ? "it was a no" : "every answer was a no") : `${passed} said no`}` : ""}`;
   const [low, high] = replyRange(answered, emails);
   const between = `${percent(low)} to ${percent(high)}`;
   return high - low > 0.2
-    ? `${answered} of ${emails} answered. With this few, the real rate could be anywhere from ${between}, so don’t judge a new version of the email on a handful of sends.`
-    : `${answered} of ${emails} answered. The real rate is probably ${between}.`;
+    ? `${count}. With this few, the real rate could be anywhere from ${between}, so don’t judge a new version of the email on a handful of sends.`
+    : `${count}. The real rate is probably ${between}.`;
 }
 
 /**
@@ -192,4 +202,4 @@ function readDates(texts, now = Date.now()) {
 }
 
 if (typeof module !== "undefined")
-  module.exports = { STAGES, FIELDS, OFFERED, shortlist, PLACES, money, range, lower, match, verdict, canLead, alsoBacks, rank, replyRange, readReplies, readDates };
+  module.exports = { STAGES, FIELDS, OFFERED, shortlist, PLACES, money, range, lower, match, verdict, canLead, alsoBacks, rank, replyRange, settled, readReplies, readDates };

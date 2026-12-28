@@ -1,7 +1,7 @@
 /** Run with: node test.js */
 const assert = require("assert");
 const { FUNDS } = require("./funds.js");
-const { STAGES, FIELDS, OFFERED, PLACES, match, verdict, canLead, alsoBacks, rank, range, shortlist, replyRange, readReplies, readDates } = require("./match.js");
+const { STAGES, FIELDS, OFFERED, PLACES, match, verdict, canLead, alsoBacks, rank, range, shortlist, replyRange, settled, readReplies, readDates } = require("./match.js");
 
 const base = { stage: "seed", round: 3, place: "us", field: "aiinfra", ai: true };
 const fund = (name) => FUNDS.find((f) => f.name === name) || assert.fail(`no fund called ${name}`);
@@ -50,6 +50,9 @@ assert.equal(range(fund("Precursor Ventures")), "up to $500K");
 // Data
 assert.equal(new Set(FUNDS.map((f) => f.name)).size, FUNDS.length, "duplicate fund");
 for (const f of FUNDS) {
+  assert(!/no deck|don’t need a deck|before (you have|there’s) a deck/i.test(f.how) || f.deck === "skip", `${f.name} says no deck`);
+  assert(!f.deck || ["send", "skip"].includes(f.deck), `${f.name}: deck`);
+  assert.equal(Boolean(f.intro), /no pitch address\. Ask/.test(f.how), `${f.name}: intro`);
   for (const key of ["name", "does", "say", "src", "how", "to"]) assert(f[key], `${f.name} is missing ${key}`);
   assert(f.min <= f.max, f.name);
   if (f.backed) assert(f.backed.startsWith("https:") && !f.fits && !f.any, `${f.name}: backed is for funds that name no fields`);
@@ -148,7 +151,15 @@ near(replyRange(10, 10), [0.6915, 1]);
 assert.equal(readReplies(0, 4), "");
 assert.match(readReplies(0, 10), /35% of the time.*too early/);
 assert.match(readReplies(0, 28), /too early/);
-assert.match(readReplies(0, 29), /Change the email/);
+assert.match(readReplies(0, 29), /probably under 12%.*can’t tell you which/);
+assert.match(readReplies(12, 12, 12), /every answer was a no.*reading it/);
+assert.match(readReplies(5, 12, 3), /5 of 12 answered, and 3 said no\./);
+assert.match(readReplies(1, 40), /under 1% to 13%/);
+near(replyRange(145, 146), [0.9624, 0.9998]);
+// Quick replies wait their week like the silent emails do
+const sent = (daysAgo, status, more) => ({ on: new Date(Date.now() - daysAgo * 864e5).toISOString(), status, ...more });
+assert.equal(settled([...Array(6).fill(sent(0, "replied")), ...Array(14).fill(sent(0, "sent"))]).length, 0);
+assert.equal(settled([sent(8, "sent"), sent(8, "passed"), sent(8, "replied", { intro: true }), sent(3, "replied")]).length, 2);
 assert.match(readReplies(10, 100), /probably 5% to 18%/);
 assert.match(readReplies(2, 12), /2 of 12 answered.*2% to 48%/);
 for (let n = 5; n <= 146; n++) for (let k = 0; k <= n; k++) {

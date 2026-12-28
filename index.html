@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Say what you're raising. See which early-stage funds to email first, how each one wants to be pitched, and which to skip.">
   <meta property="og:title" content="Who should I email first?">
-  <meta property="og:description" content="Say what you’re raising. See which of 146 early-stage funds to email first, and which would say no.">
+  <meta property="og:description" content="Say what you’re raising. See which of 146 early-stage funds to email first, and which ones probably won’t invest.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moranetz.github.io/who-to-email-first/">
   <meta property="og:image" content="https://moranetz.github.io/who-to-email-first/preview.png">
@@ -35,6 +35,7 @@
       </p>
       <p class="hint" id="hint" hidden>Change any underlined word to match your round. Open a fund to write to it.</p>
     </form>
+    <p id="shared" hidden>This is a search someone shared. <button type="button" id="back"></button> <button type="button" id="use">Use this one</button></p>
 
     <h2 class="count" aria-live="polite"><b id="next">Start with these</b> <span id="lead"></span></h2>
     <button type="button" id="due" hidden></button>
@@ -52,9 +53,11 @@
 
     <div class="tools">
       <button type="button" id="link">Copy link to this search</button>
+      <button type="button" id="intros">Ask someone for introductions</button>
       <button type="button" id="csv">Download the list</button>
+      <button type="button" id="keep">Save everything</button>
       <button type="button" id="open">Open a saved list</button>
-      <input type="file" id="file" accept=".csv,text/csv" hidden>
+      <input type="file" id="file" accept=".csv,.json,text/csv,application/json" hidden>
     </div>
   </main>
 

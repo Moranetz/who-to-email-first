@@ -2,7 +2,7 @@
 
 Silence from investors says less than founders think it does.
 
-Suppose one fund in ten would answer you. Send ten emails and there's still a 35% chance nobody does. A founder who rewrites the whole pitch after that may be fixing something that wasn't broken. So this page keeps count, and it won't tell you what the replies mean until five of them have come back or gone a week without an answer.
+Suppose one fund in ten would answer you. Send ten emails and there's still a 35% chance nobody does. A founder who rewrites the whole pitch after that may be fixing something that wasn't broken. So this page keeps count, and it won't tell you what the replies mean until five emails are at least a week old. Quick answers arrive before silence can be counted, so a rate worked out sooner looks better than it is.
 
 Before that, it helps you choose. You enter what you're raising, and it picks five funds from 146 that publish their check size. Each comes with a line copied from its own website and a letter to finish. The funds that look wrong for you are listed too, with the reason, because a week spent waiting on them is a week lost.
 
@@ -16,9 +16,9 @@ It covers AI infrastructure, developer tools, enterprise software, fintech, heal
 
 ![A $3M seed round for AI infrastructure, with the first funds to email and their check sizes](preview.png)
 
-Mark a fund as sent and the next one takes its place. After a week with no reply, the page writes a short follow-up.
+Mark a fund as sent and the next one takes its place. After a week with no reply, the page writes a short follow-up. You can add emails you sent to funds that aren't on the list, so the count covers your whole raise. Some funds give no way to write to them. For those, the page writes a note asking someone for an introduction.
 
-Your sent emails live in one browser. To move them, use "Download the list" there and "Open a saved list" on the other device.
+Your emails and letter live in one browser. To move them, use "Save everything" there and "Open a saved list" on the other device. "Download the list" gives you a spreadsheet, without your letter in it.
 
 ## Fix a fund
 
