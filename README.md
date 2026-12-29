@@ -1,5 +1,7 @@
 # Who should I email first?
 
+<img src="docs/ten-sent.jpg" width="440" alt="A red mailbox with its door open. The side says 10 SENT, 0 BACK, and a yellow chick has built a nest inside.">
+
 You enter what you're raising, and it picks five funds from 146 that publish their check size. Lists often disagree on that number. In December 2026, [Mercury's list](https://mercury.com/investor-database/andrew-mcloughlin) gave $750K to $2M for a partner at Uncork Capital, while [the fund's own site](https://uncorkcapital.com/approach) said about $3M to $5M. Each of the five comes with a line copied from its own website and a letter to finish. The funds that look wrong for you are listed too, with the reason, because a week spent waiting on them is a week lost.
 
 Suppose one fund in ten would answer you. Send ten emails and there's still a 35% chance nobody does. A founder who rewrites the whole pitch after that may be fixing something that wasn't broken. So this page keeps count, and it won't tell you what the replies mean until five emails are at least a week old. Quick answers arrive before silence can be counted, so a rate worked out sooner looks better than it is.
